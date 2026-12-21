@@ -1,50 +1,49 @@
-# wiki-vue
+# Documentación del Developer Portal
 
-This template should help get you started developing with Vue 3 in Vite.
+Guías del CI y del CD del Developer Portal en inglés y español, hechas con Vue 3 + Vite y publicadas en AWS Amplify (app `docs-devportal`).
 
-## Recommended IDE Setup
+## Requisitos
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+- Node.js 22.18 o superior (el build de Amplify usa Node 24).
+- AWS CLI v2 al día, con `aws amplifygen3`, para desplegar.
 
-This project replaces its workspace TypeScript package with [typescript-native-bridge](https://github.com/johnsoncodehk/typescript-native-bridge). Command-line tools use the bridge automatically. To use it in VS Code after installing dependencies, accept the prompt to use the workspace TypeScript version. If the prompt does not appear, run **TypeScript: Select TypeScript Version** and choose **Use Workspace Version**.
-
-## Recommended Browser Setup
-
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
-
-## Type Support for `.vue` Imports in TS
-
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
+## Comandos
 
 ```sh
-npm install
+npm ci            # dependencias
+npm run dev       # servidor local con recarga
+npm run build     # comprueba los tipos y genera dist/
+npm run preview   # sirve dist/ en local
+npm run lint      # oxlint + ESLint
 ```
 
-### Compile and Hot-Reload for Development
+## Estructura
+
+| Ruta | Qué hay |
+|---|---|
+| `src/content/pages/<idioma>/<página>.html` | El contenido de cada página |
+| `src/content/pages.json` | Orden, título, grupo y guía de cada página, y "Agregado recientemente" |
+| `src/content/search.<idioma>.json` | Texto de cada página para el buscador |
+| `src/content/home.html`, `footer.html` | Portada y pie, en los dos idiomas |
+| `src/i18n.ts` | Textos de la interfaz |
+| `src/lib/` | Datos de las páginas, estado del diseño, bloques de código y Markdown |
+| `src/components/`, `src/views/` | Barra superior, encabezado, buscador, menú lateral, portada y página |
+| `public/` | Fuentes e imágenes |
+| `amplify.jsonc` | Configuración de Amplify (build y `spa_fallback` para las rutas limpias) |
+
+Las rutas son `/<idioma>/<página>`, por ejemplo `/es/cd-tutorial`; `/` abre la portada en el último idioma usado.
+
+## Contenido
+
+El contenido salió de la wiki de un solo archivo con `npm run extract` (`scripts/extract-wiki.mjs`). Ese script vuelve a escribir todo `src/content/`: desde ahora el contenido se edita aquí y el script no se vuelve a correr.
+
+Para agregar una página: su `.html` en cada idioma, su entrada en `pages.json` (en el orden del menú) y su texto en `search.<idioma>.json`.
+
+## Despliegue
 
 ```sh
-npm run dev
+aws amplifygen3 deploy                 # ambiente preview
+aws amplifygen3 deploy -e production   # producción
 ```
 
-### Type-Check, Compile and Minify for Production
-
-```sh
-npm run build
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-npm run lint
-```
+Sin access control, toda URL de Amplify es pública: el sitio se protege con login (access control de Amplify con Cognito) antes de desplegar el contenido.
