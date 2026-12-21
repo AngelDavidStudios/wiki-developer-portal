@@ -22,7 +22,7 @@ const rewrite = (s, lang) =>
   s
     .replace(/href="#home"/g, `href="/${lang}"`)
     .replace(/href="#([^"]+)"/g, `href="/${lang}/$1"`)
-    .replace(/src="img\//g, 'src="/img/')
+    .replace(/(src|href)="img\//g, '$1="/img/')
 
 // a block with an English and a Spanish copy (<div class="lx" lang="en|es">)
 const byLang = (s) => {
