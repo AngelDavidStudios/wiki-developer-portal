@@ -1,5 +1,5 @@
 {
-  "name": "wiki-developer-hub",
+  "name": "docs-devportal",
   "env": {
     "production": {},
     "preview": {}
@@ -8,5 +8,6 @@
     "install": "npm ci",
     "build": "npm run build",
     "output_directory": "dist"
-  }
+  },
+  "spa_fallback": "/index.html"
 }
