@@ -1,0 +1,17 @@
+<h1>Prerequisites</h1>
+<h2 id="agent-req">CI agent</h2>
+<div class="tbl"><table class="stack"><thead><tr><th>Requirement</th><th>Details</th></tr></thead><tbody>
+<tr><td>Self-hosted agent</td><td>With <code>bash</code>: the pipeline steps are bash <code>script:</code> steps. It uses <code>git</code>, <code>sed</code>, <code>awk</code>, <code>tar</code> and <code>xargs</code>.</td></tr>
+<tr><td>Node <strong>24.24.0</strong></td><td>Exactly the <code>NODE_VERSION</code> in <code>versions.env</code>; the script stops if it's a different one. Corepack isn't needed: the script uses the app's yarn.</td></tr>
+<tr><td>podman</td><td>Rootless, under the same user as the agent. On an agent that isn't amd64, the build runs emulated (on Linux, with <code>qemu-user-static</code>).</td></tr>
+<tr><td>Outbound network</td><td>Azure DevOps and its Artifacts storage (<code>*.vsblob.visualstudio.com</code>), the private registry and npm (the packages in <code>yarn.lock</code>).</td></tr>
+</tbody></table></div>
+<h2 id="registry-req">Private registry</h2>
+<p>With a read-only user for the CI. The base images are copied in the <a href="/en/base-images">next step</a>.</p>
+<h2 id="azure">Azure DevOps and Key Vault</h2>
+<ul>
+<li>An Azure DevOps project with the <code>devportal-ci</code> repository.</li>
+<li>An Azure Key Vault and an Azure Resource Manager service connection with <strong>Get</strong> and <strong>List</strong> permissions on its secrets.</li>
+<li>Permission to create Azure Artifacts feeds, variable groups and agent pools in the project.</li>
+</ul>
+<div class="note w"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1L15 14H1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 6v4M8 11.5v1" stroke="currentColor" stroke-width="2"/></svg><div><b>Key Vault with a private endpoint</b><p>If the vault is behind a private endpoint, use the <em>Vault access policy</em> permission model: Azure DevOps can't reach a private vault that uses RBAC.</p></div></div>

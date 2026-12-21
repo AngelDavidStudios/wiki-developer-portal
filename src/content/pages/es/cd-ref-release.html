@@ -1,0 +1,10 @@
+<h1>release.env</h1>
+<div class="pre ed" data-file="release.env" data-lang="env" data-start="1" data-icon=tune><pre><code># Azure Artifacts package this branch runs: promote = change PACKAGE_VERSION
+# TODO bank: version published by the CI (&lt;release&gt;-&lt;BuildId&gt;.&lt;commit&gt;)
+PACKAGE_VERSION=TODO-package-version
+APP_IMAGE=dev-portal.io/backstage-hub
+POSTGRES_IMAGE=dev-portal.io/backstage-hub-postgres:18.6</code></pre></div><div class="tbl"><table class="stack"><thead><tr><th>Variable</th><th>Valor</th></tr></thead><tbody>
+<tr><td><code>PACKAGE_VERSION</code></td><td>Versión de <code>backstage-hub</code> en el feed: <code>&lt;release&gt;-&lt;BuildId&gt;.&lt;commit&gt;</code>. También es la etiqueta de la imagen de Backstage</td></tr>
+<tr><td><code>APP_IMAGE</code></td><td>Imagen de Backstage dentro del paquete, sin etiqueta</td></tr>
+<tr><td><code>POSTGRES_IMAGE</code></td><td>Imagen de Postgres dentro del paquete, con etiqueta</td></tr>
+</tbody></table></div>

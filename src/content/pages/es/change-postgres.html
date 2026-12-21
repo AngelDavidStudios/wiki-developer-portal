@@ -1,0 +1,8 @@
+<h1>Cambiar la versión de Postgres</h1>
+<ol class="steps">
+<li>Copie la imagen amd64 de la nueva versión al registry privado, sin cambiar el digest.</li>
+<li>En <code>images/repository-image/versions.env</code>, cambie el comentario, el digest de <code>POSTGRES_SOURCE</code> y la etiqueta de <code>POSTGRES_IMAGE</code>.</li>
+<li>En <code>devportal-cd</code>, cambie <code>POSTGRES_IMAGE</code> de <code>release.env</code> a la misma etiqueta: el CD busca la imagen por ese nombre después del <code>podman load</code>.</li>
+<li>Actualice el badge de PostgreSQL en <code>README.md</code> y haga commit y push.</li>
+</ol>
+<div class="note w"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1L15 14H1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 6v4M8 11.5v1" stroke="currentColor" stroke-width="2"/></svg><div><b>Versión mayor (18 → 19)</b><p>Los datos de una versión mayor no se abren con la siguiente: hace falta migrarlos (<code>pg_upgrade</code> o dump y restore). Eso se resuelve en el CD, no solo cambiando la imagen.</p></div></div>

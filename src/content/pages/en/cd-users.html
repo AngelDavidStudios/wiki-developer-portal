@@ -1,0 +1,13 @@
+<h1>Users and groups</h1>
+<p>Users and groups are kept by hand in <code>users.yaml</code>: they aren't synchronized with the AD. Each person who signs in with AD FS needs a <code>User</code> whose <code>metadata.name</code> is their AD user (the UPN before the <code>@</code>).</p><div class="pre ed" data-file="deploy/backstage/catalog/users.yaml" data-lang="yaml" data-start="26" data-icon=yaml><pre><code>kind: User
+metadata:
+  name: TODO-usuario-admin           # AD user (UPN before the @)
+spec:
+  profile:
+    displayName: TODO Nombre Apellido
+    email: TODO-correo
+  memberOf: [admin]</code></pre></div><div class="tbl"><table class="stack"><thead><tr><th>Group</th><th>Role</th></tr></thead><tbody>
+<tr><td><code>admin</code></td><td><code>admins</code>: everything</td></tr>
+<tr><td><code>operator</code></td><td><code>operators</code>: view the catalog and use the templates</td></tr>
+<tr><td>None, or guest</td><td><code>lector</code>: read only</td></tr>
+</tbody></table></div><ol class="steps"><li><strong>Add the <code>User</code></strong> with <code>memberOf: [admin]</code> or <code>[operator]</code>.</li><li><strong>Commit</strong> the change in the branch of each environment where the person signs in, and deploy.</li></ol><p>To remove access, delete the <code>User</code> the same way.</p>

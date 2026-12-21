@@ -1,0 +1,19 @@
+<h1>Catalog and Azure DevOps discovery</h1>
+<p>The catalog has two sources: the local files in <code>deploy/backstage/catalog/</code>, loaded from <code>all.yaml</code>, and the Azure DevOps discovery, which finds the <code>catalog-info.yaml</code> at the root of the repositories of the organization.</p><div class="pre ed" data-file="deploy/backstage/app-config.shared.yaml" data-lang="yaml" data-start="37" data-icon=yaml><pre><code>catalog:
+  locations:
+    - type: file
+      target: /app/catalog/all.yaml
+  providers:
+    azureDevOps:
+      bank:
+        organization: TODO-organizacion-azure-devops
+        project: '*'
+        path: /catalog-info.yaml
+        schedule:
+          frequency: { minutes: 30 }
+          timeout: { minutes: 3 }</code></pre></div><p>It reads every project (<code>'*'</code>) with <code>ADO_PAT</code>, every 30 minutes; prod overrides it to every 60 minutes with a 5-minute timeout. The discovery module is our own (<code>azure-devops-discovery.ts</code>, in the image).</p><div class="tbl"><table class="stack"><thead><tr><th>Case</th><th>What to do</th></tr></thead><tbody>
+<tr><td>Repo with <code>catalog-info.yaml</code> at the root</td><td>Nothing: the discovery finds it</td></tr>
+<tr><td><code>catalog-info.yaml</code> in another folder</td><td>Add its URL to <code>targets</code> in <code>repos-azure-devops.yaml</code>: <code>https://dev.azure.com/&lt;organization&gt;/&lt;project&gt;/_git/&lt;repo&gt;?path=/&lt;path&gt;/catalog-info.yaml</code></td></tr>
+<tr><td>Component without <code>catalog-info.yaml</code></td><td>Copy <code>catalog-info.example.yaml</code> to <code>&lt;name&gt;.yaml</code>, fill it in and add <code>./&lt;name&gt;.yaml</code> to <code>spec.targets</code> in <code>all.yaml</code></td></tr>
+<tr><td>Systems</td><td><code>systems.yaml</code></td></tr>
+</tbody></table></div><div class="note"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 7v5M8 4v1" stroke="currentColor" stroke-width="2"/></svg><div><b>Bank TODOs</b><p>The Azure DevOps organization (<code>TODO-organizacion-azure-devops</code>). Forgejo is commented out: enable it only if repositories live there.</p></div></div>

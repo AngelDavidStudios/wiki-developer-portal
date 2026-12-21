@@ -1,0 +1,21 @@
+<h1>Tutorial: Desplegar una versión</h1>
+<p>En este tutorial despliega una versión de <code>backstage-hub</code> en dev y después la promueve a staging y prod.</p>
+<div class="note"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 7v5M8 4v1" stroke="currentColor" stroke-width="2"/></svg><div><b>Antes de empezar</b><p>El CD está configurado en los tres ambientes (vea <a href="/es/cd-set-up">Configurar el CD</a>) y el CI ya publicó la versión que quiere desplegar.</p></div></div>
+<h2 id="cd-t-steps-es">Pasos</h2>
+<ol class="steps">
+<li><strong>Busque la versión.</strong> En <strong>Artifacts → developer-portal-project → backstage-hub</strong>, pestaña <strong>Versions</strong>, copie la versión.<br>Resultado: una versión como <code>1.56.2-96.af9b69e</code>.</li>
+<li><strong>Escríbala en la rama <code>dev</code>.</strong> En <code>release.env</code>, cambie <code>PACKAGE_VERSION</code>, haga commit y push a <code>dev</code>.<br>Resultado: el CD de dev arranca y espera la aprobación.</li>
+</ol>
+<div class="pre ed" data-file="release.env" data-lang="env" data-start="1" data-icon=tune><pre><code># Azure Artifacts package this branch runs: promote = change PACKAGE_VERSION
+# TODO bank: version published by the CI (&lt;release&gt;-&lt;BuildId&gt;.&lt;commit&gt;)
+PACKAGE_VERSION=1.56.2-96.af9b69e
+APP_IMAGE=dev-portal.io/backstage-hub
+POSTGRES_IMAGE=dev-portal.io/backstage-hub-postgres:18.6</code></pre></div>
+<ol class="steps" start="3" style="counter-reset:s 2">
+<li><strong>Apruebe.</strong> En la ejecución, elija <strong>Review</strong> y después <strong>Approve</strong> (environment <code>devportal-dev</code>).<br>Resultado: corre el job <strong>Deploy to dev</strong>.</li>
+<li><strong>Espere la <a href="/es/cd-verify">Verification</a>.</strong><br>Resultado: la ejecución termina en verde y el log de <strong>Verification</strong> muestra los contenedores <code>repository</code> y <code>backstage</code> corriendo.</li>
+<li><strong>Abra el portal.</strong> Abra la URL de dev e inicie sesión con su usuario del Active Directory.<br>Resultado: el inicio de Backstage.</li>
+<li><strong>Promueva.</strong> Repita los pasos 2 a 4 en <code>staging</code> y después en <code>main</code> (prod), con la misma versión.</li>
+</ol>
+<h2 id="cd-t-next-es">Siguiente paso</h2>
+<p>Para volver a la versión anterior, vea <a href="/es/cd-rollback">Volver a una versión anterior</a>.</p>

@@ -1,0 +1,11 @@
+<h1>Prerequisites</h1>
+<div class="tbl"><table class="stack"><thead><tr><th>Requirement</th><th>Detail</th></tr></thead><tbody>
+<tr><td>Server</td><td>Windows Server 2022 with 4 vCPU, 8 GB of RAM and 100 GB of disk, with nested virtualization enabled (WSL 2 needs it)</td></tr>
+<tr><td>Local user</td><td>The user that owns the podman machine and runs the agent; it doesn't need to be an administrator</td></tr>
+<tr><td>Package</td><td><code>backstage-hub</code> published by the CI in the <code>developer-portal-project</code> feed</td></tr>
+<tr><td>Azure DevOps</td><td>Permission to create agent pools, environments, variable groups and pipelines in the project</td></tr>
+<tr><td>Azure Key Vault</td><td>One vault per environment, with a service connection that can read it</td></tr>
+<tr><td>AD FS</td><td>Windows Server 2019 or later (Backstage always uses PKCE) and the portal application registered (see <a href="/en/cd-adfs">AD FS sign-in</a>)</td></tr>
+<tr><td>HTTPS</td><td>A domain per environment and the TLS in front of Backstage, which listens on HTTP on port 7007</td></tr>
+<tr><td>Network from the server</td><td>Azure DevOps and Azure Artifacts (agent and discovery), AD FS on port 443 (Backstage), and GitHub releases while <code>server-dependencies.ps1</code> runs</td></tr>
+</tbody></table></div>

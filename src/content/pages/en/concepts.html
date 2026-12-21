@@ -1,0 +1,16 @@
+<h1>Concepts</h1>
+<p>Terms used in this guide.</p>
+<h2 id="c-package">Package</h2>
+<p>The <code>backstage-hub</code> Universal Package in Azure Artifacts. It holds a single file, <code>backstage-hub.tar</code>, with the Backstage image and the Postgres image. It is the only thing the CI delivers.</p>
+<h2 id="c-version">Package version</h2>
+<p><code>&lt;release&gt;-&lt;BuildId&gt;.&lt;commit&gt;</code>. It identifies which Backstage release it carries, which build produced it and which commit it came from. See <a href="/en/how-it-works">How it works</a>.</p>
+<h2 id="c-host">Host build</h2>
+<p>The application is compiled on the CI agent, not inside the container. <code>Containerfile-app</code> only packages the result. This is the method Backstage recommends.</p>
+<h2 id="c-digest">Base image by digest</h2>
+<p>Node and Postgres are referenced by their digest (<code>@sha256:…</code>), not by their tag: the build always uses exactly the same image, even if someone republishes the tag.</p>
+<h2 id="c-registry">Private registry</h2>
+<p>The bank's registry that the build pulls the base images from. The <code>REGISTRY</code> variable holds the registry and the organization.</p>
+<h2 id="c-feed">Feed</h2>
+<p><code>developer-portal-project</code>, the Azure Artifacts feed where the CI publishes the package and where the CD downloads it from.</p>
+<h2 id="c-environment">Environment and promotion</h2>
+<p>dev, staging and prod deploy the same package. Promoting means changing <code>PACKAGE_VERSION</code> in the environment's <code>release.env</code> in <code>devportal-cd</code>; nothing is built again.</p>

@@ -1,0 +1,47 @@
+<h1>How it works</h1>
+<p>A push to a branch starts the pipeline, which waits for the approval of the environment. Then a single job runs on the agent of that environment's server; each step calls a step of <code>pipelines/deploy.ps1</code>.</p>
+<figure>
+<div class="dia">
+<svg viewBox="0 0 980 260" role="img" aria-label="The eight steps of the CD job: Package version, Download, Package, Configuration, Postgres, Backstage, Verification and Clean old images.">
+<defs><marker id="g2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ah"/></marker><marker id="g2l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ahl"/></marker></defs>
+<rect class="bx" x="10" y="20" width="225" height="95" rx="8"/><text class="tt" x="24" y="47">1 · Package version</text><text class="mo" x="24" y="72">release.env</text><text class="mu" x="24" y="93">PACKAGE_VERSION</text>
+<rect class="bx" x="255" y="20" width="225" height="95" rx="8"/><text class="tt" x="269" y="47">2 · Download</text><text class="mo" x="269" y="72">UniversalPackages@1</text><text class="mu" x="269" y="93">backstage-hub.tar</text>
+<rect class="bx" x="500" y="20" width="225" height="95" rx="8"/><text class="tt" x="514" y="47">3 · Package</text><text class="mo" x="514" y="72">deploy.ps1 package</text><text class="mu" x="514" y="93">podman load</text>
+<rect class="bx" x="745" y="20" width="225" height="95" rx="8"/><text class="tt" x="759" y="47">4 · Configuration</text><text class="mo" x="759" y="72">deploy.ps1 config</text><text class="mu" x="759" y="93">podman secret · C:\devportal</text>
+<rect class="bx" x="745" y="155" width="225" height="95" rx="8"/><text class="tt" x="759" y="182">5 · Postgres</text><text class="mo" x="759" y="207">deploy.ps1 postgres</text><text class="mu" x="759" y="228">repository container</text>
+<rect class="hl" x="500" y="155" width="225" height="95" rx="8"/><text class="tt" x="514" y="182">6 · Backstage</text><text class="mo" x="514" y="207">deploy.ps1 backstage</text><text class="mu" x="514" y="228">backstage container · :7007</text>
+<rect class="bx" x="255" y="155" width="225" height="95" rx="8"/><text class="tt" x="269" y="182">7 · Verification</text><text class="mo" x="269" y="207">deploy.ps1 verify</text><text class="mu" x="269" y="228">readiness 200</text>
+<rect class="bx" x="10" y="155" width="225" height="95" rx="8"/><text class="tt" x="24" y="182">8 · Clean old images</text><text class="mo" x="24" y="207">deploy.ps1 clean</text><text class="mu" x="24" y="228">only the deployed version</text>
+<path class="ar" d="M235 67H251" marker-end="url(#g2)"/>
+<path class="ar" d="M480 67H496" marker-end="url(#g2)"/>
+<path class="ar" d="M725 67H741" marker-end="url(#g2)"/>
+<path class="ar" d="M857 115V151" marker-end="url(#g2)"/>
+<path class="ar" d="M745 202H729" marker-end="url(#g2)"/>
+<path class="ar" d="M500 202H484" marker-end="url(#g2)"/>
+<path class="ar" d="M255 202H239" marker-end="url(#g2)"/>
+</svg>
+</div>
+<figcaption>The steps of the <strong>Deploy to &lt;environment&gt;</strong> job. After them, <strong>Cleanup</strong> always deletes the downloaded package, even if a step failed.</figcaption>
+</figure>
+<h2 id="cd-trigger">Trigger and approval</h2>
+<p>A push to <code>main</code>, <code>staging</code> or <code>dev</code> starts the pipeline, unless it only changes <code>README.md</code> or <code>docs/</code>. It doesn't validate pull requests (<code>pr: none</code>). The run waits for the approval of <code>devportal-&lt;environment&gt;</code>.</p>
+<h2 id="cd-s-download">1–2. Version and download</h2>
+<p>Reads <code>PACKAGE_VERSION</code> from <code>release.env</code>, and <code>UniversalPackages@1</code> downloads that version of <code>backstage-hub</code> to <code>$(Pipeline.Workspace)/package</code>.</p>
+<h2 id="cd-s-package">3. Package</h2>
+<p>Runs <code>podman load</code> on <code>backstage-hub.tar</code> and checks that both images, <code>APP_IMAGE:PACKAGE_VERSION</code> and <code>POSTGRES_IMAGE</code>, are in podman.</p>
+<h2 id="cd-s-config">4. Configuration</h2>
+<ul>
+<li>It's the only step that receives the secrets (<code>env:</code>). It stops if one is missing: a secret that isn't in Key Vault or in the variable group arrives as <code>$(NAME)</code>.</li>
+<li>Creates or replaces one podman secret per variable.</li>
+<li>Recreates <code>C:\devportal\config</code>, <code>catalog</code>, <code>rbac</code> and <code>repository</code> with the files of the branch.</li>
+</ul>
+<h2 id="cd-s-postgres">5. Postgres</h2>
+<p>Creates the <code>backstage-net</code> network if it doesn't exist. Recreates <code>repository</code> only if its image changed or it isn't running; the data stays in the volume. Then it waits up to 5 minutes for <code>pg_isready</code>. On an empty volume, <code>init-user-db.sh</code> creates the Backstage user and database.</p>
+<h2 id="cd-s-backstage">6. Backstage</h2>
+<p>Removes the <code>backstage</code> container and runs it again with the version in <code>release.env</code>. With one replica, the portal is down while the new container starts.</p>
+<h2 id="cd-s-verify">7. Verification</h2>
+<p>Waits up to 5 minutes for <code>/.backstage/health/v1/readiness</code> to answer 200. Then it shows both containers (<code>podman ps</code>) and the first 30 lines of the log with <code>error</code> or <code>warn</code>. If Backstage doesn't get ready, it shows the last 50 lines of the log and fails.</p>
+<h2 id="cd-s-clean">8. Clean old images</h2>
+<p>Deletes the other <code>backstage-hub</code> images: only the deployed version stays on the server.</p>
+<h2 id="cd-timing">How long it takes</h2>
+<p>In a test run on Windows Server 2022, the job took 1 min 51 s: 19 s for the download, 22 s for <code>podman load</code>, 11 s for Postgres, 4 s for Backstage and about 40 s until the readiness answered.</p>

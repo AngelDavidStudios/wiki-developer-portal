@@ -1,0 +1,10 @@
+<h1>Roles y permisos</h1>
+<p>Los permisos usan el plugin de RBAC. <code>rbac-policies.csv</code> define los dos roles fijos y los grupos que los tienen; la imagen pone <code>lector</code> como rol por defecto. Backstage recarga el archivo cuando cambia.</p><div class="tbl"><table class="stack"><thead><tr><th>Rol</th><th>Grupo</th><th>Puede</th></tr></thead><tbody>
+<tr><td><code>admins</code></td><td><code>admin</code></td><td>Todo: catálogo (leer, registrar, actualizar, borrar), plantillas y sus ejecuciones, RBAC, Adoption Insights</td></tr>
+<tr><td><code>operators</code></td><td><code>operator</code></td><td>Usar las plantillas y ver o cancelar sus ejecuciones; ningún permiso <code>catalog.*</code></td></tr>
+<tr><td><code>lector</code></td><td>Todos los demás y el invitado</td><td>Leer el catálogo, las plantillas y las métricas de Scorecard</td></tr>
+</tbody></table></div><div class="pre ed" data-file="deploy/backstage/rbac/rbac-policies.csv" data-lang="" data-start="21" data-icon=settings><pre><code>p, role:default/operators, scaffolder-action, use, allow
+p, role:default/operators, scaffolder.task.create, create, allow
+p, role:default/operators, scaffolder.task.read, read, allow
+p, role:default/operators, scaffolder.task.cancel, use, allow
+g, group:default/operator, role:default/operators</code></pre></div><p><code>admins</code> y <code>operators</code> son de solo lectura en la pantalla de RBAC: cambian con un commit y un despliegue. Los admins pueden crear otros roles desde esa pantalla; esos se guardan en Postgres.</p><p>Los operators no registran entidades: el catálogo lo llena el discovery, por eso las plantillas no usan <code>catalog:register</code>.</p>

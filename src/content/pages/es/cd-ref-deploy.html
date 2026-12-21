@@ -1,0 +1,13 @@
+<h1>deploy.ps1</h1>
+<p>PowerShell 5.1. Lee <code>release.env</code> y necesita <code>ENVIRONMENT</code>; corre con el usuario dueño de la máquina de podman.</p><div class="pre term"><pre><code><span class="cmd">$env:ENVIRONMENT = 'dev'; powershell -File pipelines\deploy.ps1 verify</span></code></pre></div><div class="tbl"><table class="stack"><thead><tr><th>Paso</th><th>Qué hace</th></tr></thead><tbody>
+<tr><td><code>package</code></td><td><code>podman load</code> de <code>backstage-hub.tar</code> y revisa las dos imágenes</td></tr>
+<tr><td><code>config</code></td><td>Revisa las variables, crea los secretos de podman con <code>--replace</code> y copia config, catálogo, RBAC e <code>init-user-db.sh</code> a <code>C:\devportal</code></td></tr>
+<tr><td><code>postgres</code></td><td>Crea <code>backstage-net</code> si falta, recrea <code>repository</code> solo si cambió su imagen o no corre, y espera <code>pg_isready</code> (5 min)</td></tr>
+<tr><td><code>backstage</code></td><td>Borra y corre <code>backstage</code> con la versión de <code>release.env</code></td></tr>
+<tr><td><code>verify</code></td><td>Espera el readiness (5 min), muestra <code>podman ps</code> y las primeras 30 líneas con <code>error</code> o <code>warn</code></td></tr>
+<tr><td><code>clean</code></td><td>Borra las demás imágenes de <code>APP_IMAGE</code></td></tr>
+</tbody></table></div><div class="tbl"><table class="stack"><thead><tr><th>Valor</th><th>Por defecto</th></tr></thead><tbody>
+<tr><td><code>PACKAGE_DIR</code></td><td><code>package\</code> en el repositorio; el pipeline pone <code>$(Pipeline.Workspace)/package</code></td></tr>
+<tr><td>Carpeta de despliegue</td><td><code>C:\devportal</code></td></tr>
+<tr><td>Red</td><td><code>backstage-net</code></td></tr>
+</tbody></table></div><p>Los secretos que exige <code>config</code> son todos los <code>${NOMBRE}</code> de <code>app-config.shared.yaml</code> y del archivo del ambiente, más <code>POSTGRES_HOST</code>, <code>POSTGRES_PORT</code>, <code>POSTGRES_USER</code>, <code>POSTGRES_DB</code>, <code>POSTGRES_ADMIN_PASSWORD</code> y <code>BACKSTAGE_DB_PASSWORD</code>.</p>

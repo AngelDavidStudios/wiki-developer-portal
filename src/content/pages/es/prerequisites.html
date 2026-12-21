@@ -1,0 +1,17 @@
+<h1>Requisitos previos</h1>
+<h2 id="agente-req-es">Agente del CI</h2>
+<div class="tbl"><table class="stack"><thead><tr><th>Requisito</th><th>Detalle</th></tr></thead><tbody>
+<tr><td>Agente self-hosted</td><td>Con <code>bash</code>: los steps del pipeline son <code>script:</code> de bash. Usa <code>git</code>, <code>sed</code>, <code>awk</code>, <code>tar</code> y <code>xargs</code>.</td></tr>
+<tr><td>Node <strong>24.24.0</strong></td><td>Exactamente la versión de <code>NODE_VERSION</code> en <code>versions.env</code>; el script se detiene si es otra. No hace falta corepack: el script usa el yarn de la app.</td></tr>
+<tr><td>podman</td><td>Sin root, en el mismo usuario que el agente. En un agente que no es amd64, el build corre emulado (en Linux, con <code>qemu-user-static</code>).</td></tr>
+<tr><td>Salida de red</td><td>Azure DevOps y su almacenamiento de Artifacts (<code>*.vsblob.visualstudio.com</code>), el registry privado y npm (los paquetes de <code>yarn.lock</code>).</td></tr>
+</tbody></table></div>
+<h2 id="registry-req-es">Registry privado</h2>
+<p>Con un usuario de solo lectura para el CI. Las imágenes base se copian en el <a href="/es/base-images">paso siguiente</a>.</p>
+<h2 id="azure-es">Azure DevOps y Key Vault</h2>
+<ul>
+<li>Un proyecto de Azure DevOps con el repositorio <code>devportal-ci</code>.</li>
+<li>Un Azure Key Vault y una service connection de Azure Resource Manager con permiso <strong>Get</strong> y <strong>List</strong> sobre sus secretos.</li>
+<li>Permiso para crear feeds de Azure Artifacts, variable groups y agent pools en el proyecto.</li>
+</ul>
+<div class="note w"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1L15 14H1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 6v4M8 11.5v1" stroke="currentColor" stroke-width="2"/></svg><div><b>Key Vault con private endpoint</b><p>Si el vault está detrás de un private endpoint, use el modelo de permisos <em>Vault access policy</em>: Azure DevOps no llega a un vault con RBAC privado.</p></div></div>

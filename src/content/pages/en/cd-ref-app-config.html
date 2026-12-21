@@ -1,0 +1,19 @@
+<h1>app-config</h1>
+<p>Order of load: the image's <code>app-config.yaml</code>, <code>app-config.shared.yaml</code> and <code>app-config.&lt;environment&gt;.yaml</code>. The last one wins.</p><div class="tbl"><table class="stack"><thead><tr><th>Key in app-config.shared.yaml</th><th>Value</th></tr></thead><tbody>
+<tr><td><code>app.analytics.adoptionInsights.maxBufferSize</code></td><td><code>100</code> (the default sends 5 events every 2 s)</td></tr>
+<tr><td><code>backend.database</code></td><td>One schema per plugin (<code>pluginDivisionMode: schema</code>), pools of up to 5 connections, database <code>${POSTGRES_DB}</code></td></tr>
+<tr><td><code>auth</code></td><td><code>production</code>, guest and OIDC with AD FS (see <a href="/en/cd-adfs">AD FS sign-in</a>)</td></tr>
+<tr><td><code>catalog</code></td><td><code>/app/catalog/all.yaml</code> and the <code>bank</code> Azure DevOps provider</td></tr>
+<tr><td><code>integrations.azure</code></td><td><code>dev.azure.com</code> with <code>${ADO_PAT}</code></td></tr>
+<tr><td><code>techdocs.publisher.local</code></td><td><code>/app/techdocs</code></td></tr>
+</tbody></table></div><div class="pre ed" data-file="deploy/environments/prod/app-config.prod.yaml" data-lang="yaml" data-start="1" data-icon=yaml><pre><code># TODO bank: portal URL; TLS ends in front of Backstage (it listens on http 7007)
+app:
+  baseUrl: &amp;url https://TODO-dominio-prod
+backend:
+  baseUrl: *url
+catalog:
+  providers:
+    azureDevOps:
+      bank:
+        schedule:
+          frequency: { minutes: 60 }</code></pre></div><p>dev and staging have only <code>app.baseUrl</code> and <code>backend.baseUrl</code>; prod also runs the discovery every 60 minutes.</p>

@@ -1,0 +1,18 @@
+<h1>Concepts</h1>
+<p>Terms used in this guide.</p>
+<h2 id="cd-c-branch">Branch = environment</h2>
+<p><code>main</code> deploys prod; <code>staging</code> and <code>dev</code> deploy the environment with their name. The pipeline takes the environment from the branch name and uses it to pick the variable group, the Azure DevOps environment, the agent pool and the <code>app-config</code>.</p>
+<h2 id="cd-c-release">release.env</h2>
+<p>The only file that changes between branches: <code>PACKAGE_VERSION</code> (the version to deploy) and the names of the two images inside the package (<code>APP_IMAGE</code> and <code>POSTGRES_IMAGE</code>).</p>
+<h2 id="cd-c-promote">Promotion and rollback</h2>
+<p>Promoting is deploying to the next environment the version tested in the previous one: the same <code>PACKAGE_VERSION</code> on another branch. Rolling back is writing the previous version. Nothing is rebuilt.</p>
+<h2 id="cd-c-approval">Environment and approval</h2>
+<p><code>devportal-&lt;environment&gt;</code> in Azure DevOps. Its <strong>Approvals and checks</strong> pause the run until someone approves it.</p>
+<h2 id="cd-c-secrets">Secrets</h2>
+<p>They live in Azure Key Vault and reach the pipeline through the <code>devportal-&lt;environment&gt;</code> variable group. The <strong>Configuration</strong> step turns each one into a podman secret of type <code>env</code>, which the containers receive as an environment variable.</p>
+<h2 id="cd-c-machine">Podman machine</h2>
+<p>On Windows, podman runs Linux containers inside a WSL 2 machine that belongs to one local user of the server. The agent runs as that same user; otherwise <code>podman</code> doesn't find the machine.</p>
+<h2 id="cd-c-config">Configuration in layers</h2>
+<p>Backstage loads, in order, the image's <code>app-config.yaml</code>, <code>app-config.shared.yaml</code> and <code>app-config.&lt;environment&gt;.yaml</code>. The last one wins.</p>
+<h2 id="cd-c-files">C:\devportal</h2>
+<p>Every deployment copies the configuration, the catalog, the RBAC policies and <code>init-user-db.sh</code> there, and the containers mount them read-only. They don't mount from the agent's work folder, because later jobs clean it.</p>

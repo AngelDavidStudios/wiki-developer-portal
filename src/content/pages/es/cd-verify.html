@@ -1,0 +1,8 @@
+<h1>Verificar un despliegue</h1>
+<p>El step <strong>Verification</strong> ya espera el readiness y lista los errores y avisos del log. Para revisar a mano, abra una sesión en el servidor con el usuario dueño de la máquina de podman.</p><div class="tbl"><table class="stack"><thead><tr><th>Revisión</th><th>Comando</th><th>Esperado</th></tr></thead><tbody>
+<tr><td>Contenedores</td><td><code>podman ps</code></td><td><code>repository</code> y <code>backstage</code> con estado <code>Up</code></td></tr>
+<tr><td>Versión</td><td><code>podman inspect backstage --format "{{.ImageName}}"</code></td><td><code>dev-portal.io/backstage-hub:&lt;PACKAGE_VERSION&gt;</code></td></tr>
+<tr><td>Readiness</td><td><code>Invoke-WebRequest http://localhost:7007/.backstage/health/v1/readiness -UseBasicParsing</code></td><td><code>StatusCode</code> 200</td></tr>
+<tr><td>Log</td><td><code>podman logs --tail 50 backstage</code></td><td>Sin líneas <code>error</code></td></tr>
+<tr><td>Postgres</td><td><code>podman exec repository pg_isready -U postgres</code></td><td><code>accepting connections</code></td></tr>
+</tbody></table></div><p>En el navegador, abra la URL del ambiente e inicie sesión: ve el inicio de Backstage.</p>

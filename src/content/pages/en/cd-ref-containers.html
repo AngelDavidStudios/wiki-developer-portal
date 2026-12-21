@@ -1,0 +1,11 @@
+<h1>Containers and volumes</h1>
+<div class="tbl"><table class="stack"><thead><tr><th>Option</th><th><code>repository</code></th><th><code>backstage</code></th></tr></thead><tbody>
+<tr><td>Image</td><td><code>POSTGRES_IMAGE</code></td><td><code>APP_IMAGE:PACKAGE_VERSION</code></td></tr>
+<tr><td>Network</td><td><code>backstage-net</code></td><td><code>backstage-net</code></td></tr>
+<tr><td>Restart</td><td><code>--restart=always</code></td><td><code>--restart=always</code></td></tr>
+<tr><td>Resources</td><td><code>--cpus 1 --memory 1g</code></td><td><code>--cpus 1 --memory 2g</code></td></tr>
+<tr><td>Port</td><td>None</td><td><code>-p 7007:7007</code></td></tr>
+<tr><td>Volumes</td><td><code>repository-data</code>, <code>C:\devportal\repository</code> (ro)</td><td><code>backstage-techdocs</code> (<code>:U</code>), <code>C:\devportal\config</code>, <code>catalog</code>, <code>rbac</code> (ro)</td></tr>
+<tr><td>Secrets</td><td><code>POSTGRES_ADMIN_PASSWORD</code> → <code>POSTGRES_PASSWORD</code>; <code>BACKSTAGE_DB_PASSWORD</code>; <code>POSTGRES_USER</code> → <code>BACKSTAGE_DB_USER</code>; <code>POSTGRES_DB</code> → <code>BACKSTAGE_DB_NAME</code></td><td>Every variable of the <code>app-config</code> and the Postgres connection; <code>BACKSTAGE_DB_PASSWORD</code> → <code>POSTGRES_PASSWORD</code></td></tr>
+<tr><td>Other</td><td><code>PGDATA=/var/lib/postgresql/data/pgdata</code>, <code>-c max_connections=200</code></td><td><code>--config</code> app-config.shared.yaml, app-config.&lt;env&gt;.yaml</td></tr>
+</tbody></table></div><p><code>init-user-db.sh</code> runs only with the volume empty: it creates the Backstage user (<code>NOSUPERUSER NOCREATEDB NOCREATEROLE</code>) and database, and grants <code>CONNECT</code>, <code>CREATE</code> and <code>TEMPORARY</code> (the search module indexes with temporary tables).</p>

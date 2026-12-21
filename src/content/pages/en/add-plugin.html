@@ -1,0 +1,15 @@
+<h1>Add a plugin</h1>
+<ol class="steps">
+<li>Add the package to the matching workspace, with the version aligned with the Backstage release:</li>
+</ol>
+<div class="pre term"><pre><code><span class="cmd">cd images/backstage-image/app</span>
+<span class="cmd">yarn --cwd packages/backend add &lt;package&gt;@^&lt;version&gt;   <span class="c"># or packages/app</span></span></code></pre></div>
+<ol class="steps" start="2" style="counter-reset:s 1">
+<li>If it's a backend plugin, register it in <code>packages/backend/src/index.ts</code>. Frontend plugins are discovered automatically (<code>app.packages: all</code>).</li>
+</ol>
+<div class="pre ed" data-file="packages/backend/src/index.ts" data-lang="ts" data-start="0" data-icon=typescript><pre><code>backend.add(import(&#x27;&lt;package&gt;&#x27;));</code></pre></div>
+<ol class="steps" start="3" style="counter-reset:s 2">
+<li>If it needs shared configuration, it goes in <code>app/app-config.yaml</code>; if it changes per environment, in the <code>app-config</code> of <code>devportal-cd</code>.</li>
+<li>Commit <code>package.json</code>, <code>yarn.lock</code> and <code>index.ts</code>.</li>
+</ol>
+<div class="note w"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1L15 14H1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 6v4M8 11.5v1" stroke="currentColor" stroke-width="2"/></svg><div><b>app.extensions</b><p>It lives only in <code>app/app-config.yaml</code>. Lists are replaced: an environment <code>app-config</code> that defines it wipes out the home page, the language and the header settings.</p></div></div>

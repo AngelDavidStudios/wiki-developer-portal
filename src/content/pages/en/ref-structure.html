@@ -1,0 +1,12 @@
+<h1>Repository structure</h1>
+<div class="pre"><pre><code>.
+├── azure-pipelines.yml          <span class="c"># Build → Test → Artifact Repository</span>
+├── dependencies/
+│   └── server-dependencies.ps1  <span class="c"># WSL and podman for the server (Windows Server 2022)</span>
+├── images/
+│   ├── backstage-image/         <span class="c"># the Backstage app, Containerfile-app, versions.env</span>
+│   └── repository-image/        <span class="c"># Postgres by digest (versions.env)</span>
+├── pipelines/
+│   └── build-image.sh           <span class="c"># the CI, step by step</span>
+└── qa/
+    └── k6/                      <span class="c"># load tests</span></code></pre></div>

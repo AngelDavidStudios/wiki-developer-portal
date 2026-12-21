@@ -12,7 +12,8 @@
     "lint": "run-s \"lint:*\"",
     "lint:oxlint": "oxlint . --fix",
     "lint:eslint": "eslint . --fix --cache",
-    "format": "oxfmt src/"
+    "format": "oxfmt src/",
+    "extract": "node scripts/extract-wiki.mjs ../wiki/index.html"
   },
   "dependencies": {
     "vue": "^3.5.47",

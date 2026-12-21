@@ -1,0 +1,10 @@
+<h1>Bank TODOs</h1>
+<p>What the bank completes before the first deployment. In the files they appear as <code>TODO bank:</code> (comments) and <code>TODO-...</code> (values). Find them with <code>git grep -n TODO</code>.</p><div class="tbl"><table class="stack"><thead><tr><th>Where</th><th>What to put</th></tr></thead><tbody>
+<tr><td><code>azure-pipelines.yml</code></td><td>Project of the feed (<code>TODO-bank-project</code>)</td></tr>
+<tr><td><code>release.env</code></td><td><code>PACKAGE_VERSION</code> published by the CI, in each branch</td></tr>
+<tr><td><code>deploy/environments/&lt;env&gt;/app-config.&lt;env&gt;.yaml</code></td><td>URL of the portal of each environment (<code>TODO-dominio-&lt;env&gt;</code>)</td></tr>
+<tr><td><code>deploy/backstage/app-config.shared.yaml</code></td><td>Azure DevOps organization; <code>NODE_EXTRA_CA_CERTS</code> if AD FS uses the internal CA; session duration according to the AD FS <code>SsoLifetime</code>; Forgejo, only if repositories live there</td></tr>
+<tr><td><code>deploy/backstage/catalog/users.yaml</code></td><td>AD user, name and email of the admin and the operator</td></tr>
+<tr><td>Azure DevOps</td><td>One agent pool per environment, with the agent of its server</td></tr>
+<tr><td>Server</td><td>Start the podman machine with Windows; HTTPS in front of Backstage</td></tr>
+</tbody></table></div>

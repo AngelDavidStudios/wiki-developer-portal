@@ -1,0 +1,11 @@
+<h1>Run and publish</h1>
+<h2 id="auto">Automatic run</h2>
+<p>A push to <code>main</code> that changes <code>images/</code>, <code>pipelines/build-image.sh</code> or <code>azure-pipelines.yml</code> starts the pipeline.</p>
+<h2 id="manual">Manual run</h2>
+<ol class="steps">
+<li>Open <strong>Pipelines</strong> and choose the <code>devportal-ci</code> pipeline.</li>
+<li>Choose <strong>Run pipeline</strong>, branch <code>main</code>, and <strong>Run</strong>.</li>
+</ol>
+<h2 id="result">Result</h2>
+<p>A successful run ends with the three stages green and one package published (<strong>1 published</strong>):</p>
+<figure class="shot"><a href="img/capturas/pipeline-ejecucion.jpg" target="_blank" rel="noopener"><img src="/img/capturas/pipeline-ejecucion.jpg" alt="Summary of a pipeline run with Build Stage, Automated Test and Artifact Repository green" loading="lazy"></a><figcaption>Summary of a run: the commit, the duration and the three stages. Real screenshot; the organization, project, user and agent names were changed.</figcaption></figure>

@@ -1,0 +1,47 @@
+<h1>Plugins</h1>
+<p>The image is the <code>create-app</code> app plus the plugins on this page. Versions are the ones in <code>yarn.lock</code>. Frontend plugins are discovered automatically (<code>app.packages: all</code>); backend plugins are registered in <code>packages/backend/src/index.ts</code>.</p>
+<h2 id="plugins-auth">Sign-in and permissions</h2>
+<div class="tbl"><table class="stack"><thead><tr><th>Plugin</th><th>Packages and version</th><th>Configuration</th></tr></thead><tbody>
+<tr><td>Sign-in with Active Directory through AD FS (OIDC)</td><td><code>@backstage/plugin-auth-backend-module-oidc-provider</code> 0.4.22<br><code>@backstage/core-app-api</code> 1.20.6</td><td><code>auth.providers.oidc</code> in <code>app-config.shared.yaml</code> of <code>devportal-cd</code>. Our profile and resolver in <code>adfs.ts</code>: the AD user comes from the <code>upn</code> of the ID token.</td></tr>
+<tr><td>RBAC: roles, CSV policies and administration screen</td><td><code>@backstage-community/plugin-rbac-backend</code> 8.1.6<br><code>@backstage-community/plugin-rbac</code> 2.3.6</td><td><code>permission.rbac</code> in <code>app-config.yaml</code>; <code>rbac-policies.csv</code> from <code>devportal-cd</code>, mounted in <code>/app/rbac</code>. Replaces the allow-all policy of <code>create-app</code>.</td></tr>
+</tbody></table></div>
+<h2 id="plugins-ui">Interface (like Developer Hub)</h2>
+<div class="tbl"><table class="stack"><thead><tr><th>Plugin</th><th>Packages and version</th><th>Configuration</th></tr></thead><tbody>
+<tr><td>Global header: search, Self-service, favorites, Help, notifications and profile</td><td><code>@red-hat-developer-hub/backstage-plugin-global-header</code> 3.2.0</td><td>Exact version: 3.2.1 and later show the Red Hat logo with the automatic theme. Without the application launcher or the Red Hat logo (<code>app.extensions</code>).</td></tr>
+<tr><td>Menu, pages and theme</td><td><code>@red-hat-developer-hub/backstage-plugin-app-defaults</code> 1.13.0<br><code>@red-hat-developer-hub/backstage-plugin-theme</code> 1.5.0</td><td>Discovered automatically</td></tr>
+<tr><td>Home page: each user adds, removes, moves and resizes cards</td><td><code>@red-hat-developer-hub/backstage-plugin-homepage</code> 3.2.0<br><code>@red-hat-developer-hub/backstage-plugin-homepage-backend</code> 0.7.0</td><td><code>page:homepage</code> in <code>app.extensions</code> and <code>homepage.defaultWidgets</code> in <code>app-config.yaml</code></td></tr>
+<tr><td>Spanish</td><td><code>@red-hat-developer-hub/backstage-plugin-translations</code> 0.7.0<br><code>@red-hat-developer-hub/backstage-plugin-translations-backend</code> 0.7.0</td><td><code>translations/*.json</code>; <code>api:app/app-language</code> with Spanish by default and English in Settings</td></tr>
+</tbody></table></div>
+<h2 id="plugins-usage">Usage, quality and metrics</h2>
+<div class="tbl"><table class="stack"><thead><tr><th>Plugin</th><th>Packages and version</th><th>Configuration</th></tr></thead><tbody>
+<tr><td>Adoption Insights</td><td><code>@red-hat-developer-hub/backstage-plugin-adoption-insights</code> 1.1.0<br><code>@red-hat-developer-hub/backstage-plugin-analytics-module-adoption-insights</code> 1.1.0<br><code>@red-hat-developer-hub/backstage-plugin-adoption-insights-backend</code> 1.1.0</td><td>Permissions in <code>rbac-policies.csv</code> of <code>devportal-cd</code></td></tr>
+<tr><td>Scorecard: quality of <code>catalog-info.yaml</code></td><td><code>@red-hat-developer-hub/backstage-plugin-scorecard</code> 4.6.0<br><code>@red-hat-developer-hub/backstage-plugin-scorecard-backend</code> 4.6.0<br><code>@red-hat-developer-hub/backstage-plugin-scorecard-backend-module-catalog</code> 0.2.0</td><td><code>scorecard</code> in <code>app-config.yaml</code></td></tr>
+<tr><td>Prometheus metrics (<code>/metrics</code> on port 9464)</td><td><code>@opentelemetry/sdk-node</code> 0.223.0<br><code>@opentelemetry/exporter-prometheus</code> 0.223.0<br><code>@opentelemetry/auto-instrumentations-node</code> 0.81.0<br><code>@opentelemetry/instrumentation-runtime-node</code> 0.36.0<br><code>@opentelemetry/host-metrics</code> 0.39.0<br><code>@opentelemetry/api</code> 1.9.1</td><td><code>packages/backend/src/instrumentation.js</code>, loaded with <code>--require</code> by the <code>ENTRYPOINT</code>. Port 9464 stays inside the container. Metrics only: no traces or logs.</td></tr>
+</tbody></table></div>
+<h2 id="plugins-integrations">Integrations</h2>
+<div class="tbl"><table class="stack"><thead><tr><th>Plugin</th><th>Packages and version</th><th>Configuration</th></tr></thead><tbody>
+<tr><td>Azure DevOps: catalog and templates</td><td><code>@backstage/plugin-scaffolder-backend-module-azure</code> 0.2.27<br>Our module <code>azure-devops-discovery.ts</code></td><td><code>catalog.providers.azureDevOps</code> and <code>integrations.azure</code>. The discovery lists the repositories through the Git API, without Code Search; it replaces <code>@backstage/plugin-catalog-backend-module-azure</code> until Backstage publishes <code>discoveryMethod: listing</code>.</td></tr>
+<tr><td>Forgejo (gitea), <strong>not enabled</strong></td><td><code>@backstage/plugin-catalog-backend-module-gitea</code> 0.1.17<br><code>@backstage/plugin-scaffolder-backend-module-gitea</code> 0.2.26</td><td>Exact versions. <code>catalog.providers.gitea</code> and <code>integrations.gitea</code> commented out in <code>app-config.shared.yaml</code> of <code>devportal-cd</code> (bank TODO)</td></tr>
+<tr><td>TechDocs</td><td><code>@backstage/plugin-techdocs-backend</code> 2.4.0 (<code>create-app</code>)<br><code>mkdocs-techdocs-core</code> 1.7.1 in the image</td><td><code>techdocs.generator.runIn: local</code></td></tr>
+<tr><td>Event bus: catalog, signals and notifications</td><td><code>@backstage/plugin-events-backend</code> 0.6.7</td><td><code>events</code> in <code>app-config.yaml</code></td></tr>
+<tr><td>APIs with <code>$openapi</code> and <code>$asyncapi</code></td><td><code>@backstage/plugin-catalog-backend-module-openapi</code> 0.2.27</td><td>—</td></tr>
+</tbody></table></div>
+<h2 id="plugins-own">Our code inside app/</h2>
+<div class="tbl"><table class="stack"><thead><tr><th>What</th><th>Where</th></tr></thead><tbody>
+<tr><td>Sign-in page with AD FS</td><td><code>packages/app/src/modules/signIn/</code> (in <code>App.tsx</code>)</td></tr>
+<tr><td>AD FS profile and resolver</td><td><code>packages/backend/src/modules/adfs.ts</code></td></tr>
+<tr><td>Azure DevOps discovery</td><td><code>packages/backend/src/modules/azure-devops-discovery.ts</code></td></tr>
+<tr><td>Line before the profile in the header</td><td><code>packages/app/src/modules/header/</code></td></tr>
+<tr><td>Welcome on the home page</td><td><code>packages/app/src/modules/home/</code></td></tr>
+<tr><td>Backend plugin registration</td><td><code>packages/backend/src/index.ts</code></td></tr>
+<tr><td>Shared configuration</td><td><code>app-config.yaml</code>: home page, language, TechDocs, RBAC, Scorecard</td></tr>
+</tbody></table></div>
+<h2 id="plugins-pinned">Pinned versions</h2>
+<p>In <code>resolutions</code> of <code>app/package.json</code>:</p>
+<div class="tbl"><table class="stack"><thead><tr><th>Package</th><th>Version</th><th>Why</th></tr></thead><tbody>
+<tr><td><code>@yarnpkg/core</code></td><td>4.9.1</td><td>4.9.2 was published broken</td></tr>
+<tr><td><code>typeorm-adapter</code></td><td>1.9.0</td><td>1.10.0 (required by the RBAC backend) runs <code>require(&quot;mongodb&quot;)</code> without declaring it and the backend doesn't start; Developer Hub 1.10.4 uses 1.9.0</td></tr>
+<tr><td><code>@backstage/ui</code></td><td>^0.19.0</td><td>The Red Hat plugins bring 0.17.1; with two copies, the tabs reload the page</td></tr>
+</tbody></table></div>
+<h2 id="plugins-duplicates">Known duplicates</h2>
+<p>The community plugins are one release behind and Backstage tolerates it: <code>@backstage/backend-defaults</code> 0.17.8 (from <code>plugin-rbac-backend</code>), <code>@backstage/plugin-notifications</code> 0.5.20 and <code>@backstage/plugin-signals-react</code> 0.0.25 (from the Red Hat header, also in its 3.2.0). They go away when those plugins are updated.</p>

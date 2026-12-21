@@ -1,0 +1,17 @@
+<h1>Estructura del repositorio</h1>
+<div class="pre"><pre><code>devportal-cd/
+├── azure-pipelines.yml          # the CD
+├── release.env                  # version of this branch
+├── pipelines/deploy.ps1         # package, config, postgres, backstage, verify, clean
+├── deploy/
+│   ├── backstage/
+│   │   ├── app-config.shared.yaml
+│   │   ├── catalog/             # all.yaml, users.yaml, systems.yaml, ...
+│   │   └── rbac/rbac-policies.csv
+│   ├── environments/
+│   │   ├── dev/app-config.dev.yaml
+│   │   ├── staging/app-config.staging.yaml
+│   │   └── prod/app-config.prod.yaml
+│   └── repository/init-user-db.sh
+├── secrets/secrets.example.env  # names only
+└── docs/architecture.png</code></pre></div><p>Las tres ramas tienen los mismos archivos; solo cambia <code>release.env</code>. <code>.gitattributes</code> deja <code>*.sh</code> con LF, porque corre dentro de un contenedor Linux.</p>

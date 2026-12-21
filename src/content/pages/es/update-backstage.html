@@ -1,0 +1,16 @@
+<h1>Actualizar Backstage</h1>
+<p>La app se generó una vez con <code>create-app</code> y se versiona en el repositorio. Se actualiza una release por vez, en una rama.</p>
+<ol class="steps">
+<li>En <code>images/backstage-image/app/</code>, suba todos los paquetes juntos:</li>
+</ol>
+<div class="pre term"><pre><code><span class="cmd">yarn backstage-cli versions:bump --release &lt;x.y.z&gt; \
+  --pattern '@{backstage,backstage-community}/*'</span></code></pre></div>
+<ol class="steps" start="2" style="counter-reset:s 1">
+<li>Con el <a href="https://backstage.github.io/upgrade-helper/">Upgrade Helper</a>, aplique los cambios de la plantilla de <code>create-app</code> entre las dos versiones.</li>
+<li>Corra el codemod de la release, primero con <code>--dry-run</code>.</li>
+<li>Suba los plugins de Red Hat a las versiones alineadas con la nueva release.</li>
+<li>Revise las <code>resolutions</code> de <code>app/package.json</code>: si Backstage sube <code>@backstage/ui</code>, suba la resolución al mismo rango; si los plugins de Red Hat ya usan esa línea, quítela.</li>
+<li>Corra <code>yarn tsc</code> y <code>yarn build:backend</code>, y haga commit de <code>package.json</code>, <code>yarn.lock</code> y <code>backstage.json</code>.</li>
+</ol>
+<div class="note"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 7v5M8 4v1" stroke="currentColor" stroke-width="2"/></svg><div><b>Cuarentena de 3 días</b><p><code>app/.yarnrc.yml</code> trae <code>npmMinimalAgeGate: 3d</code>: yarn no instala versiones publicadas hace menos de 3 días. Una release recién salida puede no instalarse todavía.</p></div></div>
+<div class="note w"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1L15 14H1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 6v4M8 11.5v1" stroke="currentColor" stroke-width="2"/></svg><div><b>Migraciones de la base</b><p>Las releases migran la base de Postgres al arrancar y no tienen vuelta atrás automática. Pruebe en dev antes de promover a prod.</p></div></div>

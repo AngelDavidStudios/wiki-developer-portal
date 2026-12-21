@@ -1,0 +1,14 @@
+<h1>Tutorial: Publish your first package</h1>
+<p>In this tutorial you set up the CI in an Azure DevOps project and publish the first version of <code>backstage-hub</code>. Each step links to its page with the details.</p>
+<div class="note"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 7v5M8 4v1" stroke="currentColor" stroke-width="2"/></svg><div><b>Before you begin</b><p>Check the <a href="/en/prerequisites">prerequisites</a>: an agent with bash, Node 24.24.0 and podman; a private registry; Key Vault and permissions in the project.</p></div></div>
+<h2 id="t-steps">Steps</h2>
+<ol class="steps">
+<li><strong><a href="/en/base-images">Copy the base images to the registry</a>.</strong><br>Result: Node and Postgres in the registry with the digests from <code>versions.env</code>.</li>
+<li><strong><a href="/en/secrets">Create the secrets and the variable group</a>.</strong><br>Result: the <code>devportal-registry</code> group with <code>REGISTRY-USER</code> and <code>REGISTRY-TOKEN</code>.</li>
+<li><strong><a href="/en/feed">Create the feed</a>.</strong><br>Result: the <code>developer-portal-project</code> feed, with the project's Build Service as <strong>Feed Publisher (Contributor)</strong>.</li>
+<li><strong><a href="/en/agent">Set up the pool and the agent</a>.</strong><br>Result: the agent online, with <code>node --version</code> = <code>v24.24.0</code> and podman.</li>
+<li><strong><a href="/en/create-pipeline">Fill in the TODOs and create the pipeline</a>.</strong><br>Result: the pipeline runs the three stages without errors.</li>
+<li><strong><a href="/en/package">Check the package</a>.</strong><br>Result: in <strong>Artifacts → developer-portal-project → backstage-hub</strong> you see version <code>1.56.2-&lt;BuildId&gt;.&lt;commit&gt;</code>.</li>
+</ol>
+<h2 id="t-next">Next step</h2>
+<p>To deploy that package, write its version in <code>PACKAGE_VERSION</code> of the <code>release.env</code> file on the environment's branch in <code>devportal-cd</code>.</p>

@@ -1,0 +1,47 @@
+<h1>Plugins</h1>
+<p>La imagen es la app de <code>create-app</code> más los plugins de esta página. Las versiones son las de <code>yarn.lock</code>. Los plugins de frontend se descubren solos (<code>app.packages: all</code>); los de backend se registran en <code>packages/backend/src/index.ts</code>.</p>
+<h2 id="plugins-auth-es">Login y permisos</h2>
+<div class="tbl"><table class="stack"><thead><tr><th>Plugin</th><th>Paquetes y versión</th><th>Configuración</th></tr></thead><tbody>
+<tr><td>Login con el Active Directory por AD FS (OIDC)</td><td><code>@backstage/plugin-auth-backend-module-oidc-provider</code> 0.4.22<br><code>@backstage/core-app-api</code> 1.20.6</td><td><code>auth.providers.oidc</code> en <code>app-config.shared.yaml</code> de <code>devportal-cd</code>. Perfil y resolver propios en <code>adfs.ts</code>: el usuario del AD sale del <code>upn</code> del ID token.</td></tr>
+<tr><td>RBAC: roles, políticas CSV y pantalla de administración</td><td><code>@backstage-community/plugin-rbac-backend</code> 8.1.6<br><code>@backstage-community/plugin-rbac</code> 2.3.6</td><td><code>permission.rbac</code> en <code>app-config.yaml</code>; <code>rbac-policies.csv</code> de <code>devportal-cd</code>, montado en <code>/app/rbac</code>. Reemplaza la política allow-all de <code>create-app</code>.</td></tr>
+</tbody></table></div>
+<h2 id="plugins-ui-es">Interfaz (como Developer Hub)</h2>
+<div class="tbl"><table class="stack"><thead><tr><th>Plugin</th><th>Paquetes y versión</th><th>Configuración</th></tr></thead><tbody>
+<tr><td>Header global: búsqueda, Self-service, favoritos, Ayuda, notificaciones y perfil</td><td><code>@red-hat-developer-hub/backstage-plugin-global-header</code> 3.2.0</td><td>Versión exacta: la 3.2.1 y siguientes muestran el logo de Red Hat con el tema automático. Sin el iniciador de aplicaciones ni el logo de Red Hat (<code>app.extensions</code>).</td></tr>
+<tr><td>Menú, páginas y tema</td><td><code>@red-hat-developer-hub/backstage-plugin-app-defaults</code> 1.13.0<br><code>@red-hat-developer-hub/backstage-plugin-theme</code> 1.5.0</td><td>Se descubren solos</td></tr>
+<tr><td>Inicio: cada usuario agrega, quita, mueve y redimensiona tarjetas</td><td><code>@red-hat-developer-hub/backstage-plugin-homepage</code> 3.2.0<br><code>@red-hat-developer-hub/backstage-plugin-homepage-backend</code> 0.7.0</td><td><code>page:homepage</code> en <code>app.extensions</code> y <code>homepage.defaultWidgets</code> en <code>app-config.yaml</code></td></tr>
+<tr><td>Español</td><td><code>@red-hat-developer-hub/backstage-plugin-translations</code> 0.7.0<br><code>@red-hat-developer-hub/backstage-plugin-translations-backend</code> 0.7.0</td><td><code>translations/*.json</code>; <code>api:app/app-language</code> con español por defecto e inglés en Ajustes</td></tr>
+</tbody></table></div>
+<h2 id="plugins-usage-es">Uso, calidad y métricas</h2>
+<div class="tbl"><table class="stack"><thead><tr><th>Plugin</th><th>Paquetes y versión</th><th>Configuración</th></tr></thead><tbody>
+<tr><td>Adoption Insights</td><td><code>@red-hat-developer-hub/backstage-plugin-adoption-insights</code> 1.1.0<br><code>@red-hat-developer-hub/backstage-plugin-analytics-module-adoption-insights</code> 1.1.0<br><code>@red-hat-developer-hub/backstage-plugin-adoption-insights-backend</code> 1.1.0</td><td>Permisos en <code>rbac-policies.csv</code> de <code>devportal-cd</code></td></tr>
+<tr><td>Scorecard: calidad del <code>catalog-info.yaml</code></td><td><code>@red-hat-developer-hub/backstage-plugin-scorecard</code> 4.6.0<br><code>@red-hat-developer-hub/backstage-plugin-scorecard-backend</code> 4.6.0<br><code>@red-hat-developer-hub/backstage-plugin-scorecard-backend-module-catalog</code> 0.2.0</td><td><code>scorecard</code> en <code>app-config.yaml</code></td></tr>
+<tr><td>Métricas para Prometheus (<code>/metrics</code> en el puerto 9464)</td><td><code>@opentelemetry/sdk-node</code> 0.223.0<br><code>@opentelemetry/exporter-prometheus</code> 0.223.0<br><code>@opentelemetry/auto-instrumentations-node</code> 0.81.0<br><code>@opentelemetry/instrumentation-runtime-node</code> 0.36.0<br><code>@opentelemetry/host-metrics</code> 0.39.0<br><code>@opentelemetry/api</code> 1.9.1</td><td><code>packages/backend/src/instrumentation.js</code>, cargado con <code>--require</code> por el <code>ENTRYPOINT</code>. El puerto 9464 queda dentro del contenedor. Solo métricas: sin trazas ni logs.</td></tr>
+</tbody></table></div>
+<h2 id="plugins-integrations-es">Integraciones</h2>
+<div class="tbl"><table class="stack"><thead><tr><th>Plugin</th><th>Paquetes y versión</th><th>Configuración</th></tr></thead><tbody>
+<tr><td>Azure DevOps: catálogo y plantillas</td><td><code>@backstage/plugin-scaffolder-backend-module-azure</code> 0.2.27<br>Módulo propio <code>azure-devops-discovery.ts</code></td><td><code>catalog.providers.azureDevOps</code> e <code>integrations.azure</code>. El discovery lista los repositorios por la API de Git, sin Code Search; reemplaza a <code>@backstage/plugin-catalog-backend-module-azure</code> hasta que Backstage publique <code>discoveryMethod: listing</code>.</td></tr>
+<tr><td>Forgejo (gitea), <strong>sin activar</strong></td><td><code>@backstage/plugin-catalog-backend-module-gitea</code> 0.1.17<br><code>@backstage/plugin-scaffolder-backend-module-gitea</code> 0.2.26</td><td>Versiones exactas. <code>catalog.providers.gitea</code> e <code>integrations.gitea</code> comentados en <code>app-config.shared.yaml</code> de <code>devportal-cd</code> (TODO del banco)</td></tr>
+<tr><td>TechDocs</td><td><code>@backstage/plugin-techdocs-backend</code> 2.4.0 (<code>create-app</code>)<br><code>mkdocs-techdocs-core</code> 1.7.1 en la imagen</td><td><code>techdocs.generator.runIn: local</code></td></tr>
+<tr><td>Bus de eventos: catálogo, signals y notificaciones</td><td><code>@backstage/plugin-events-backend</code> 0.6.7</td><td><code>events</code> en <code>app-config.yaml</code></td></tr>
+<tr><td>APIs con <code>$openapi</code> y <code>$asyncapi</code></td><td><code>@backstage/plugin-catalog-backend-module-openapi</code> 0.2.27</td><td>—</td></tr>
+</tbody></table></div>
+<h2 id="plugins-own-es">Lo nuestro dentro de app/</h2>
+<div class="tbl"><table class="stack"><thead><tr><th>Qué</th><th>Dónde</th></tr></thead><tbody>
+<tr><td>Pantalla de login con AD FS</td><td><code>packages/app/src/modules/signIn/</code> (en <code>App.tsx</code>)</td></tr>
+<tr><td>Perfil y resolver de AD FS</td><td><code>packages/backend/src/modules/adfs.ts</code></td></tr>
+<tr><td>Discovery de Azure DevOps</td><td><code>packages/backend/src/modules/azure-devops-discovery.ts</code></td></tr>
+<tr><td>Raya antes del perfil en el header</td><td><code>packages/app/src/modules/header/</code></td></tr>
+<tr><td>Bienvenida del inicio</td><td><code>packages/app/src/modules/home/</code></td></tr>
+<tr><td>Registro de los plugins de backend</td><td><code>packages/backend/src/index.ts</code></td></tr>
+<tr><td>Configuración común</td><td><code>app-config.yaml</code>: inicio, idioma, TechDocs, RBAC, Scorecard</td></tr>
+</tbody></table></div>
+<h2 id="plugins-pinned-es">Versiones fijadas</h2>
+<p>En <code>resolutions</code> de <code>app/package.json</code>:</p>
+<div class="tbl"><table class="stack"><thead><tr><th>Paquete</th><th>Versión</th><th>Por qué</th></tr></thead><tbody>
+<tr><td><code>@yarnpkg/core</code></td><td>4.9.1</td><td>La 4.9.2 se publicó rota</td></tr>
+<tr><td><code>typeorm-adapter</code></td><td>1.9.0</td><td>La 1.10.0 (la pide el backend de RBAC) hace <code>require(&quot;mongodb&quot;)</code> sin declararlo y el backend no arranca; Developer Hub 1.10.4 usa la 1.9.0</td></tr>
+<tr><td><code>@backstage/ui</code></td><td>^0.19.0</td><td>Los plugins de Red Hat traen la 0.17.1; con las dos copias, las pestañas recargan la página</td></tr>
+</tbody></table></div>
+<h2 id="plugins-duplicates-es">Duplicados conocidos</h2>
+<p>Los plugins de la comunidad van una release atrás y Backstage lo tolera: <code>@backstage/backend-defaults</code> 0.17.8 (por <code>plugin-rbac-backend</code>), <code>@backstage/plugin-notifications</code> 0.5.20 y <code>@backstage/plugin-signals-react</code> 0.0.25 (por el header de Red Hat, también en su 3.2.0). Se van solos al actualizar esos plugins.</p>

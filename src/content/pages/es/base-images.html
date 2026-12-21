@@ -1,0 +1,11 @@
+<h1>Copiar las imágenes base</h1>
+<p>El build solo baja imágenes del registry privado, por digest. Cópielas con una herramienta que conserve el digest; con Node, copie todas las arquitecturas, porque el digest es el del índice multi-arquitectura.</p>
+<div class="tbl"><table class="stack"><thead><tr><th>Imagen</th><th>Destino</th><th>Digest</th></tr></thead><tbody>
+<tr><td><code>node:24.24.0-bookworm-slim</code></td><td><code>${REGISTRY}/node</code></td><td><code>sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8</code></td></tr>
+<tr><td><code>postgres:18.6-trixie</code> (amd64)</td><td><code>${REGISTRY}/postgres</code></td><td><code>sha256:885953109528ad3dfc90362b1a6f50a78620b5315be19f187753d267e484dc5b</code></td></tr>
+</tbody></table></div>
+<p>Por ejemplo, con skopeo:</p>
+<div class="pre term"><pre><code><span class="cmd">skopeo copy --all --preserve-digests \
+  docker://&lt;registry-de-origen&gt;/node:24.24.0-bookworm-slim \
+  docker://&lt;REGISTRY&gt;/node:24.24.0-bookworm-slim</span></code></pre></div>
+<p>Compruebe que el digest en el destino sea el de la tabla.</p>

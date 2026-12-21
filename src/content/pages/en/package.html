@@ -1,0 +1,5 @@
+<h1>Where the package goes</h1>
+<p>In <strong>Artifacts → developer-portal-project → backstage-hub</strong>, <strong>Versions</strong> tab. The version also shows in the log of the <strong>Package (backstage + postgres)</strong> step.</p>
+<figure class="shot"><a href="img/capturas/artifacts-paquete.jpg" target="_blank" rel="noopener"><img src="/img/capturas/artifacts-paquete.jpg" alt="Page of version 1.56.2-96.af9b69e of the backstage-hub package with its provenance: build and commit" loading="lazy"></a><figcaption>The package version with its <strong>Provenance</strong>: the build and commit that produced it, and the command to download it with Azure CLI. Real screenshot; the organization, project, user and agent names were changed.</figcaption></figure>
+<h2 id="promote">Deploy a version</h2>
+<p>Write that version in <code>PACKAGE_VERSION</code> of the <code>release.env</code> file on the environment's branch in <code>devportal-cd</code>. To roll back, write the previous version.</p>

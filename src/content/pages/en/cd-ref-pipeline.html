@@ -1,0 +1,20 @@
+<h1>azure-pipelines.yml</h1>
+<p>One stage, <code>Deploy</code>, with one deployment job, <code>DeployApp</code>. The environment comes from the branch: <code>main</code> is prod and any other branch uses its own name.</p><div class="pre ed" data-file="azure-pipelines.yml" data-lang="yaml" data-start="16" data-icon=yaml><pre><code>variables:
+  # main = prod; other branches are named after their environment
+  - ${{ if eq(variables['Build.SourceBranchName'], 'main') }}:
+      - name: ENVIRONMENT
+        value: prod
+  - ${{ else }}:
+      - name: ENVIRONMENT
+        value: ${{ variables['Build.SourceBranchName'] }}
+  - group: devportal-${{ variables.ENVIRONMENT }}</code></pre></div><div class="tbl"><table class="stack"><thead><tr><th>Step</th><th>Runs</th><th>Notes</th></tr></thead><tbody>
+<tr><td>Package version</td><td>Reads <code>PACKAGE_VERSION</code> from <code>release.env</code></td><td>Sets the variable for the next step</td></tr>
+<tr><td>Download from Azure Artifacts</td><td><code>UniversalPackages@1</code></td><td>Feed <code>TODO-bank-project/developer-portal-project</code>, package <code>backstage-hub</code></td></tr>
+<tr><td>Package (podman load)</td><td><code>deploy.ps1 package</code></td><td></td></tr>
+<tr><td>Configuration</td><td><code>deploy.ps1 config</code></td><td>The only step with the secrets in <code>env:</code></td></tr>
+<tr><td>Postgres</td><td><code>deploy.ps1 postgres</code></td><td></td></tr>
+<tr><td>Backstage</td><td><code>deploy.ps1 backstage</code></td><td></td></tr>
+<tr><td>Verification</td><td><code>deploy.ps1 verify</code></td><td></td></tr>
+<tr><td>Clean old images</td><td><code>deploy.ps1 clean</code></td><td></td></tr>
+<tr><td>Cleanup</td><td>Deletes <code>$(Pipeline.Workspace)/package</code></td><td><code>condition: always()</code></td></tr>
+</tbody></table></div><p>Trigger: <code>main</code>, <code>staging</code> and <code>dev</code>, except changes only to <code>README.md</code> or <code>docs</code>; <code>pr: none</code>. The job starts with <code>download: none</code> and <code>checkout: self</code>.</p>

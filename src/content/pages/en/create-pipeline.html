@@ -1,0 +1,17 @@
+<h1>Create the pipeline</h1>
+<p>Replace the three <code>TODO</code>s in <code>azure-pipelines.yml</code> and commit to <code>main</code>:</p>
+<div class="pre ed" data-file="azure-pipelines.yml" data-lang="yaml" data-start="13" data-icon=yaml><pre><code>pool:
+  name: TODO-bank-pool
+
+variables:
+  # TODO: bank registry and user or organization
+  - name: REGISTRY
+    value: TODO-bank-registry
+  - group: devportal-registry</code></pre></div>
+<div class="pre ed" data-file="azure-pipelines.yml" data-lang="yaml" data-start="81" data-icon=yaml><pre><code>              # TODO: bank Azure DevOps project
+              feed: TODO-bank-project/developer-portal-project</code></pre></div>
+<ol class="steps">
+<li>Open <strong>Pipelines → New pipeline → Azure Repos Git</strong> and choose <code>devportal-ci</code>.</li>
+<li>Choose <strong>Existing Azure Pipelines YAML file</strong>, branch <code>main</code>, path <code>/azure-pipelines.yml</code>, and <strong>Continue</strong>.</li>
+<li>Choose <strong>Run</strong>. On the first run, Azure DevOps asks for permission to use the variable group and the pool: choose <strong>View → Permit</strong>.</li>
+</ol>

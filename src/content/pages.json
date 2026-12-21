@@ -1,0 +1,990 @@
+{
+  "pages": [
+    {
+      "id": "getting-started",
+      "lang": "en",
+      "title": "Getting started",
+      "group": "Getting started",
+      "head": true,
+      "guide": "ci"
+    },
+    {
+      "id": "tutorial",
+      "lang": "en",
+      "title": "Tutorial: Publish your first package",
+      "group": "Getting started",
+      "guide": "ci"
+    },
+    {
+      "id": "concepts",
+      "lang": "en",
+      "title": "Concepts",
+      "group": "Getting started",
+      "guide": "ci"
+    },
+    {
+      "id": "how-it-works",
+      "lang": "en",
+      "title": "How it works",
+      "group": "Getting started",
+      "guide": "ci"
+    },
+    {
+      "id": "architecture",
+      "lang": "en",
+      "title": "Architecture",
+      "group": "Getting started",
+      "guide": "ci"
+    },
+    {
+      "id": "ci-vs-cd",
+      "lang": "en",
+      "title": "CI and CD compared",
+      "group": "Getting started",
+      "guide": "ci"
+    },
+    {
+      "id": "set-up",
+      "lang": "en",
+      "title": "Set up the CI",
+      "group": "Set up the CI",
+      "head": true,
+      "guide": "ci"
+    },
+    {
+      "id": "prerequisites",
+      "lang": "en",
+      "title": "Prerequisites",
+      "group": "Set up the CI",
+      "guide": "ci"
+    },
+    {
+      "id": "base-images",
+      "lang": "en",
+      "title": "Copy the base images",
+      "group": "Set up the CI",
+      "guide": "ci"
+    },
+    {
+      "id": "secrets",
+      "lang": "en",
+      "title": "Secrets and variable group",
+      "group": "Set up the CI",
+      "guide": "ci"
+    },
+    {
+      "id": "feed",
+      "lang": "en",
+      "title": "Create the feed",
+      "group": "Set up the CI",
+      "guide": "ci"
+    },
+    {
+      "id": "agent",
+      "lang": "en",
+      "title": "Pool and agent",
+      "group": "Set up the CI",
+      "guide": "ci"
+    },
+    {
+      "id": "create-pipeline",
+      "lang": "en",
+      "title": "Create the pipeline",
+      "group": "Set up the CI",
+      "guide": "ci"
+    },
+    {
+      "id": "run",
+      "lang": "en",
+      "title": "Run and publish",
+      "group": "Run and publish",
+      "head": true,
+      "guide": "ci"
+    },
+    {
+      "id": "package",
+      "lang": "en",
+      "title": "Where the package goes",
+      "group": "Run and publish",
+      "guide": "ci"
+    },
+    {
+      "id": "run-locally",
+      "lang": "en",
+      "title": "Run on a local machine",
+      "group": "Run and publish",
+      "guide": "ci"
+    },
+    {
+      "id": "maintain",
+      "lang": "en",
+      "title": "Maintain the image",
+      "group": "Maintain the image",
+      "head": true,
+      "guide": "ci"
+    },
+    {
+      "id": "update-node",
+      "lang": "en",
+      "title": "Update Node",
+      "group": "Maintain the image",
+      "guide": "ci"
+    },
+    {
+      "id": "update-backstage",
+      "lang": "en",
+      "title": "Update Backstage",
+      "group": "Maintain the image",
+      "guide": "ci"
+    },
+    {
+      "id": "add-plugin",
+      "lang": "en",
+      "title": "Add a plugin",
+      "group": "Maintain the image",
+      "guide": "ci"
+    },
+    {
+      "id": "change-postgres",
+      "lang": "en",
+      "title": "Change the Postgres version",
+      "group": "Maintain the image",
+      "guide": "ci"
+    },
+    {
+      "id": "security",
+      "lang": "en",
+      "title": "Security",
+      "group": "Security",
+      "head": true,
+      "guide": "ci"
+    },
+    {
+      "id": "troubleshooting",
+      "lang": "en",
+      "title": "Troubleshooting",
+      "guide": "ci"
+    },
+    {
+      "id": "reference",
+      "lang": "en",
+      "title": "Reference",
+      "group": "Reference",
+      "head": true,
+      "guide": "ci"
+    },
+    {
+      "id": "ref-pipeline",
+      "lang": "en",
+      "title": "Stages and steps",
+      "group": "Reference",
+      "guide": "ci"
+    },
+    {
+      "id": "ref-build-image",
+      "lang": "en",
+      "title": "build-image.sh",
+      "group": "Reference",
+      "guide": "ci"
+    },
+    {
+      "id": "ref-containerfile",
+      "lang": "en",
+      "title": "Containerfile-app",
+      "group": "Reference",
+      "guide": "ci"
+    },
+    {
+      "id": "ref-plugins",
+      "lang": "en",
+      "title": "Plugins",
+      "group": "Reference",
+      "guide": "ci"
+    },
+    {
+      "id": "ref-versions",
+      "lang": "en",
+      "title": "versions.env",
+      "group": "Reference",
+      "guide": "ci"
+    },
+    {
+      "id": "ref-structure",
+      "lang": "en",
+      "title": "Repository structure",
+      "group": "Reference",
+      "guide": "ci"
+    },
+    {
+      "id": "bank-todos",
+      "lang": "en",
+      "title": "Bank TODOs",
+      "guide": "ci"
+    },
+    {
+      "id": "document-history",
+      "lang": "en",
+      "title": "Document history",
+      "guide": "ci"
+    },
+    {
+      "id": "cd-getting-started",
+      "lang": "en",
+      "title": "Getting started",
+      "group": "Getting started",
+      "head": true,
+      "guide": "cd"
+    },
+    {
+      "id": "cd-tutorial",
+      "lang": "en",
+      "title": "Tutorial: Deploy a version",
+      "group": "Getting started",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-concepts",
+      "lang": "en",
+      "title": "Concepts",
+      "group": "Getting started",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-how-it-works",
+      "lang": "en",
+      "title": "How it works",
+      "group": "Getting started",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-architecture",
+      "lang": "en",
+      "title": "Architecture",
+      "group": "Getting started",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-set-up",
+      "lang": "en",
+      "title": "Set up the CD",
+      "group": "Set up the CD",
+      "head": true,
+      "guide": "cd"
+    },
+    {
+      "id": "cd-prerequisites",
+      "lang": "en",
+      "title": "Prerequisites",
+      "group": "Set up the CD",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-server",
+      "lang": "en",
+      "title": "Prepare the server",
+      "group": "Set up the CD",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-agent",
+      "lang": "en",
+      "title": "Pool and agent per environment",
+      "group": "Set up the CD",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-environment",
+      "lang": "en",
+      "title": "Environment and approval",
+      "group": "Set up the CD",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-secrets",
+      "lang": "en",
+      "title": "Secrets and variable group",
+      "group": "Set up the CD",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-adfs",
+      "lang": "en",
+      "title": "AD FS sign-in",
+      "group": "Set up the CD",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-create-pipeline",
+      "lang": "en",
+      "title": "Complete the config and create the pipeline",
+      "group": "Set up the CD",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-deploy",
+      "lang": "en",
+      "title": "Deploy and promote",
+      "group": "Deploy and promote",
+      "head": true,
+      "guide": "cd"
+    },
+    {
+      "id": "cd-promote",
+      "lang": "en",
+      "title": "Promote a version",
+      "group": "Deploy and promote",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-rollback",
+      "lang": "en",
+      "title": "Roll back a version",
+      "group": "Deploy and promote",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-verify",
+      "lang": "en",
+      "title": "Verify a deployment",
+      "group": "Deploy and promote",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-operate",
+      "lang": "en",
+      "title": "Operate the portal",
+      "group": "Operate the portal",
+      "head": true,
+      "guide": "cd"
+    },
+    {
+      "id": "cd-users",
+      "lang": "en",
+      "title": "Users and groups",
+      "group": "Operate the portal",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-roles",
+      "lang": "en",
+      "title": "Roles and permissions",
+      "group": "Operate the portal",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-catalog",
+      "lang": "en",
+      "title": "Catalog and Azure DevOps discovery",
+      "group": "Operate the portal",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-config",
+      "lang": "en",
+      "title": "Change the configuration",
+      "group": "Operate the portal",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-rotate",
+      "lang": "en",
+      "title": "Rotate secrets",
+      "group": "Operate the portal",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-security",
+      "lang": "en",
+      "title": "Security",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-troubleshooting",
+      "lang": "en",
+      "title": "Troubleshooting",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-reference",
+      "lang": "en",
+      "title": "Reference",
+      "group": "Reference",
+      "head": true,
+      "guide": "cd"
+    },
+    {
+      "id": "cd-ref-pipeline",
+      "lang": "en",
+      "title": "azure-pipelines.yml",
+      "group": "Reference",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-ref-deploy",
+      "lang": "en",
+      "title": "deploy.ps1",
+      "group": "Reference",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-ref-release",
+      "lang": "en",
+      "title": "release.env",
+      "group": "Reference",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-ref-app-config",
+      "lang": "en",
+      "title": "app-config",
+      "group": "Reference",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-ref-containers",
+      "lang": "en",
+      "title": "Containers and volumes",
+      "group": "Reference",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-ref-structure",
+      "lang": "en",
+      "title": "Repository structure",
+      "group": "Reference",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-bank-todos",
+      "lang": "en",
+      "title": "Bank TODOs",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-document-history",
+      "lang": "en",
+      "title": "Document history",
+      "guide": "cd"
+    },
+    {
+      "id": "getting-started",
+      "lang": "es",
+      "title": "Primeros pasos",
+      "group": "Primeros pasos",
+      "head": true,
+      "guide": "ci"
+    },
+    {
+      "id": "tutorial",
+      "lang": "es",
+      "title": "Tutorial: Publicar el primer paquete",
+      "group": "Primeros pasos",
+      "guide": "ci"
+    },
+    {
+      "id": "concepts",
+      "lang": "es",
+      "title": "Conceptos básicos",
+      "group": "Primeros pasos",
+      "guide": "ci"
+    },
+    {
+      "id": "how-it-works",
+      "lang": "es",
+      "title": "Cómo funciona",
+      "group": "Primeros pasos",
+      "guide": "ci"
+    },
+    {
+      "id": "architecture",
+      "lang": "es",
+      "title": "Arquitectura",
+      "group": "Primeros pasos",
+      "guide": "ci"
+    },
+    {
+      "id": "ci-vs-cd",
+      "lang": "es",
+      "title": "CI y CD comparados",
+      "group": "Primeros pasos",
+      "guide": "ci"
+    },
+    {
+      "id": "set-up",
+      "lang": "es",
+      "title": "Configurar el CI",
+      "group": "Configurar el CI",
+      "head": true,
+      "guide": "ci"
+    },
+    {
+      "id": "prerequisites",
+      "lang": "es",
+      "title": "Requisitos previos",
+      "group": "Configurar el CI",
+      "guide": "ci"
+    },
+    {
+      "id": "base-images",
+      "lang": "es",
+      "title": "Copiar las imágenes base",
+      "group": "Configurar el CI",
+      "guide": "ci"
+    },
+    {
+      "id": "secrets",
+      "lang": "es",
+      "title": "Secretos y variable group",
+      "group": "Configurar el CI",
+      "guide": "ci"
+    },
+    {
+      "id": "feed",
+      "lang": "es",
+      "title": "Crear el feed",
+      "group": "Configurar el CI",
+      "guide": "ci"
+    },
+    {
+      "id": "agent",
+      "lang": "es",
+      "title": "Pool y agente",
+      "group": "Configurar el CI",
+      "guide": "ci"
+    },
+    {
+      "id": "create-pipeline",
+      "lang": "es",
+      "title": "Crear el pipeline",
+      "group": "Configurar el CI",
+      "guide": "ci"
+    },
+    {
+      "id": "run",
+      "lang": "es",
+      "title": "Ejecutar y publicar",
+      "group": "Ejecutar y publicar",
+      "head": true,
+      "guide": "ci"
+    },
+    {
+      "id": "package",
+      "lang": "es",
+      "title": "Dónde queda el paquete",
+      "group": "Ejecutar y publicar",
+      "guide": "ci"
+    },
+    {
+      "id": "run-locally",
+      "lang": "es",
+      "title": "Ejecutar en una máquina local",
+      "group": "Ejecutar y publicar",
+      "guide": "ci"
+    },
+    {
+      "id": "maintain",
+      "lang": "es",
+      "title": "Mantener la imagen",
+      "group": "Mantener la imagen",
+      "head": true,
+      "guide": "ci"
+    },
+    {
+      "id": "update-node",
+      "lang": "es",
+      "title": "Actualizar Node",
+      "group": "Mantener la imagen",
+      "guide": "ci"
+    },
+    {
+      "id": "update-backstage",
+      "lang": "es",
+      "title": "Actualizar Backstage",
+      "group": "Mantener la imagen",
+      "guide": "ci"
+    },
+    {
+      "id": "add-plugin",
+      "lang": "es",
+      "title": "Agregar un plugin",
+      "group": "Mantener la imagen",
+      "guide": "ci"
+    },
+    {
+      "id": "change-postgres",
+      "lang": "es",
+      "title": "Cambiar la versión de Postgres",
+      "group": "Mantener la imagen",
+      "guide": "ci"
+    },
+    {
+      "id": "security",
+      "lang": "es",
+      "title": "Seguridad",
+      "group": "Seguridad",
+      "head": true,
+      "guide": "ci"
+    },
+    {
+      "id": "troubleshooting",
+      "lang": "es",
+      "title": "Solución de problemas",
+      "guide": "ci"
+    },
+    {
+      "id": "reference",
+      "lang": "es",
+      "title": "Referencia",
+      "group": "Referencia",
+      "head": true,
+      "guide": "ci"
+    },
+    {
+      "id": "ref-pipeline",
+      "lang": "es",
+      "title": "Stages y steps",
+      "group": "Referencia",
+      "guide": "ci"
+    },
+    {
+      "id": "ref-build-image",
+      "lang": "es",
+      "title": "build-image.sh",
+      "group": "Referencia",
+      "guide": "ci"
+    },
+    {
+      "id": "ref-containerfile",
+      "lang": "es",
+      "title": "Containerfile-app",
+      "group": "Referencia",
+      "guide": "ci"
+    },
+    {
+      "id": "ref-plugins",
+      "lang": "es",
+      "title": "Plugins",
+      "group": "Referencia",
+      "guide": "ci"
+    },
+    {
+      "id": "ref-versions",
+      "lang": "es",
+      "title": "versions.env",
+      "group": "Referencia",
+      "guide": "ci"
+    },
+    {
+      "id": "ref-structure",
+      "lang": "es",
+      "title": "Estructura del repositorio",
+      "group": "Referencia",
+      "guide": "ci"
+    },
+    {
+      "id": "bank-todos",
+      "lang": "es",
+      "title": "Pendientes del banco",
+      "guide": "ci"
+    },
+    {
+      "id": "document-history",
+      "lang": "es",
+      "title": "Historial del documento",
+      "guide": "ci"
+    },
+    {
+      "id": "cd-getting-started",
+      "lang": "es",
+      "title": "Primeros pasos",
+      "group": "Primeros pasos",
+      "head": true,
+      "guide": "cd"
+    },
+    {
+      "id": "cd-tutorial",
+      "lang": "es",
+      "title": "Tutorial: Desplegar una versión",
+      "group": "Primeros pasos",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-concepts",
+      "lang": "es",
+      "title": "Conceptos básicos",
+      "group": "Primeros pasos",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-how-it-works",
+      "lang": "es",
+      "title": "Cómo funciona",
+      "group": "Primeros pasos",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-architecture",
+      "lang": "es",
+      "title": "Arquitectura",
+      "group": "Primeros pasos",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-set-up",
+      "lang": "es",
+      "title": "Configurar el CD",
+      "group": "Configurar el CD",
+      "head": true,
+      "guide": "cd"
+    },
+    {
+      "id": "cd-prerequisites",
+      "lang": "es",
+      "title": "Requisitos previos",
+      "group": "Configurar el CD",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-server",
+      "lang": "es",
+      "title": "Preparar el servidor",
+      "group": "Configurar el CD",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-agent",
+      "lang": "es",
+      "title": "Pool y agente por ambiente",
+      "group": "Configurar el CD",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-environment",
+      "lang": "es",
+      "title": "Environment y aprobación",
+      "group": "Configurar el CD",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-secrets",
+      "lang": "es",
+      "title": "Secretos y variable group",
+      "group": "Configurar el CD",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-adfs",
+      "lang": "es",
+      "title": "Login con AD FS",
+      "group": "Configurar el CD",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-create-pipeline",
+      "lang": "es",
+      "title": "Completar la config y crear el pipeline",
+      "group": "Configurar el CD",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-deploy",
+      "lang": "es",
+      "title": "Desplegar y promover",
+      "group": "Desplegar y promover",
+      "head": true,
+      "guide": "cd"
+    },
+    {
+      "id": "cd-promote",
+      "lang": "es",
+      "title": "Promover una versión",
+      "group": "Desplegar y promover",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-rollback",
+      "lang": "es",
+      "title": "Volver a una versión anterior",
+      "group": "Desplegar y promover",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-verify",
+      "lang": "es",
+      "title": "Verificar un despliegue",
+      "group": "Desplegar y promover",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-operate",
+      "lang": "es",
+      "title": "Operar el portal",
+      "group": "Operar el portal",
+      "head": true,
+      "guide": "cd"
+    },
+    {
+      "id": "cd-users",
+      "lang": "es",
+      "title": "Usuarios y grupos",
+      "group": "Operar el portal",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-roles",
+      "lang": "es",
+      "title": "Roles y permisos",
+      "group": "Operar el portal",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-catalog",
+      "lang": "es",
+      "title": "Catálogo y discovery de Azure DevOps",
+      "group": "Operar el portal",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-config",
+      "lang": "es",
+      "title": "Cambiar la configuración",
+      "group": "Operar el portal",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-rotate",
+      "lang": "es",
+      "title": "Rotar secretos",
+      "group": "Operar el portal",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-security",
+      "lang": "es",
+      "title": "Seguridad",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-troubleshooting",
+      "lang": "es",
+      "title": "Solución de problemas",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-reference",
+      "lang": "es",
+      "title": "Referencia",
+      "group": "Referencia",
+      "head": true,
+      "guide": "cd"
+    },
+    {
+      "id": "cd-ref-pipeline",
+      "lang": "es",
+      "title": "azure-pipelines.yml",
+      "group": "Referencia",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-ref-deploy",
+      "lang": "es",
+      "title": "deploy.ps1",
+      "group": "Referencia",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-ref-release",
+      "lang": "es",
+      "title": "release.env",
+      "group": "Referencia",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-ref-app-config",
+      "lang": "es",
+      "title": "app-config",
+      "group": "Referencia",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-ref-containers",
+      "lang": "es",
+      "title": "Contenedores y volúmenes",
+      "group": "Referencia",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-ref-structure",
+      "lang": "es",
+      "title": "Estructura del repositorio",
+      "group": "Referencia",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-bank-todos",
+      "lang": "es",
+      "title": "Pendientes del banco",
+      "guide": "cd"
+    },
+    {
+      "id": "cd-document-history",
+      "lang": "es",
+      "title": "Historial del documento",
+      "guide": "cd"
+    }
+  ],
+  "recent": {
+    "en": {
+      "ci": [
+        {
+          "change": "Plugins page",
+          "date": "December 21, 2026"
+        },
+        {
+          "change": "Architecture page",
+          "date": "December 21, 2026"
+        },
+        {
+          "change": "English version",
+          "date": "December 21, 2026"
+        },
+        {
+          "change": "First version",
+          "date": "December 17, 2026"
+        }
+      ],
+      "cd": [
+        {
+          "change": "First version",
+          "date": "December 21, 2026"
+        }
+      ]
+    },
+    "es": {
+      "ci": [
+        {
+          "change": "Página Plugins",
+          "date": "21 de diciembre de 2026"
+        },
+        {
+          "change": "Página Arquitectura",
+          "date": "21 de diciembre de 2026"
+        },
+        {
+          "change": "Versión en inglés",
+          "date": "21 de diciembre de 2026"
+        },
+        {
+          "change": "Primera versión",
+          "date": "17 de diciembre de 2026"
+        }
+      ],
+      "cd": [
+        {
+          "change": "Primera versión",
+          "date": "21 de diciembre de 2026"
+        }
+      ]
+    }
+  }
+}

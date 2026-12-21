@@ -1,0 +1,19 @@
+<h1>Catálogo y discovery de Azure DevOps</h1>
+<p>El catálogo tiene dos fuentes: los archivos locales de <code>deploy/backstage/catalog/</code>, cargados desde <code>all.yaml</code>, y el discovery de Azure DevOps, que encuentra los <code>catalog-info.yaml</code> en la raíz de los repositorios de la organización.</p><div class="pre ed" data-file="deploy/backstage/app-config.shared.yaml" data-lang="yaml" data-start="37" data-icon=yaml><pre><code>catalog:
+  locations:
+    - type: file
+      target: /app/catalog/all.yaml
+  providers:
+    azureDevOps:
+      bank:
+        organization: TODO-organizacion-azure-devops
+        project: '*'
+        path: /catalog-info.yaml
+        schedule:
+          frequency: { minutes: 30 }
+          timeout: { minutes: 3 }</code></pre></div><p>Lee todos los proyectos (<code>'*'</code>) con <code>ADO_PAT</code>, cada 30 minutos; prod lo cambia a cada 60 minutos con un límite de 5 minutos. El módulo de discovery es propio (<code>azure-devops-discovery.ts</code>, en la imagen).</p><div class="tbl"><table class="stack"><thead><tr><th>Caso</th><th>Qué hacer</th></tr></thead><tbody>
+<tr><td>Repo con <code>catalog-info.yaml</code> en la raíz</td><td>Nada: lo encuentra el discovery</td></tr>
+<tr><td><code>catalog-info.yaml</code> en otra carpeta</td><td>Agregue su URL a <code>targets</code> en <code>repos-azure-devops.yaml</code>: <code>https://dev.azure.com/&lt;organización&gt;/&lt;proyecto&gt;/_git/&lt;repo&gt;?path=/&lt;ruta&gt;/catalog-info.yaml</code></td></tr>
+<tr><td>Componente sin <code>catalog-info.yaml</code></td><td>Copie <code>catalog-info.example.yaml</code> a <code>&lt;nombre&gt;.yaml</code>, complételo y agregue <code>./&lt;nombre&gt;.yaml</code> a <code>spec.targets</code> en <code>all.yaml</code></td></tr>
+<tr><td>Sistemas</td><td><code>systems.yaml</code></td></tr>
+</tbody></table></div><div class="note"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 7v5M8 4v1" stroke="currentColor" stroke-width="2"/></svg><div><b>TODO del banco</b><p>La organización de Azure DevOps (<code>TODO-organizacion-azure-devops</code>). Forgejo está comentado: se activa solo si los repositorios viven ahí.</p></div></div>

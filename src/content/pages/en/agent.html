@@ -1,0 +1,12 @@
+<h1>Pool and agent</h1>
+<ol class="steps">
+<li>In <strong>Project settings → Agent pools</strong>, choose <strong>Add pool</strong>, type <strong>Self-hosted</strong>.</li>
+<li>In the pool, choose <strong>New agent</strong> and follow the instructions for the server's operating system. Install it as a service, with a user without administrator privileges (podman runs rootless).</li>
+<li>With that same user, install Node 24.24.0 and podman, and check the versions:</li>
+</ol>
+<div class="pre term"><pre><code><span class="cmd">node --version</span>
+<span class="out">v24.24.0</span>
+<span class="cmd">podman --version</span>
+<span class="out">podman version 6.1.1</span></code></pre></div>
+<p>The agent shows as <strong>Online</strong> in the pool's <strong>Agents</strong> tab:</p>
+<figure class="shot"><a href="img/capturas/pool-agente.jpg" target="_blank" rel="noopener"><img src="/img/capturas/pool-agente.jpg" alt="Agents tab of the devportal-ci pool with the agent Online and enabled" loading="lazy"></a><figcaption>The pool's agent online. Real screenshot; the organization, project, user and agent names were changed.</figcaption></figure>

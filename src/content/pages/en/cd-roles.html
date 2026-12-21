@@ -1,0 +1,10 @@
+<h1>Roles and permissions</h1>
+<p>Permissions use the RBAC plugin. <code>rbac-policies.csv</code> defines the two fixed roles and the groups that have them; the image sets <code>lector</code> as the default role. Backstage reloads the file when it changes.</p><div class="tbl"><table class="stack"><thead><tr><th>Role</th><th>Group</th><th>Can</th></tr></thead><tbody>
+<tr><td><code>admins</code></td><td><code>admin</code></td><td>Everything: catalog (read, register, update, delete), templates and their runs, RBAC, Adoption Insights</td></tr>
+<tr><td><code>operators</code></td><td><code>operator</code></td><td>Use the templates and see or cancel their runs; no <code>catalog.*</code> permission</td></tr>
+<tr><td><code>lector</code></td><td>Everyone else and the guest</td><td>Read the catalog, the templates and the Scorecard metrics</td></tr>
+</tbody></table></div><div class="pre ed" data-file="deploy/backstage/rbac/rbac-policies.csv" data-lang="" data-start="21" data-icon=settings><pre><code>p, role:default/operators, scaffolder-action, use, allow
+p, role:default/operators, scaffolder.task.create, create, allow
+p, role:default/operators, scaffolder.task.read, read, allow
+p, role:default/operators, scaffolder.task.cancel, use, allow
+g, group:default/operator, role:default/operators</code></pre></div><p><code>admins</code> and <code>operators</code> are read-only in the RBAC screen: they change with a commit and a deployment. Admins can create other roles from that screen; those are stored in Postgres.</p><p>Operators don't register entities: the catalog is filled by the discovery, so the templates don't use <code>catalog:register</code>.</p>

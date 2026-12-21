@@ -1,0 +1,10 @@
+<h1>Pendientes del banco</h1>
+<p>Lo que el banco completa antes del primer despliegue. En los archivos aparecen como <code>TODO bank:</code> (comentarios) y <code>TODO-...</code> (valores). Búsquelos con <code>git grep -n TODO</code>.</p><div class="tbl"><table class="stack"><thead><tr><th>Dónde</th><th>Qué poner</th></tr></thead><tbody>
+<tr><td><code>azure-pipelines.yml</code></td><td>Proyecto del feed (<code>TODO-bank-project</code>)</td></tr>
+<tr><td><code>release.env</code></td><td><code>PACKAGE_VERSION</code> publicada por el CI, en cada rama</td></tr>
+<tr><td><code>deploy/environments/&lt;env&gt;/app-config.&lt;env&gt;.yaml</code></td><td>URL del portal de cada ambiente (<code>TODO-dominio-&lt;ambiente&gt;</code>)</td></tr>
+<tr><td><code>deploy/backstage/app-config.shared.yaml</code></td><td>Organización de Azure DevOps; <code>NODE_EXTRA_CA_CERTS</code> si AD FS usa la CA interna; duración de la sesión según el <code>SsoLifetime</code> de AD FS; Forgejo, solo si los repositorios viven ahí</td></tr>
+<tr><td><code>deploy/backstage/catalog/users.yaml</code></td><td>Usuario del AD, nombre y correo del admin y del operator</td></tr>
+<tr><td>Azure DevOps</td><td>Un pool de agentes por ambiente, con el agente de su servidor</td></tr>
+<tr><td>Servidor</td><td>Arrancar la máquina de podman con Windows; HTTPS delante de Backstage</td></tr>
+</tbody></table></div>

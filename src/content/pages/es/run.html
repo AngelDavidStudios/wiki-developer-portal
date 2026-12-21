@@ -1,0 +1,11 @@
+<h1>Ejecutar y publicar</h1>
+<h2 id="auto-es">Ejecución automática</h2>
+<p>Un push a <code>main</code> que cambie <code>images/</code>, <code>pipelines/build-image.sh</code> o <code>azure-pipelines.yml</code> lanza el pipeline.</p>
+<h2 id="manual-es">Ejecución manual</h2>
+<ol class="steps">
+<li>Abra <strong>Pipelines</strong> y elija el pipeline de <code>devportal-ci</code>.</li>
+<li>Elija <strong>Run pipeline</strong>, rama <code>main</code>, y <strong>Run</strong>.</li>
+</ol>
+<h2 id="resultado-es">Resultado</h2>
+<p>Una ejecución correcta termina con los tres stages en verde y un paquete publicado (<strong>1 published</strong>):</p>
+<figure class="shot"><a href="img/capturas/pipeline-ejecucion.jpg" target="_blank" rel="noopener"><img src="/img/capturas/pipeline-ejecucion.jpg" alt="Resumen de una ejecución del pipeline con Build Stage, Automated Test y Artifact Repository en verde" loading="lazy"></a><figcaption>Resumen de una ejecución: el commit, la duración y los tres stages. Captura real; se cambiaron los nombres de organización, proyecto, usuario y agente.</figcaption></figure>

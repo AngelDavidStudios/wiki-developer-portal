@@ -1,0 +1,16 @@
+<h1>Troubleshooting</h1>
+<p>The messages come from <code>pipelines/deploy.ps1</code> and appear in the log of the step that failed.</p><div class="tbl"><table class="stack"><thead><tr><th>Symptom</th><th>Cause</th><th>Solution</th></tr></thead><tbody>
+<tr><td>A push doesn't start the pipeline</td><td>The push only changes <code>README.md</code> or <code>docs/</code></td><td>Run it with <strong>Run pipeline</strong> if you need to deploy</td></tr>
+<tr><td>The run waits and asks for permission</td><td>First use of the pool, the environment or the variable group</td><td><strong>View</strong> → <strong>Permit</strong></td></tr>
+<tr><td><strong>Download from Azure Artifacts</strong> fails</td><td>The version isn't in the feed, or the feed still says <code>TODO-bank-project</code></td><td>Check <code>PACKAGE_VERSION</code> and the feed in <code>azure-pipelines.yml</code></td></tr>
+<tr><td><strong>Package</strong> fails with an error of <code>podman</code></td><td>The agent runs with another user, or the podman machine is stopped</td><td>Run the agent as the owner of the machine and run <code>podman machine start</code></td></tr>
+<tr><td><code>&lt;image&gt; is not in podman after the load</code></td><td><code>APP_IMAGE</code> or <code>POSTGRES_IMAGE</code> don't match the images of the package</td><td>Compare <code>release.env</code> with the CI's <code>versions.env</code></td></tr>
+<tr><td><code>missing environment variable &lt;NAME&gt;</code></td><td>A <code>${NAME}</code> of the <code>app-config</code> isn't mapped in the <code>env:</code> of <strong>Configuration</strong></td><td>See <a href="/en/cd-config">Add a secret variable</a></td></tr>
+<tr><td><code>&lt;NAME&gt; arrived as $(&lt;NAME&gt;)</code></td><td>The secret isn't in Key Vault or in the variable group</td><td>Create it and add it to the group</td></tr>
+<tr><td><code>Postgres is not ready after 5 min</code></td><td>Postgres didn't start</td><td><code>podman logs repository</code></td></tr>
+<tr><td><code>Backstage is not ready after 5 min</code></td><td>Backstage didn't start; the step shows the last 50 lines of its log</td><td>Read that log: database password, AD FS metadata URL, configuration</td></tr>
+<tr><td>Backstage can't connect to Postgres</td><td><code>BACKSTAGE-DB-PASSWORD</code> changed in Key Vault but not in the database</td><td>See <a href="/en/cd-rotate">Rotate secrets</a></td></tr>
+<tr><td>The sign-in is refused</td><td>There is no <code>User</code> for that AD user, or the redirect URI of AD FS doesn't match the URL of the portal</td><td>See <a href="/en/cd-users">Users and groups</a> and <a href="/en/cd-adfs">AD FS sign-in</a></td></tr>
+<tr><td>After a restart of Windows the portal doesn't answer</td><td>The podman machine didn't start</td><td><code>podman machine start</code> as its owner (bank TODO: start it with Windows)</td></tr>
+<tr><td>An older version doesn't start after a rollback</td><td>The newer version added database migrations</td><td>Deploy the newer version again</td></tr>
+</tbody></table></div>

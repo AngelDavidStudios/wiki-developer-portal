@@ -1,0 +1,11 @@
+<h1>Troubleshooting</h1>
+<div class="tbl"><table class="stack"><thead><tr><th>Symptom</th><th>Cause</th><th>Solution</th></tr></thead><tbody>
+<tr><td><code>ERROR: the agent has Node …; v24.24.0 is required</code></td><td>The agent's Node isn't the one in <code>versions.env</code></td><td>Install that version on the agent</td></tr>
+<tr><td><code>yarn install --immutable</code> fails</td><td><code>yarn.lock</code> doesn't match the <code>package.json</code> files, or a dependency was published broken</td><td>Run <code>yarn install</code> in <code>app/</code> and commit <code>yarn.lock</code>; or pin the dependency in <code>resolutions</code></td></tr>
+<tr><td>yarn can't find a newly published version</td><td><code>npmMinimalAgeGate: 3d</code> quarantine</td><td>Wait 3 days from publication</td></tr>
+<tr><td><code>yarn tsc</code> or <code>config:check</code> fails</td><td>Code or config error; after a <code>versions:bump</code>, an API or a schema changed</td><td>Upgrade Helper and the release's codemod</td></tr>
+<tr><td><code>FROM ${NODE_IMAGE}</code> or the Postgres pull fails</td><td>The login is missing or the digest isn't in the registry</td><td>Check <code>devportal-registry</code> and copy the image without changing the digest</td></tr>
+<tr><td>A build fails with no code changes</td><td>Leftovers from an earlier run (<code>clean: false</code>)</td><td>Run with <code>clean: true</code> in the <code>checkout</code> to rule it out</td></tr>
+<tr><td><strong>Publish to Azure Artifacts</strong> fails</td><td>The Build Service can't publish to the feed, or the network blocks the Artifacts storage</td><td><strong>Feed Publisher (Contributor)</strong> role; outbound access to <code>*.vsblob.visualstudio.com</code></td></tr>
+<tr><td>A push doesn't start the pipeline</td><td>The change is outside the <code>trigger</code> paths</td><td>That's expected; run it by hand if needed</td></tr>
+</tbody></table></div>

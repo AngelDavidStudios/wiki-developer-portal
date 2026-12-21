@@ -1,0 +1,16 @@
+<h1>Update Backstage</h1>
+<p>The app was generated once with <code>create-app</code> and is versioned in the repository. Update it one release at a time, in a branch.</p>
+<ol class="steps">
+<li>In <code>images/backstage-image/app/</code>, bump all the packages together:</li>
+</ol>
+<div class="pre term"><pre><code><span class="cmd">yarn backstage-cli versions:bump --release &lt;x.y.z&gt; \
+  --pattern '@{backstage,backstage-community}/*'</span></code></pre></div>
+<ol class="steps" start="2" style="counter-reset:s 1">
+<li>With the <a href="https://backstage.github.io/upgrade-helper/">Upgrade Helper</a>, apply the changes to the <code>create-app</code> template between the two versions.</li>
+<li>Run the release's codemod, first with <code>--dry-run</code>.</li>
+<li>Bump the Red Hat plugins to the versions aligned with the new release.</li>
+<li>Check the <code>resolutions</code> in <code>app/package.json</code>: if Backstage bumps <code>@backstage/ui</code>, raise the resolution to the same range; if the Red Hat plugins already use that line, remove it.</li>
+<li>Run <code>yarn tsc</code> and <code>yarn build:backend</code>, and commit <code>package.json</code>, <code>yarn.lock</code> and <code>backstage.json</code>.</li>
+</ol>
+<div class="note"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 7v5M8 4v1" stroke="currentColor" stroke-width="2"/></svg><div><b>3-day quarantine</b><p><code>app/.yarnrc.yml</code> sets <code>npmMinimalAgeGate: 3d</code>: yarn doesn't install versions published less than 3 days ago. A brand-new release may not install yet.</p></div></div>
+<div class="note w"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1L15 14H1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 6v4M8 11.5v1" stroke="currentColor" stroke-width="2"/></svg><div><b>Database migrations</b><p>Releases migrate the Postgres database on startup and have no automatic rollback. Test in dev before you promote to prod.</p></div></div>

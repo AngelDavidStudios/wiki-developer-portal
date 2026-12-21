@@ -1,0 +1,18 @@
+<h1>Conceptos básicos</h1>
+<p>Términos que usa esta guía.</p>
+<h2 id="cd-c-branch-es">Rama = ambiente</h2>
+<p><code>main</code> despliega prod; <code>staging</code> y <code>dev</code> despliegan el ambiente con su nombre. El pipeline saca el ambiente del nombre de la rama y con él elige el variable group, el environment de Azure DevOps, el pool de agentes y el <code>app-config</code>.</p>
+<h2 id="cd-c-release-es">release.env</h2>
+<p>El único archivo que cambia entre ramas: <code>PACKAGE_VERSION</code> (la versión que se despliega) y los nombres de las dos imágenes del paquete (<code>APP_IMAGE</code> y <code>POSTGRES_IMAGE</code>).</p>
+<h2 id="cd-c-promote-es">Promover y volver atrás</h2>
+<p>Promover es desplegar en el ambiente siguiente la versión que se probó en el anterior: el mismo <code>PACKAGE_VERSION</code> en otra rama. Volver atrás es escribir la versión anterior. No se reconstruye nada.</p>
+<h2 id="cd-c-approval-es">Environment y aprobación</h2>
+<p><code>devportal-&lt;ambiente&gt;</code> en Azure DevOps. Sus <strong>Approvals and checks</strong> detienen la ejecución hasta que alguien la aprueba.</p>
+<h2 id="cd-c-secrets-es">Secretos</h2>
+<p>Viven en Azure Key Vault y llegan al pipeline por el variable group <code>devportal-&lt;ambiente&gt;</code>. El step <strong>Configuration</strong> convierte cada uno en un secreto de podman de tipo <code>env</code>, que los contenedores reciben como variable de entorno.</p>
+<h2 id="cd-c-machine-es">Máquina de podman</h2>
+<p>En Windows, podman corre los contenedores Linux dentro de una máquina de WSL 2 que pertenece a un usuario local del servidor. El agente corre con ese mismo usuario; si no, <code>podman</code> no encuentra la máquina.</p>
+<h2 id="cd-c-config-es">Configuración por capas</h2>
+<p>Backstage carga, en orden, el <code>app-config.yaml</code> de la imagen, <code>app-config.shared.yaml</code> y <code>app-config.&lt;ambiente&gt;.yaml</code>. Gana el último.</p>
+<h2 id="cd-c-files-es">C:\devportal</h2>
+<p>Cada despliegue copia ahí la configuración, el catálogo, las políticas de RBAC e <code>init-user-db.sh</code>, y los contenedores los montan en solo lectura. No se montan desde la carpeta de trabajo del agente, porque los jobs siguientes la limpian.</p>

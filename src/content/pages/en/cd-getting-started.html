@@ -1,0 +1,54 @@
+<h1>Getting started</h1>
+<p>The Developer Portal CD deploys the <code>backstage-hub</code> package that the CI published. It runs on the server of each environment (dev, staging and prod) and starts Backstage and Postgres with podman: it never builds an image.</p>
+<div class="note"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 7v5M8 4v1" stroke="currentColor" stroke-width="2"/></svg><div><b>Scope of this guide</b><p>It covers the <code>devportal-cd</code> repository (branches <code>main</code>, <code>staging</code> and <code>dev</code>). The package comes from <code>devportal-ci</code>: see the <a href="/en/getting-started">CI guide</a>.</p></div></div>
+<figure>
+<div class="dia">
+<svg viewBox="0 0 980 290" role="img" aria-label="Each branch of devportal-cd starts the CD in Azure Pipelines, which downloads backstage-hub from Azure Artifacts and deploys it with podman to the Windows Server of its environment: prod, staging or dev.">
+<defs><marker id="g1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ah"/></marker><marker id="g1l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ahl"/></marker></defs>
+<rect class="bx" x="10" y="110" width="190" height="110" rx="8"/><text class="tt" x="24" y="137">devportal-cd</text><text class="mo" x="24" y="162">main → prod</text><text class="mo" x="24" y="183">staging</text><text class="mo" x="24" y="204">dev</text>
+<rect class="bx" x="300" y="10" width="240" height="70" rx="8"/><image href="img/logos/azure.svg" x="506" y="20" width="22" height="22"/><text class="tt" x="314" y="37">Azure Artifacts</text><text class="mo" x="314" y="62">backstage-hub</text>
+<rect class="hl" x="290" y="110" width="260" height="110" rx="8"/><image href="img/logos/azure-pipelines.svg" x="516" y="120" width="22" height="22"/><text class="tt" x="304" y="137">CD · Azure Pipelines</text><text class="mu" x="304" y="162">Environment approval</text><text class="mo" x="304" y="183">pipelines/deploy.ps1</text>
+<rect class="bx" x="650" y="20" width="320" height="75" rx="8"/><image href="img/logos/podman.svg" x="936" y="30" width="22" height="22"/><text class="tt" x="664" y="47">prod</text><text class="mu" x="664" y="72">Windows Server 2022 · podman</text>
+<rect class="bx" x="650" y="110" width="320" height="75" rx="8"/><image href="img/logos/podman.svg" x="936" y="120" width="22" height="22"/><text class="tt" x="664" y="137">staging</text><text class="mu" x="664" y="162">Windows Server 2022 · podman</text>
+<rect class="bx" x="650" y="200" width="320" height="75" rx="8"/><image href="img/logos/podman.svg" x="936" y="210" width="22" height="22"/><text class="tt" x="664" y="227">dev</text><text class="mu" x="664" y="252">Windows Server 2022 · podman</text>
+<path class="ar" d="M200 165H286" marker-end="url(#g1)"/><text class="lb" x="230" y="156" text-anchor="start">push</text>
+<path class="ar" d="M420 80V106" marker-end="url(#g1)"/><text class="lb" x="430" y="97" text-anchor="start">download</text>
+<path class="ar" d="M550 165H600M600 57V237"/>
+<path class="ar" d="M600 57H646" marker-end="url(#g1)"/>
+<path class="ar" d="M600 147H646" marker-end="url(#g1)"/>
+<path class="ar" d="M600 237H646" marker-end="url(#g1)"/>
+<text class="lb" x="608" y="108" text-anchor="start">deploys</text>
+</svg>
+</div>
+<figcaption>Each branch deploys the version in its <code>release.env</code> to the server of its environment.</figcaption>
+</figure>
+<h2 id="cd-deliverable">What it deploys</h2>
+<div class="tbl"><table class="stack"><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody>
+<tr><td>Package</td><td><code>backstage-hub</code>, the version in <code>PACKAGE_VERSION</code> of <code>release.env</code></td></tr>
+<tr><td>Containers</td><td><code>repository</code> (Postgres 18.6) and <code>backstage</code> (<code>backstage-hub:&lt;version&gt;</code>), on the <code>backstage-net</code> podman network</td></tr>
+<tr><td>Data</td><td>The <code>repository-data</code> and <code>backstage-techdocs</code> volumes</td></tr>
+<tr><td>Configuration</td><td><code>app-config.shared.yaml</code> and <code>app-config.&lt;environment&gt;.yaml</code>, mounted from <code>C:\devportal\config</code></td></tr>
+<tr><td>Secrets</td><td>podman secrets, created from the <code>devportal-&lt;environment&gt;</code> variable group</td></tr>
+<tr><td>Port</td><td><code>7007</code> on the server, over HTTP; the HTTPS in front is a bank TODO</td></tr>
+</tbody></table></div>
+<h2 id="cd-branches">Branches and environments</h2>
+<div class="tbl"><table class="stack"><thead><tr><th>Branch</th><th>Environment</th><th>Variable group, environment and pool</th></tr></thead><tbody>
+<tr><td><code>main</code></td><td>prod</td><td><code>devportal-prod</code></td></tr>
+<tr><td><code>staging</code></td><td>staging</td><td><code>devportal-staging</code></td></tr>
+<tr><td><code>dev</code></td><td>dev</td><td><code>devportal-dev</code></td></tr>
+</tbody></table></div>
+<p>The three branches have the same files except <code>release.env</code>. Each one loads its own <code>deploy/environments/&lt;environment&gt;/app-config.&lt;environment&gt;.yaml</code>.</p>
+<h2 id="cd-tools">Tools</h2>
+<ul class="tools">
+<li><img src="/img/logos/podman.svg" alt=""><b>Podman</b><span>6.2.1 on WSL 2</span></li>
+<li><img src="/img/logos/postgresql.svg" alt=""><b>PostgreSQL</b><span>18.6</span></li>
+<li><img src="/img/logos/backstage.svg" alt=""><b>Backstage</b><span>backstage-hub package</span></li>
+<li><img src="/img/icons/powershell.svg" alt=""><b>PowerShell</b><span>5.1</span></li>
+<li><img src="/img/logos/azure-pipelines.svg" alt=""><b>Azure Pipelines</b><span>and Artifacts</span></li>
+</ul>
+<h2 id="cd-next">Where to go next</h2>
+<ul>
+<li>To deploy a version end to end: <a href="/en/cd-tutorial">Tutorial: Deploy a version</a>.</li>
+<li>To understand the pieces: <a href="/en/cd-concepts">Concepts</a>, <a href="/en/cd-how-it-works">How it works</a> and <a href="/en/cd-architecture">Architecture</a>.</li>
+<li>To prepare a new environment: <a href="/en/cd-set-up">Set up the CD</a>.</li>
+</ul>

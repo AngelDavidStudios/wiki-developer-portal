@@ -1,0 +1,14 @@
+<h1>Tutorial: Publicar el primer paquete</h1>
+<p>En este tutorial deja el CI listo en un proyecto de Azure DevOps y publica la primera versión de <code>backstage-hub</code>. Cada paso enlaza a su página con el detalle.</p>
+<div class="note"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 7v5M8 4v1" stroke="currentColor" stroke-width="2"/></svg><div><b>Antes de empezar</b><p>Confirme los <a href="/es/prerequisites">requisitos previos</a>: agente con bash, Node 24.24.0 y podman; registry privado; Key Vault y permisos en el proyecto.</p></div></div>
+<h2 id="t-pasos-es">Pasos</h2>
+<ol class="steps">
+<li><strong><a href="/es/base-images">Copie las imágenes base al registry</a>.</strong><br>Resultado: Node y Postgres en el registry con los digests de <code>versions.env</code>.</li>
+<li><strong><a href="/es/secrets">Cree los secretos y el variable group</a>.</strong><br>Resultado: el grupo <code>devportal-registry</code> con <code>REGISTRY-USER</code> y <code>REGISTRY-TOKEN</code>.</li>
+<li><strong><a href="/es/feed">Cree el feed</a>.</strong><br>Resultado: el feed <code>developer-portal-project</code>, con el Build Service del proyecto como <strong>Feed Publisher (Contributor)</strong>.</li>
+<li><strong><a href="/es/agent">Prepare el pool y el agente</a>.</strong><br>Resultado: el agente en línea, con <code>node --version</code> = <code>v24.24.0</code> y podman.</li>
+<li><strong><a href="/es/create-pipeline">Complete los TODO y cree el pipeline</a>.</strong><br>Resultado: el pipeline corre los tres stages sin errores.</li>
+<li><strong><a href="/es/package">Compruebe el paquete</a>.</strong><br>Resultado: en <strong>Artifacts → developer-portal-project → backstage-hub</strong> aparece la versión <code>1.56.2-&lt;BuildId&gt;.&lt;commit&gt;</code>.</li>
+</ol>
+<h2 id="t-siguiente-es">Siguiente paso</h2>
+<p>Para desplegar ese paquete, escriba su versión en <code>PACKAGE_VERSION</code> del <code>release.env</code> de la rama del ambiente en <code>devportal-cd</code>.</p>

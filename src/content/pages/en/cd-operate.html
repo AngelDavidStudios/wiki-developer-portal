@@ -1,0 +1,8 @@
+<h1>Operate the portal</h1>
+<p>Day-to-day changes to the portal are commits in <code>devportal-cd</code> plus a deployment: users, roles, catalog, configuration and secrets. None of them needs a new image.</p><div class="tbl"><table class="stack"><thead><tr><th>Change</th><th>File</th></tr></thead><tbody>
+<tr><td><a href="/en/cd-users">Users and groups</a></td><td><code>deploy/backstage/catalog/users.yaml</code></td></tr>
+<tr><td><a href="/en/cd-roles">Roles and permissions</a></td><td><code>deploy/backstage/rbac/rbac-policies.csv</code></td></tr>
+<tr><td><a href="/en/cd-catalog">Catalog and Azure DevOps discovery</a></td><td><code>deploy/backstage/catalog/</code>, <code>app-config.shared.yaml</code></td></tr>
+<tr><td><a href="/en/cd-config">Change the configuration</a></td><td><code>app-config.shared.yaml</code>, <code>app-config.&lt;environment&gt;.yaml</code></td></tr>
+<tr><td><a href="/en/cd-rotate">Rotate secrets</a></td><td>Key Vault</td></tr>
+</tbody></table></div>

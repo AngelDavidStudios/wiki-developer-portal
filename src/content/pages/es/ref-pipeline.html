@@ -1,0 +1,115 @@
+<h1>Stages y steps</h1>
+<p>Referencia de <code>azure-pipelines.yml</code>.</p>
+<div class="tbl"><table class="stack"><thead><tr><th>Stage</th><th>Step</th><th>Qué hace</th></tr></thead><tbody>
+<tr><td>Build Stage</td><td>App build</td><td><code>build-image.sh build</code>: <code>yarn install --immutable</code> → <code>tsc</code> → <code>build:backend</code></td></tr>
+<tr><td></td><td>Publish host build</td><td><code>packages/backend/dist</code> como pipeline artifact <code>backend-dist</code></td></tr>
+<tr><td>Automated Test</td><td>Dependencies</td><td><code>build-image.sh install</code></td></tr>
+<tr><td></td><td>Configuration</td><td><code>build-image.sh config</code>: la config contra el esquema de los plugins</td></tr>
+<tr><td></td><td>Backstage tests</td><td><code>build-image.sh test</code>: <code>CI=true yarn test:all</code>, con cobertura</td></tr>
+<tr><td>Artifact Repository</td><td>Host build</td><td>Baja <code>backend-dist</code></td></tr>
+<tr><td></td><td>Registry login</td><td><code>podman login</code> con <code>REGISTRY-USER</code> y <code>REGISTRY-TOKEN</code> (por <code>--password-stdin</code>)</td></tr>
+<tr><td></td><td>Image</td><td><code>build-image.sh image</code></td></tr>
+<tr><td></td><td>Package</td><td><code>build-image.sh package</code>: el <code>.tar</code> y la variable <code>PACKAGE_VERSION</code></td></tr>
+<tr><td></td><td>Publish to Azure Artifacts</td><td><code>UniversalPackages@1</code>: <code>backstage-hub</code> en el feed</td></tr>
+<tr><td></td><td>Cleanup</td><td>Siempre: <code>build-image.sh clean</code></td></tr>
+</tbody></table></div>
+<p>Así se ven los steps de una ejecución:</p>
+<figure class="shot"><a href="img/capturas/pipeline-steps.jpg" target="_blank" rel="noopener"><img src="/img/capturas/pipeline-steps.jpg" alt="Lista de jobs y steps de una ejecución del pipeline, todos en verde" loading="lazy"></a><figcaption>Steps del job <strong>Package</strong> en el stage Artifact Repository. Captura real; se cambiaron los nombres de organización, proyecto, usuario y agente.</figcaption></figure>
+<h2 id="variables-es">Variables</h2>
+<div class="tbl"><table class="stack"><thead><tr><th>Variable</th><th>Dónde</th><th>Uso</th></tr></thead><tbody>
+<tr><td><code>REGISTRY</code></td><td><code>azure-pipelines.yml</code></td><td>Registry y organización de las imágenes base. No es secreto.</td></tr>
+<tr><td><code>REGISTRY-USER</code>, <code>REGISTRY-TOKEN</code></td><td>Variable group <code>devportal-registry</code> (Key Vault)</td><td>Login al registry. Llegan al script por <code>env:</code>, porque los secretos no se pasan solos.</td></tr>
+<tr><td><code>REGISTRY_AUTH_FILE</code></td><td>Job <code>package</code></td><td><code>$(Agent.TempDirectory)/auth.json</code>: el login no queda en el servidor.</td></tr>
+<tr><td><code>PACKAGE_VERSION</code></td><td>La pone el step Package</td><td>Versión que publica el step siguiente.</td></tr>
+</tbody></table></div>
+<h2 id="archivo-es">El archivo completo</h2>
+<div class="pre ed" data-file="azure-pipelines.yml" data-lang="yaml" data-start="1" data-icon=yaml><pre><code>trigger:
+  branches:
+    include:
+      - main
+  paths:
+    include:
+      - images
+      - pipelines/build-image.sh
+      - azure-pipelines.yml
+
+pr: none
+
+pool:
+  name: TODO-bank-pool
+
+variables:
+  # TODO: bank registry and user or organization
+  - name: REGISTRY
+    value: TODO-bank-registry
+  - group: devportal-registry
+
+stages:
+  - stage: Build
+    displayName: Build Stage
+    jobs:
+      - job: build
+        displayName: App build
+        steps:
+          # no git clean: reuses node_modules and dist when the job lands on the same agent
+          - checkout: self
+            clean: false
+          - script: bash pipelines/build-image.sh build
+            displayName: App build
+          - publish: $(Build.SourcesDirectory)/images/backstage-image/app/packages/backend/dist
+            artifact: backend-dist
+            displayName: Publish host build
+
+  - stage: AutomatedTest
+    displayName: Automated Test
+    jobs:
+      - job: test
+        displayName: Tests
+        steps:
+          - checkout: self
+            clean: false
+          - script: bash pipelines/build-image.sh install
+            displayName: Dependencies (yarn install --immutable)
+          - script: bash pipelines/build-image.sh config
+            displayName: Configuration (config:check)
+          - script: bash pipelines/build-image.sh test
+            displayName: Backstage tests
+
+  - stage: ArtifactRepository
+    displayName: Artifact Repository
+    jobs:
+      - job: package
+        displayName: Package
+        variables:
+          REGISTRY_AUTH_FILE: $(Agent.TempDirectory)/auth.json
+        steps:
+          - checkout: self
+            clean: false
+          - task: DownloadPipelineArtifact@2
+            displayName: Host build (from Build Stage)
+            inputs:
+              artifact: backend-dist
+              path: $(Build.SourcesDirectory)/images/backstage-image/app/packages/backend/dist
+          - script: printf &#x27;%s&#x27; &quot;$REGISTRY_TOKEN&quot; | podman login &quot;${REGISTRY%%/*}&quot; -u &quot;$REGISTRY_USER&quot; --password-stdin
+            displayName: Registry login
+            env:
+              REGISTRY_USER: $(REGISTRY-USER)
+              REGISTRY_TOKEN: $(REGISTRY-TOKEN)
+          - script: bash pipelines/build-image.sh image
+            displayName: Image
+          - script: bash pipelines/build-image.sh package
+            displayName: Package (backstage + postgres)
+          - task: UniversalPackages@1
+            displayName: Publish to Azure Artifacts
+            inputs:
+              command: publish
+              # TODO: bank Azure DevOps project
+              feed: TODO-bank-project/developer-portal-project
+              packageName: backstage-hub
+              packageVersion: $(PACKAGE_VERSION)
+              directory: $(Build.SourcesDirectory)/package
+          - script: bash pipelines/build-image.sh clean
+            displayName: Cleanup
+            condition: always()</code></pre></div>
+<h2 id="clean-false-es">checkout con clean: false</h2>
+<p>Los tres jobs usan <code>checkout: self</code> con <code>clean: false</code>: si el job cae en el mismo agente, reutiliza <code>node_modules</code> y <code>dist</code>, y el CI tarda cerca de la mitad. A cambio, el workspace conserva archivos no versionados de corridas anteriores.</p>

@@ -1,0 +1,14 @@
+<h1>Containerfile-app</h1>
+<p><code>images/backstage-image/Containerfile-app</code> doesn't compile: it packages the host build in two stages.</p>
+<div class="tbl"><table class="stack"><thead><tr><th>Stage</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>production-deps</code></td><td>On <code>NODE_IMAGE</code>, with <code>python3</code>, <code>make</code> and <code>g++</code> for the native modules: <code>yarn workspaces focus --all --production</code>, with the yarn cache mounted.</td></tr>
+<tr><td><code>backstage-app</code></td><td>On <code>NODE_IMAGE</code>: <code>mkdocs-techdocs-core</code> 1.7.1 in <code>/opt/techdocs</code> (local TechDocs); copies the dependencies, the bundle, <code>app-config.yaml</code>, <code>translations/</code> and <code>instrumentation.js</code>. Runs as the <code>node</code> user.</td></tr>
+</tbody></table></div>
+<h2 id="entrypoint">Startup and ports</h2>
+<div class="pre ed" data-file="Containerfile-app" data-lang="docker" data-start="46" data-icon=docker><pre><code>ENTRYPOINT [&quot;node&quot;, &quot;--require&quot;, &quot;./packages/backend/instrumentation.js&quot;, &quot;packages/backend&quot;, &quot;--config&quot;, &quot;app-config.yaml&quot;]</code></pre></div>
+<ul>
+<li>The CD adds the environment's configuration with another <code>--config &lt;file&gt;</code>.</li>
+<li><code>7007</code>: Backstage. <code>9464</code>: Prometheus metrics (<code>/metrics</code>), inside the container.</li>
+</ul>
+<h2 id="containerignore">.containerignore</h2>
+<p>It's an allowlist: the build context only carries what the Containerfile copies (the app's yarn, <code>package.json</code>, <code>yarn.lock</code>, <code>backstage.json</code>, the host build's skeleton and bundle, <code>instrumentation.js</code>, <code>translations/</code> and <code>app-config.yaml</code>). The source code and <code>node_modules</code> never get in.</p>
