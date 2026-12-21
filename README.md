@@ -46,4 +46,4 @@ aws amplifygen3 deploy                 # ambiente preview
 aws amplifygen3 deploy -e production   # producción
 ```
 
-Sin access control, toda URL de Amplify es pública: el sitio se protege con login (access control de Amplify con Cognito) antes de desplegar el contenido.
+El sitio es público, sin login.
