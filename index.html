@@ -2,9 +2,12 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8">
-    <link rel="icon" href="/favicon.ico">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Developer Portal documentation</title>
+    <!-- theme, code theme and language before the first paint -->
+    <script>{const d=document.documentElement;let t,c,l;try{t=localStorage.getItem('ci-theme');c=localStorage.getItem('ci-code');l=localStorage.getItem('ci-lang')}catch{}if(t==='light'||t==='dark')d.dataset.theme=t;d.dataset.code=c==='dark'?'dark':'light';const p=location.pathname.split('/')[1];d.dataset.lang=d.lang=p==='es'||(p!=='en'&&l==='es')?'es':'en'}</script>
+    <!-- stacked tables on small screens: each cell gets its column name -->
+    <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
   </head>
   <body>
     <div id="app"></div>
