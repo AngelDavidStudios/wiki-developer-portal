@@ -21,6 +21,7 @@ export function pageMarkdown(section: HTMLElement, title: string) {
     const t = el.tagName
     if (t === 'H1') continue
     if (t === 'H2') out.push('## ' + (el.textContent ?? '').trim())
+    else if (t === 'H3') out.push('### ' + (el.textContent ?? '').trim())
     else if (t === 'P') out.push(inline(el).trim())
     else if ((t === 'UL' || t === 'OL') && !el.classList.contains('tools')) {
       const s = Number(el.getAttribute('start') || 1)
