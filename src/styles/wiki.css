@@ -5,16 +5,18 @@
 @font-face{font-family:"Amazon Ember Mono";src:url(/fonts/AmazonEmberMono_W_Rg.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Amazon Ember Mono";src:url(/fonts/AmazonEmberMono_W_Bd.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{color-scheme:light dark;
---bg:light-dark(#fff,#0f141a);--ink:light-dark(#0f141a,#e9ebed);--muted:light-dark(#656871,#a4a7ae);--nav:light-dark(#424650,#c6c6cd);--sep:#8c8c94;
+--bg:light-dark(#fff,#161d26);--ink:light-dark(#0f141a,#e9ebed);--muted:light-dark(#656871,#a4a7ae);--nav:light-dark(#424650,#c6c6cd);--sep:#8c8c94;
 --link:light-dark(#006ce0,#42b4ff);--linkh:light-dark(#002b66,#75cfff);--btnh:light-dark(#f0fbff,#1b232d);--line:light-dark(#c6c6cd,#424650);--soft:light-dark(#f3f3f7,#1b232d);
---code:light-dark(#f9f9f9,#161d26);--icode:light-dark(#f3f3f7,#232b37);
+--code:light-dark(#f9f9f9,#0f141a);--icode:light-dark(#f3f3f7,#232b37);
 --note:light-dark(rgba(241,250,255,.8),rgba(0,40,77,.45));--noteb:light-dark(rgba(0,115,187,.35),rgba(66,180,255,.4));
 --warn:light-dark(#fffce9,rgba(77,60,0,.4));--warnb:light-dark(rgba(141,103,0,.4),rgba(255,214,0,.35));--warni:light-dark(#8d6700,#ffe347);
 --brand:light-dark(#1b693a,#7ab72d);--brandink:light-dark(#fff,#0f141a);--brand2:light-dark(#7ab72d,#1b693a);--brand2ink:light-dark(#0f141a,#fff);--brand3:#14522d;
 --mono:"Amazon Ember Mono",Monaco,Menlo,Consolas,"Courier Prime",Courier,monospace;--ui:"Amazon Ember",Helvetica,Arial,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:16px}
+/* --hh: alto de la barra superior y el encabezado fijos */
+:root{--hh:98px}:root:has(body.focus-on){--hh:0px}
+html{scroll-padding-top:calc(var(--hh) + 16px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/24px var(--ui);overflow-x:clip}
 /* hover medido en docs.aws.amazon.com: los enlaces del texto van subrayados y se oscurecen; los del menú y el índice pasan de gris a azul */
 a{color:var(--link);text-decoration:none;text-underline-offset:4px}a:hover{color:var(--linkh)}
@@ -27,7 +29,7 @@ button{font-family:var(--ui)}
 svg.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* barra superior + header (98 px) */
-.util{background:#0f141a;color:#fff;height:32px;display:flex;justify-content:flex-end;align-items:center;gap:20px;padding-right:30px;font-size:14px;position:relative;z-index:10}
+.util{background:#0f141a;color:#fff;height:32px;display:flex;justify-content:flex-end;align-items:center;gap:20px;padding-right:30px;font-size:14px;position:sticky;top:0;z-index:10}
 .prefs{position:relative}
 /* idioma: solo se ve el bloque del idioma activo */
 :root[data-lang=en] .lx[lang=es],:root[data-lang=es] .lx[lang=en]{display:none}
@@ -46,7 +48,7 @@ svg.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .prefm .pg span{margin-bottom:4px;font-size:14px;line-height:20px;white-space:nowrap}
 .prefm label{display:flex;white-space:nowrap;align-items:center;gap:8px;font-size:14px;line-height:20px;cursor:pointer}
 .prefm input{width:16px;height:16px;margin:0;accent-color:#006ce0;cursor:pointer}
-.top{height:66px;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 20px;gap:24px}
+.top{position:sticky;top:32px;z-index:7;background:var(--bg);height:66px;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 20px;gap:24px}
 .logo{display:block;flex:none;line-height:0}
 .logo img{height:40px;width:auto}
 .logo .d{display:none}
@@ -74,7 +76,7 @@ svg.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-widt
 /* columnas */
 .layout{display:grid;grid-template-columns:301px minmax(0,1fr)}
 body.nonav .layout{grid-template-columns:0 minmax(0,1fr)}
-nav.side{border-right:1px solid var(--line);background:var(--bg);position:sticky;top:0;height:100vh;overflow-y:auto}
+nav.side{border-right:1px solid var(--line);background:var(--bg);position:sticky;top:var(--hh);height:calc(100vh - var(--hh));overflow-y:auto}
 body.nonav nav.side{visibility:hidden}
 .shead{position:relative;padding:20px 50px 20px 32px;border-bottom:1px solid var(--line)}
 .shead b{display:block;font-size:20px;line-height:24px}
@@ -130,7 +132,7 @@ body.focus-on .fsize{display:block}
 .fsize input{display:block;width:100%;margin:0;accent-color:var(--link);cursor:pointer}
 .fsize .sc{display:flex;justify-content:space-between;font-size:12px;line-height:16px;color:var(--muted);margin-top:4px}
 main{font-size:16px;line-height:1.5}body.focus-on main{font-size:var(--fs,16px)}
-aside.toc{position:sticky;top:0;align-self:start;padding-top:28px;max-width:400px;max-height:100vh;overflow-y:auto}
+aside.toc{position:sticky;top:var(--hh);align-self:start;padding-top:28px;max-width:400px;max-height:calc(100vh - var(--hh));overflow-y:auto}
 body.notoc aside.toc{display:none}
 body.nohs aside.toc #tocl{display:none}
 aside.toc .icobtn{position:absolute;right:0;top:20px}
@@ -158,7 +160,7 @@ body.notoc .showtoc{display:inline-grid}
 .ed pre{counter-reset:l var(--l0,0)}
 .ed .l{display:block}
 .ed[data-start]:not([data-start="0"]) .l::before{counter-increment:l;content:counter(l);display:inline-block;width:2.6em;margin-right:16px;text-align:right;color:var(--muted);opacity:.7;user-select:none}
-.ed .cp{top:46px}
+.pre.ed .cp{top:46px}
 .hk{color:light-dark(#0451a5,#9cdcfe)}.hs{color:light-dark(#a31515,#ce9178)}.hc{color:light-dark(#008000,#6a9955)}.hw{color:light-dark(#af00db,#c586c0)}.hv{color:light-dark(#001080,#4fc1ff)}
 /* tema del código (Preferencias): claro por defecto, como AWS */
 :root[data-code=light] .pre:not(.term){color-scheme:light;color:var(--ink)}
@@ -275,8 +277,8 @@ footer a{color:#c6c6cd}footer a:hover{color:#fff;text-decoration:underline}
 @media(max-width:600px){.hero{padding:40px 16px 24px}.hero h1{font-size:28px;line-height:34px}.hcards{padding:8px 16px 48px}.totop{width:48px;height:48px;top:auto;bottom:24px}}
 
 @media(max-width:1280px){.body{grid-template-columns:minmax(0,1fr)}aside.toc,.showtoc{display:none!important}body:not(.nohs) .mtoc{display:block}}
-@media(max-width:900px){.layout,body.nonav .layout{grid-template-columns:minmax(0,1fr)}
-nav.side{display:none;position:fixed;inset:0;z-index:8;width:min(320px,85vw);visibility:visible!important;box-shadow:0 0 0 100vmax rgba(0,7,22,.35)}
+@media(max-width:900px){:root:has(body.focus-on){--hh:98px}.layout,body.nonav .layout{grid-template-columns:minmax(0,1fr)}
+nav.side{display:none;position:fixed;inset:32px auto 0 0;height:auto;z-index:8;width:min(320px,85vw);visibility:visible!important;box-shadow:0 0 0 100vmax rgba(0,7,22,.35)}
 body.open nav.side{display:block}.reopen{display:none!important}.menu{display:inline-flex}.guides{display:none}.search{margin-left:auto}.sbox{width:min(220px,40vw)}.portal{display:none}.util{padding-right:16px}.top{padding:0 16px;gap:12px}.logo img{height:30px}.content,body.nonav .content{padding:12px 16px 48px}
 .focus{display:none}body.focus-on .util,body.focus-on header.top{display:flex}
 .mlinks{display:block;padding:16px 16px 24px 28px;border-top:1px solid var(--line)}
@@ -284,7 +286,7 @@ body.open nav.side{display:block}.reopen{display:none!important}.menu{display:in
 .mlinks span{opacity:.55}
 .mlinks .portal{display:inline-flex;margin-top:16px;padding:4px 20px;color:var(--brandink)}.mlinks .portal:hover{color:var(--brand2ink)}}
 @media(max-width:688px){.sbtn{display:inline-grid;margin-left:auto;width:36px;height:36px}
-.search{display:none;position:absolute;left:0;right:0;top:98px;z-index:9;padding:10px 16px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 4px 12px rgba(0,7,22,.12)}
+.search{display:none;position:absolute;left:0;right:0;top:66px;z-index:9;padding:10px 16px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 4px 12px rgba(0,7,22,.12)}
 body.sopen .search{display:block}.sbox{width:100%}.search ul{left:16px;right:16px;top:56px;width:auto}
 .crumbs>*{display:none}.crumbs>a:last-of-type{display:inline-flex;align-items:center;gap:6px}
 .crumbs>a:last-of-type::before{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(45deg)}
@@ -292,5 +294,5 @@ h1#title{font-size:28px;line-height:34px;margin-bottom:16px}
 .pre pre{font-size:13px;line-height:20px;padding:12px 48px 12px 12px}
 main h2{font-size:22px;line-height:28px;margin-top:16px}
 figure .dia{padding:8px}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}.logo img{height:26px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:calc(8em + 12px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}.logo img{height:26px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

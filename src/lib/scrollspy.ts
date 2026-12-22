@@ -7,9 +7,10 @@ export function useScrollSpy(ids: Ref<string[]>) {
   function mark() {
     tick = 0
     let k = 0
+    const limit = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hh')) + 140
     ids.value.forEach((id, j) => {
       const el = document.getElementById(id)
-      if (el && el.getBoundingClientRect().top < 140) k = j
+      if (el && el.getBoundingClientRect().top < limit) k = j
     })
     active.value = k
   }
