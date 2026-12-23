@@ -27,7 +27,7 @@ const related = [
   { href: 'https://github.com/redhat-developer/rhdh', label: 'Red Hat Developer Hub' },
   { href: 'https://github.com/backstage/community-plugins', key: 'community' as const },
   { href: 'https://learn.microsoft.com/azure/key-vault/', label: 'Azure Key Vault' },
-  { href: 'https://learn.microsoft.com/azure/devops/artifacts/quickstarts/universal-packages', label: 'Universal Packages' },
+  { href: 'https://learn.microsoft.com/azure/devops/pipelines/agents/hosted', label: 'Microsoft-hosted agents' },
 ]
 </script>
 
