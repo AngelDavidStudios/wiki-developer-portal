@@ -1,11 +1,12 @@
 <h1>Solución de problemas</h1>
 <div class="tbl"><table class="stack"><thead><tr><th>Síntoma</th><th>Causa</th><th>Solución</th></tr></thead><tbody>
-<tr><td><code>ERROR: the agent has Node …; v24.24.0 is required</code></td><td>El Node del agente no es el de <code>versions.env</code></td><td>Instale esa versión en el agente</td></tr>
+<tr><td><code>ERROR: the agent has Node …; v24.24.0 is required</code></td><td>La versión de <code>UseNode@1</code> no es la de <code>versions.env</code></td><td>Ponga la misma versión en <code>azure-pipelines.yml</code> y en <code>versions.env</code></td></tr>
 <tr><td>Falla <code>yarn install --immutable</code></td><td><code>yarn.lock</code> no corresponde a los <code>package.json</code>, o una dependencia se publicó rota</td><td>Corra <code>yarn install</code> en <code>app/</code> y haga commit de <code>yarn.lock</code>; o fije la dependencia en <code>resolutions</code></td></tr>
 <tr><td>yarn no encuentra una versión recién publicada</td><td>Cuarentena <code>npmMinimalAgeGate: 3d</code></td><td>Espere 3 días desde la publicación</td></tr>
 <tr><td>Falla <code>yarn tsc</code> o <code>config:check</code></td><td>Error de código o de config; tras un <code>versions:bump</code>, una API o un esquema cambió</td><td>Upgrade Helper y codemod de la release</td></tr>
-<tr><td>Falla <code>FROM ${NODE_IMAGE}</code> o el pull de Postgres</td><td>Falta el login o el digest no está en el registry</td><td>Revise <code>devportal-registry</code> y copie la imagen sin cambiar el digest</td></tr>
-<tr><td>Falla un build sin cambios en el código</td><td>Restos de una corrida anterior (<code>clean: false</code>)</td><td>Corra con <code>clean: true</code> en el <code>checkout</code> para descartarlo</td></tr>
-<tr><td>Falla <strong>Publish to Azure Artifacts</strong></td><td>El Build Service no publica en el feed, o la red corta el almacenamiento de Artifacts</td><td>Rol <strong>Feed Publisher (Contributor)</strong>; salida a <code>*.vsblob.visualstudio.com</code></td></tr>
+<tr><td>Falla <code>FROM ${NODE_IMAGE}</code> </td><td>Falta el login o el digest no está en el registry</td><td>Revise <code>devportal-registry</code> y copie la imagen sin cambiar el digest</td></tr>
+<tr><td>Falla <strong>Push to the registry</strong></td><td>El token no puede escribir, o el repositorio <code>backstage-app</code> no existe</td><td>Dé al usuario del CI permiso de escritura sobre <code>backstage-app</code></td></tr>
+<tr><td><strong>Registry login</strong> o el push no reciben respuesta</td><td>El registry no es accesible desde la nube de Azure DevOps</td><td>Permita el acceso HTTPS al registry desde los agentes Microsoft-hosted</td></tr>
+<tr><td><code>No hosted parallelism has been purchased or granted</code></td><td>La organización no tiene un <em>parallel job</em> Microsoft-hosted</td><td><strong>Organization settings → Parallel jobs</strong></td></tr>
 <tr><td>Un push no lanza el pipeline</td><td>El cambio está fuera de las rutas del <code>trigger</code></td><td>Es lo esperado; ejecútelo a mano si hace falta</td></tr>
 </tbody></table></div>

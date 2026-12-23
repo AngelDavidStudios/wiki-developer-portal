@@ -1,30 +1,30 @@
 <h1>Primeros pasos</h1>
-<p>El CI del Developer Portal construye la aplicación de Backstage <strong>una sola vez</strong> y la publica, junto con la imagen de Postgres, como un único paquete en Azure Artifacts. El CD de cada ambiente (dev, staging y prod) descarga ese mismo paquete y lo despliega con podman: nada se reconstruye por ambiente.</p>
+<p>El CI del Developer Portal construye la aplicación de Backstage <strong>una sola vez</strong> y la sube como una imagen, <code>backstage-app</code>, al registry privado. El CD de cada ambiente (dev, staging y prod) baja esa misma imagen y la despliega con podman: nada se reconstruye por ambiente.</p>
 <div class="note"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 7v5M8 4v1" stroke="currentColor" stroke-width="2"/></svg><div><b>Alcance de esta guía</b><p>Cubre el repositorio <code>devportal-ci</code> (rama <code>main</code>). El despliegue vive en <code>devportal-cd</code> y tiene su propia guía: la <a href="/es/cd-getting-started">guía del CD</a>.</p></div></div>
 <figure>
 <div class="dia">
-<svg viewBox="0 0 980 250" role="img" aria-label="El repositorio devportal-ci dispara el CI en Azure Pipelines, que toma las imágenes base del registry privado y publica el paquete backstage-hub en Azure Artifacts; el CD de cada ambiente lo descarga.">
+<svg viewBox="0 100 980 140" role="img" aria-label="El repositorio devportal-ci dispara el CI en Azure Pipelines, que toma la imagen de Node del registry privado y sube ahí backstage-app; el CD de cada ambiente la baja.">
 <defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ah"/></marker><marker id="a1l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ahl"/></marker></defs>
 <rect class="bx" x="10" y="130" width="170" height="80" rx="8"/><text class="tt" x="95" y="163" text-anchor="middle">devportal-ci</text><text class="mu" x="95" y="186" text-anchor="middle">rama main</text>
-<rect class="bx" x="290" y="10" width="220" height="62" rx="8"/><text class="tt" x="400" y="37" text-anchor="middle">Registry privado</text><text class="mu" x="400" y="58" text-anchor="middle">Node y Postgres por digest</text>
 <rect class="hl" x="270" y="120" width="260" height="100" rx="8"/><image href="/img/logos/azure-pipelines.svg" x="282" y="132" width="24" height="24"/><text class="tt" x="410" y="150" text-anchor="middle">CI · Azure Pipelines</text><text class="mo" x="400" y="174" text-anchor="middle">Build → Test → Package</text><text class="mu" x="400" y="198" text-anchor="middle">azure-pipelines.yml</text>
-<rect class="bx" x="620" y="120" width="190" height="100" rx="8"/><image href="/img/logos/azure.svg" x="632" y="132" width="22" height="22"/><text class="tt" x="725" y="150" text-anchor="middle">Azure Artifacts</text><text class="mo" x="715" y="174" text-anchor="middle">backstage-hub</text><text class="mu" x="715" y="198" text-anchor="middle">&lt;release&gt;-&lt;BuildId&gt;.&lt;commit&gt;</text>
+<rect class="bx" x="620" y="120" width="190" height="100" rx="8"/><text class="tt" x="715" y="150" text-anchor="middle">Registry privado</text><text class="mo" x="715" y="174" text-anchor="middle">backstage-app</text><text class="mu" x="715" y="198" text-anchor="middle">&lt;release&gt;-&lt;BuildId&gt;.&lt;commit&gt;</text>
 <rect class="bx" x="860" y="120" width="110" height="100" rx="8"/><image href="/img/logos/podman.svg" x="870" y="133" width="20" height="20"/><text class="tt" x="922" y="150" text-anchor="middle">CD</text><text class="mu" x="915" y="174" text-anchor="middle">dev</text><text class="mu" x="915" y="192" text-anchor="middle">staging</text><text class="mu" x="915" y="210" text-anchor="middle">prod</text>
 <path class="ar" d="M180 170H266" marker-end="url(#a1)"/><text class="lb" x="223" y="160" text-anchor="middle">push</text>
-<path class="ar" d="M400 72V116" marker-end="url(#a1)"/><text class="lb" x="408" y="99">imágenes base</text>
-<path class="al" d="M530 170H616" marker-end="url(#a1l)"/><text class="lb" x="573" y="160" text-anchor="middle">publica</text>
+<path class="al" d="M530 155H616" marker-end="url(#a1l)"/><text class="lb" x="573" y="145" text-anchor="middle">sube</text>
+<path class="ar" d="M620 190H534" marker-end="url(#a1)"/><text class="lb" x="573" y="208" text-anchor="middle">Node</text>
 <path class="ar" d="M810 170H856" marker-end="url(#a1)"/><text class="lb" x="833" y="160" text-anchor="middle">baja</text>
 </svg>
 </div>
-<figcaption>Un push a <code>main</code> produce un paquete; los tres ambientes despliegan ese mismo paquete.</figcaption>
+<figcaption>Un push a <code>main</code> produce una imagen; los tres ambientes despliegan esa misma imagen.</figcaption>
 </figure>
 <h2 id="entrega-es">Qué entrega</h2>
 <div class="tbl"><table class="stack"><thead><tr><th>Elemento</th><th>Valor</th></tr></thead><tbody>
-<tr><td>Paquete</td><td>Universal Package <code>backstage-hub</code> en el feed <code>developer-portal-project</code></td></tr>
-<tr><td>Versión</td><td><code>&lt;release&gt;-&lt;BuildId&gt;.&lt;commit&gt;</code>, por ejemplo <code>1.56.2-96.af9b69e</code></td></tr>
-<tr><td>Contenido</td><td><code>backstage-hub.tar</code> (<code>podman save -m</code>) con dos imágenes: <code>dev-portal.io/backstage-hub:&lt;versión&gt;</code> y <code>dev-portal.io/backstage-hub-postgres:18.6</code></td></tr>
-<tr><td>Cómo se carga</td><td><code>podman load -i backstage-hub.tar</code> (lo hace el CD)</td></tr>
+<tr><td>Imagen</td><td><code>${REGISTRY}/backstage-app</code>, en el registry privado</td></tr>
+<tr><td>Versión</td><td>La etiqueta de la imagen: <code>&lt;release&gt;-&lt;BuildId&gt;.&lt;commit&gt;</code>, por ejemplo <code>1.56.2-98.fdbf2cd</code></td></tr>
+<tr><td>Contenido</td><td>Backstage con sus plugins y la configuración común. La configuración de cada ambiente y los secretos los agrega el CD</td></tr>
+<tr><td>Cómo se despliega</td><td><code>podman pull</code> y <code>podman run</code> (lo hace el CD)</td></tr>
 </tbody></table></div>
+<p>El CI no construye ni publica Postgres: el CD baja la imagen oficial, copiada al mismo registry, por digest.</p>
 <h2 id="imagen-es">Qué lleva la imagen de Backstage</h2>
 <ul>
 <li>Backstage <strong>1.56.2</strong> (generada con <code>create-app</code> 0.9.3) sobre Node <strong>24.24.0</strong>.</li>
@@ -39,13 +39,12 @@
 <li><img src="/img/logos/backstage.svg" alt=""><b>Backstage</b><span>1.56.2</span></li>
 <li><img src="/img/logos/nodedotjs.svg" alt=""><b>Node.js</b><span>24.24.0</span></li>
 <li><img src="/img/logos/yarn.svg" alt=""><b>Yarn</b><span>4.13.0</span></li>
-<li><img src="/img/logos/postgresql.svg" alt=""><b>PostgreSQL</b><span>18.6</span></li>
 <li><img src="/img/logos/podman.svg" alt=""><b>Podman</b><span>sin root</span></li>
-<li><img src="/img/logos/azure-pipelines.svg" alt=""><b>Azure Pipelines</b><span>y Artifacts</span></li>
+<li><img src="/img/logos/azure-pipelines.svg" alt=""><b>Azure Pipelines</b><span>Microsoft-hosted</span></li>
 </ul>
 <h2 id="siguiente-es">Por dónde seguir</h2>
 <ul>
-<li>Para dejar el CI funcionando de punta a punta: <a href="/es/tutorial">Tutorial: Publicar el primer paquete</a>.</li>
+<li>Para dejar el CI funcionando de punta a punta: <a href="/es/tutorial">Tutorial: Publicar la primera imagen</a>.</li>
 <li>Para entender las piezas antes de configurar: <a href="/es/concepts">Conceptos básicos</a>, <a href="/es/how-it-works">Cómo funciona</a> y <a href="/es/architecture">Arquitectura</a>.</li>
 <li>Para saber qué hace cada repositorio: <a href="/es/ci-vs-cd">CI y CD comparados</a>.</li>
 </ul>

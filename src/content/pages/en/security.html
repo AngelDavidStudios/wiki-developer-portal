@@ -6,7 +6,7 @@
 <li>The token reaches the step through <code>env:</code> and <code>podman login</code> through <code>--password-stdin</code>: it isn't left in the log or on the command line.</li>
 </ul>
 <h2 id="s-registry">Registry credentials</h2>
-<p>The login is stored in <code>$(Agent.TempDirectory)/auth.json</code>, which the agent deletes when the job ends. The CI token is read-only.</p>
+<p>The login is stored in <code>$(Agent.TempDirectory)/auth.json</code>, which the agent deletes when the job ends. The CI token can read and write, because the CI pushes the image; the CD token is read-only.</p>
 <h2 id="s-images">Base images</h2>
 <p>Node and Postgres come from the private registry and by digest, never from external registries. The build context is an allowlist (<code>.containerignore</code>): the source code and <code>node_modules</code> don't get into the image.</p>
 <h2 id="s-npm">npm dependencies</h2>

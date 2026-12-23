@@ -1,0 +1,8 @@
+<h1>Change the Postgres version</h1>
+<ol class="steps">
+<li>Copy the image of the new version to the private registry, without changing the digest (see <a href="/en/base-images">Copy the base images</a>).</li>
+<li>In <code>release.env</code>, on the <code>dev</code> branch, change the comment and the digest of <code>POSTGRES_IMAGE</code>.</li>
+<li>Commit and push. The CD pulls the image and recreates <code>repository</code>; the data stays in the <code>repository-data</code> volume.</li>
+<li>Repeat it on <code>staging</code> and <code>main</code>, and update the PostgreSQL badge in <code>README.md</code>.</li>
+</ol>
+<div class="note w"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1L15 14H1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 6v4M8 11.5v1" stroke="currentColor" stroke-width="2"/></svg><div><b>Major version (18 → 19)</b><p>Data from one major version can't be opened by the next one: it has to be migrated (<code>pg_upgrade</code>, or dump and restore). Changing the image isn't enough.</p></div></div>

@@ -11,7 +11,7 @@
     {
       "id": "tutorial",
       "lang": "en",
-      "title": "Tutorial: Publish your first package",
+      "title": "Tutorial: Publish your first image",
       "group": "Getting started",
       "guide": "ci"
     },
@@ -73,20 +73,6 @@
       "guide": "ci"
     },
     {
-      "id": "feed",
-      "lang": "en",
-      "title": "Create the feed",
-      "group": "Set up the CI",
-      "guide": "ci"
-    },
-    {
-      "id": "agent",
-      "lang": "en",
-      "title": "Pool and agent",
-      "group": "Set up the CI",
-      "guide": "ci"
-    },
-    {
       "id": "create-pipeline",
       "lang": "en",
       "title": "Create the pipeline",
@@ -102,9 +88,9 @@
       "guide": "ci"
     },
     {
-      "id": "package",
+      "id": "image",
       "lang": "en",
-      "title": "Where the package goes",
+      "title": "Where the image goes",
       "group": "Run and publish",
       "guide": "ci"
     },
@@ -141,13 +127,6 @@
       "id": "add-plugin",
       "lang": "en",
       "title": "Add a plugin",
-      "group": "Maintain the image",
-      "guide": "ci"
-    },
-    {
-      "id": "change-postgres",
-      "lang": "en",
-      "title": "Change the Postgres version",
       "group": "Maintain the image",
       "guide": "ci"
     },
@@ -218,7 +197,7 @@
     {
       "id": "bank-todos",
       "lang": "en",
-      "title": "Bank TODOs",
+      "title": "What the bank completes",
       "guide": "ci"
     },
     {
@@ -393,6 +372,13 @@
       "guide": "cd"
     },
     {
+      "id": "cd-change-postgres",
+      "lang": "en",
+      "title": "Change the Postgres version",
+      "group": "Operate the portal",
+      "guide": "cd"
+    },
+    {
       "id": "cd-security",
       "lang": "en",
       "title": "Security",
@@ -477,7 +463,7 @@
     {
       "id": "tutorial",
       "lang": "es",
-      "title": "Tutorial: Publicar el primer paquete",
+      "title": "Tutorial: Publicar la primera imagen",
       "group": "Primeros pasos",
       "guide": "ci"
     },
@@ -539,20 +525,6 @@
       "guide": "ci"
     },
     {
-      "id": "feed",
-      "lang": "es",
-      "title": "Crear el feed",
-      "group": "Configurar el CI",
-      "guide": "ci"
-    },
-    {
-      "id": "agent",
-      "lang": "es",
-      "title": "Pool y agente",
-      "group": "Configurar el CI",
-      "guide": "ci"
-    },
-    {
       "id": "create-pipeline",
       "lang": "es",
       "title": "Crear el pipeline",
@@ -568,9 +540,9 @@
       "guide": "ci"
     },
     {
-      "id": "package",
+      "id": "image",
       "lang": "es",
-      "title": "Dónde queda el paquete",
+      "title": "Dónde queda la imagen",
       "group": "Ejecutar y publicar",
       "guide": "ci"
     },
@@ -607,13 +579,6 @@
       "id": "add-plugin",
       "lang": "es",
       "title": "Agregar un plugin",
-      "group": "Mantener la imagen",
-      "guide": "ci"
-    },
-    {
-      "id": "change-postgres",
-      "lang": "es",
-      "title": "Cambiar la versión de Postgres",
       "group": "Mantener la imagen",
       "guide": "ci"
     },
@@ -684,7 +649,7 @@
     {
       "id": "bank-todos",
       "lang": "es",
-      "title": "Pendientes del banco",
+      "title": "Qué completa el banco",
       "guide": "ci"
     },
     {
@@ -859,6 +824,13 @@
       "guide": "cd"
     },
     {
+      "id": "cd-change-postgres",
+      "lang": "es",
+      "title": "Cambiar la versión de Postgres",
+      "group": "Operar el portal",
+      "guide": "cd"
+    },
+    {
       "id": "cd-security",
       "lang": "es",
       "title": "Seguridad",
@@ -937,6 +909,10 @@
     "en": {
       "ci": [
         {
+          "change": "Image in the private registry",
+          "date": "December 23, 2026"
+        },
+        {
           "change": "Plugins page",
           "date": "December 21, 2026"
         },
@@ -962,6 +938,10 @@
     },
     "es": {
       "ci": [
+        {
+          "change": "Imagen en el registry privado",
+          "date": "23 de diciembre de 2026"
+        },
         {
           "change": "Página Plugins",
           "date": "21 de diciembre de 2026"

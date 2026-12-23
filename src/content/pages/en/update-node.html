@@ -1,15 +1,15 @@
 <h1>Update Node</h1>
-<p>Node lives in two places that must match: the CI agent (compiles) and the base image (runs).</p>
+<p>Node lives in two places that must match: the pipeline (compiles) and the base image (runs).</p>
 <div class="note w"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1L15 14H1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 6v4M8 11.5v1" stroke="currentColor" stroke-width="2"/></svg><div><b>Major version</b><p>Backstage 1.56 supports Node 22 and 24; Node 26 only from Backstage 1.57. A major version change goes together with the Backstage update.</p></div></div>
 <ol class="steps">
 <li>Copy <code>node:&lt;version&gt;-bookworm-slim</code> to the private registry with all its architectures and without changing the digest (see <a href="/en/base-images">Copy the base images</a>). Note the index digest.</li>
-<li>Install the same version on the CI agent and check <code>node --version</code>.</li>
+<li>In <code>azure-pipelines.yml</code>, change <code>version</code> in the two <code>UseNode@1</code> tasks.</li>
 <li>In <code>images/backstage-image/versions.env</code>, change <code>NODE_VERSION</code>, the comment and the <code>NODE_IMAGE</code> digest.</li>
 <li>Update the Node badge in <code>README.md</code> and <code>images/backstage-image/README.md</code>.</li>
 <li>Commit and push to <code>main</code>, and wait for the pipeline to succeed.</li>
 <li>Check the version inside the image and, afterwards, delete the previous version from the registry.</li>
 </ol>
-<div class="pre term"><pre><code><span class="cmd">podman image inspect dev-portal.io/backstage-hub:1.56.2-96.af9b69e \
+<div class="pre term"><pre><code><span class="cmd">podman pull registry.example.com/developer-portal/backstage-app:&lt;version&gt;</span>
+<span class="cmd">podman image inspect registry.example.com/developer-portal/backstage-app:&lt;version&gt; \
   --format '{{range .Config.Env}}{{println .}}{{end}}' | grep NODE_VERSION</span>
 <span class="out">NODE_VERSION=24.24.0</span></code></pre></div>
-<p>Between steps 2 and 5, a build of an earlier commit fails on the updated agent: update the agent right before the push.</p>

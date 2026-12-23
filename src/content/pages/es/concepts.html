@@ -1,16 +1,16 @@
 <h1>Conceptos básicos</h1>
 <p>Términos que usa esta guía.</p>
-<h2 id="c-paquete-es">Paquete</h2>
-<p>El Universal Package <code>backstage-hub</code> de Azure Artifacts. Trae un solo archivo, <code>backstage-hub.tar</code>, con la imagen de Backstage y la de Postgres. Es lo único que entrega el CI.</p>
-<h2 id="c-version-es">Versión del paquete</h2>
-<p><code>&lt;release&gt;-&lt;BuildId&gt;.&lt;commit&gt;</code>. Identifica qué release de Backstage lleva, qué build la produjo y de qué commit salió. Ver <a href="/es/how-it-works">Cómo funciona</a>.</p>
+<h2 id="c-imagen-es">Imagen</h2>
+<p><code>backstage-app</code>, la imagen de contenedor con Backstage y sus plugins. Es lo único que entrega el CI.</p>
+<h2 id="c-version-es">Versión de la imagen</h2>
+<p>La etiqueta de la imagen: <code>&lt;release&gt;-&lt;BuildId&gt;.&lt;commit&gt;</code>. Identifica qué release de Backstage lleva, qué build la produjo y de qué commit salió. Ver <a href="/es/how-it-works">Cómo funciona</a>.</p>
 <h2 id="c-host-es">Host build</h2>
 <p>La aplicación se compila en el agente del CI, no dentro del contenedor. El <code>Containerfile-app</code> solo empaqueta el resultado. Es el método que recomienda Backstage.</p>
-<h2 id="c-digest-es">Imagen base por digest</h2>
-<p>Node y Postgres se nombran por su digest (<code>@sha256:…</code>), no por su etiqueta: el build usa siempre exactamente la misma imagen, aunque alguien vuelva a publicar la etiqueta.</p>
+<h2 id="c-hosted-es">Agente Microsoft-hosted</h2>
+<p>Una máquina virtual de la nube de Azure DevOps que corre un job y se descarta al terminar. El CI no necesita un servidor propio.</p>
+<h2 id="c-digest-es">Imagen por digest</h2>
+<p>Node y Postgres se nombran por su digest (<code>@sha256:…</code>), no por su etiqueta: se usa siempre la misma imagen, aunque alguien vuelva a publicar la etiqueta.</p>
 <h2 id="c-registry-es">Registry privado</h2>
-<p>El registry del banco del que el build baja las imágenes base. La variable <code>REGISTRY</code> tiene el registry y la organización.</p>
-<h2 id="c-feed-es">Feed</h2>
-<p><code>developer-portal-project</code>, el feed de Azure Artifacts donde el CI publica el paquete y de donde lo baja el CD.</p>
+<p>El registry del banco. Tiene las imágenes de Node y Postgres y recibe <code>backstage-app</code>. La variable <code>REGISTRY</code> tiene el registry y la organización.</p>
 <h2 id="c-ambiente-es">Ambiente y promoción</h2>
-<p>dev, staging y prod despliegan el mismo paquete. Promover es cambiar <code>PACKAGE_VERSION</code> en el <code>release.env</code> del ambiente en <code>devportal-cd</code>; no se vuelve a construir nada.</p>
+<p>dev, staging y prod despliegan la misma imagen. Promover es cambiar <code>IMAGE_TAG</code> en el <code>release.env</code> del ambiente en <code>devportal-cd</code>; no se vuelve a construir nada.</p>

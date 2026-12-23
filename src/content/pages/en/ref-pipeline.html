@@ -1,26 +1,23 @@
 <h1>Stages and steps</h1>
 <p>Reference for <code>azure-pipelines.yml</code>.</p>
 <div class="tbl"><table class="stack"><thead><tr><th>Stage</th><th>Step</th><th>What it does</th></tr></thead><tbody>
-<tr><td>Build Stage</td><td>App build</td><td><code>build-image.sh build</code>: <code>yarn install --immutable</code> → <code>tsc</code> → <code>build:backend</code></td></tr>
+<tr><td>Build Stage</td><td>Node</td><td><code>UseNode@1</code>: Node 24.24.0</td></tr>
+<tr><td></td><td>App build</td><td><code>build-image.sh build</code>: <code>yarn install --immutable</code> → <code>tsc</code> → <code>build:backend</code></td></tr>
 <tr><td></td><td>Publish host build</td><td><code>packages/backend/dist</code> as the <code>backend-dist</code> pipeline artifact</td></tr>
-<tr><td>Automated Test</td><td>Dependencies</td><td><code>build-image.sh install</code></td></tr>
+<tr><td>Automated Test</td><td>Node</td><td><code>UseNode@1</code>: Node 24.24.0</td></tr>
+<tr><td></td><td>Dependencies</td><td><code>build-image.sh install</code></td></tr>
 <tr><td></td><td>Configuration</td><td><code>build-image.sh config</code>: the config against the plugins' schema</td></tr>
 <tr><td></td><td>Backstage tests</td><td><code>build-image.sh test</code>: <code>CI=true yarn test:all</code>, with coverage</td></tr>
 <tr><td>Artifact Repository</td><td>Host build</td><td>Downloads <code>backend-dist</code></td></tr>
 <tr><td></td><td>Registry login</td><td><code>podman login</code> with <code>REGISTRY-USER</code> and <code>REGISTRY-TOKEN</code> (through <code>--password-stdin</code>)</td></tr>
 <tr><td></td><td>Image</td><td><code>build-image.sh image</code></td></tr>
-<tr><td></td><td>Package</td><td><code>build-image.sh package</code>: the <code>.tar</code> and the <code>PACKAGE_VERSION</code> variable</td></tr>
-<tr><td></td><td>Publish to Azure Artifacts</td><td><code>UniversalPackages@1</code>: <code>backstage-hub</code> in the feed</td></tr>
-<tr><td></td><td>Cleanup</td><td>Always: <code>build-image.sh clean</code></td></tr>
+<tr><td></td><td>Push to the registry</td><td><code>build-image.sh push</code>: <code>backstage-app:&lt;version&gt;</code> to the private registry</td></tr>
 </tbody></table></div>
-<p>This is how the steps of a run look:</p>
-<figure class="shot"><a href="/img/capturas/pipeline-steps.jpg" target="_blank" rel="noopener"><img src="/img/capturas/pipeline-steps.jpg" alt="List of jobs and steps of a pipeline run, all green" loading="lazy"></a><figcaption>Steps of the <strong>Package</strong> job in the Artifact Repository stage. Real screenshot; the organization, project, user and agent names were changed.</figcaption></figure>
 <h2 id="variables">Variables</h2>
 <div class="tbl"><table class="stack"><thead><tr><th>Variable</th><th>Where</th><th>Use</th></tr></thead><tbody>
-<tr><td><code>REGISTRY</code></td><td><code>azure-pipelines.yml</code></td><td>Registry and organization of the base images. Not a secret.</td></tr>
+<tr><td><code>REGISTRY</code></td><td><code>azure-pipelines.yml</code></td><td>Registry and organization of the images. Not a secret.</td></tr>
 <tr><td><code>REGISTRY-USER</code>, <code>REGISTRY-TOKEN</code></td><td><code>devportal-registry</code> variable group (Key Vault)</td><td>Registry login. They reach the script through <code>env:</code>, because secrets aren't passed automatically.</td></tr>
-<tr><td><code>REGISTRY_AUTH_FILE</code></td><td><code>package</code> job</td><td><code>$(Agent.TempDirectory)/auth.json</code>: the login isn't left on the server.</td></tr>
-<tr><td><code>PACKAGE_VERSION</code></td><td>Set by the Package step</td><td>Version that the next step publishes.</td></tr>
+<tr><td><code>REGISTRY_AUTH_FILE</code></td><td><code>package</code> job</td><td><code>$(Agent.TempDirectory)/auth.json</code>: the login is deleted when the job ends.</td></tr>
 </tbody></table></div>
 <h2 id="file">The full file</h2>
 <div class="pre ed" data-file="azure-pipelines.yml" data-lang="yaml" data-start="1" data-icon=yaml><pre><code>trigger:
@@ -36,12 +33,12 @@
 pr: none
 
 pool:
-  name: TODO-bank-pool
+  vmImage: ubuntu-24.04
 
 variables:
-  # TODO: bank registry and user or organization
+  # Replace with the address of the private registry (registry/user or organization)
   - name: REGISTRY
-    value: TODO-bank-registry
+    value: registry.example.com/developer-portal
   - group: devportal-registry
 
 stages:
@@ -51,9 +48,11 @@ stages:
       - job: build
         displayName: App build
         steps:
-          # no git clean: reuses node_modules and dist when the job lands on the same agent
           - checkout: self
-            clean: false
+          - task: UseNode@1
+            displayName: Node
+            inputs:
+              version: 24.24.0
           - script: bash pipelines/build-image.sh build
             displayName: App build
           - publish: $(Build.SourcesDirectory)/images/backstage-image/app/packages/backend/dist
@@ -67,7 +66,10 @@ stages:
         displayName: Tests
         steps:
           - checkout: self
-            clean: false
+          - task: UseNode@1
+            displayName: Node
+            inputs:
+              version: 24.24.0
           - script: bash pipelines/build-image.sh install
             displayName: Dependencies (yarn install --immutable)
           - script: bash pipelines/build-image.sh config
@@ -84,7 +86,6 @@ stages:
           REGISTRY_AUTH_FILE: $(Agent.TempDirectory)/auth.json
         steps:
           - checkout: self
-            clean: false
           - task: DownloadPipelineArtifact@2
             displayName: Host build (from Build Stage)
             inputs:
@@ -97,19 +98,7 @@ stages:
               REGISTRY_TOKEN: $(REGISTRY-TOKEN)
           - script: bash pipelines/build-image.sh image
             displayName: Image
-          - script: bash pipelines/build-image.sh package
-            displayName: Package (backstage + postgres)
-          - task: UniversalPackages@1
-            displayName: Publish to Azure Artifacts
-            inputs:
-              command: publish
-              # TODO: bank Azure DevOps project
-              feed: TODO-bank-project/developer-portal-project
-              packageName: backstage-hub
-              packageVersion: $(PACKAGE_VERSION)
-              directory: $(Build.SourcesDirectory)/package
-          - script: bash pipelines/build-image.sh clean
-            displayName: Cleanup
-            condition: always()</code></pre></div>
-<h2 id="clean-false">checkout with clean: false</h2>
-<p>The three jobs use <code>checkout: self</code> with <code>clean: false</code>: if the job lands on the same agent, it reuses <code>node_modules</code> and <code>dist</code>, and the CI takes about half the time. In exchange, the workspace keeps untracked files from earlier runs.</p>
+          - script: bash pipelines/build-image.sh push
+            displayName: Push to the registry</code></pre></div>
+<h2 id="hosted">Microsoft-hosted agents</h2>
+<p>Each job runs on a new <code>ubuntu-24.04</code> machine: nothing remains from earlier runs, and each job installs what it needs. The only thing that travels between stages is the <code>backend-dist</code> artifact.</p>

@@ -1,11 +1,11 @@
 <h1>CI y CD comparados</h1>
-<p>El Developer Portal se entrega en dos repositorios. El CI produce el paquete; el CD lo despliega.</p>
+<p>El Developer Portal se entrega en dos repositorios. El CI produce la imagen; el CD la despliega.</p>
 <div class="tbl"><table class="stack"><thead><tr><th></th><th>devportal-ci</th><th>devportal-cd</th></tr></thead><tbody>
-<tr><td>Qué hace</td><td>Construye Backstage y publica el paquete con Postgres</td><td>Baja el paquete y despliega Backstage y Postgres con podman</td></tr>
+<tr><td>Qué hace</td><td>Construye Backstage y sube la imagen al registry privado</td><td>Baja las imágenes y despliega Backstage y Postgres con podman</td></tr>
 <tr><td>Ramas</td><td><code>main</code></td><td><code>main</code> (prod), <code>staging</code> y <code>dev</code>, con el mismo contenido salvo <code>release.env</code></td></tr>
 <tr><td>Cuándo corre</td><td>Push a <code>main</code> con cambios en <code>images/</code>, <code>build-image.sh</code> o el pipeline</td><td>Push a <code>main</code>, <code>staging</code> o <code>dev</code></td></tr>
-<tr><td>Dónde corre</td><td>Agente del CI (bash, Node, podman sin root)</td><td>Servidor del ambiente: Windows Server 2022 con podman sobre WSL 2 (PowerShell)</td></tr>
+<tr><td>Dónde corre</td><td>Agente Microsoft-hosted, <code>ubuntu-24.04</code> (bash, Node, podman)</td><td>Servidor del ambiente: Windows Server 2022 con podman sobre WSL 2 (PowerShell)</td></tr>
 <tr><td>Script</td><td><code>pipelines/build-image.sh</code></td><td><code>pipelines/deploy.ps1</code></td></tr>
-<tr><td>Por ambiente</td><td>Nada: un paquete para todos</td><td>Variable group, environment, pool y <code>app-config.&lt;ambiente&gt;.yaml</code>, según el nombre de la rama</td></tr>
-<tr><td>Resultado</td><td>Una versión de <code>backstage-hub</code> en el feed</td><td>El portal corriendo en el ambiente</td></tr>
+<tr><td>Por ambiente</td><td>Nada: una imagen para todos</td><td>Variable group, environment, pool y <code>app-config.&lt;ambiente&gt;.yaml</code>, según el nombre de la rama</td></tr>
+<tr><td>Resultado</td><td>Una versión de <code>backstage-app</code> en el registry privado</td><td>El portal corriendo en el ambiente</td></tr>
 </tbody></table></div>

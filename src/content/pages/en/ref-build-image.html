@@ -7,19 +7,17 @@
 <tr><td><code>install</code></td><td>Checks Node and <code>yarn install --immutable</code></td><td><code>node_modules</code></td></tr>
 <tr><td><code>config</code></td><td><code>backstage-cli config:check --lax --strict</code> (<code>--lax</code>: the <code>${SECRETS}</code> don't exist at build time)</td><td>—</td></tr>
 <tr><td><code>test</code></td><td><code>CI=true yarn test:all</code> (no watch mode)</td><td>Coverage</td></tr>
-<tr><td><code>image</code></td><td>Extracts the host build and runs two <code>podman build</code>s: the <code>production-deps</code> stage and the final image</td><td><code>dev-portal.io/backstage-hub:deps-cache</code> and <code>:&lt;version&gt;</code></td></tr>
-<tr><td><code>package</code></td><td>Pulls Postgres, gives it its final name and saves both images</td><td><code>package/backstage-hub.tar</code> and <code>PACKAGE_VERSION</code></td></tr>
-<tr><td><code>clean</code></td><td>Deletes the <code>backstage-hub</code> images except the current one and <code>deps-cache</code>, the dangling images (<code>podman image prune</code>) and the <code>.tar</code></td><td>—</td></tr>
+<tr><td><code>image</code></td><td>Extracts the host build and runs <code>podman build</code></td><td><code>${REGISTRY}/backstage-app:&lt;version&gt;</code>, in podman</td></tr>
+<tr><td><code>push</code></td><td><code>podman push</code> of that image</td><td>The version in the private registry</td></tr>
 </tbody></table></div>
 <h2 id="environment">Environment variables</h2>
 <div class="tbl"><table class="stack"><thead><tr><th>Variable</th><th>Steps</th><th>Details</th></tr></thead><tbody>
-<tr><td><code>REGISTRY</code></td><td>All</td><td>Registry and organization; builds <code>NODE_IMAGE</code> and <code>POSTGRES_SOURCE</code></td></tr>
+<tr><td><code>REGISTRY</code></td><td>All</td><td>Registry and organization; builds <code>NODE_IMAGE</code> and <code>APP_REPOSITORY</code></td></tr>
 <tr><td><code>BUILD_BUILDID</code></td><td>All</td><td>Set by Azure Pipelines; part of the version</td></tr>
-<tr><td><code>REGISTRY_AUTH_FILE</code></td><td><code>image</code>, <code>package</code></td><td><code>podman login</code> file</td></tr>
+<tr><td><code>REGISTRY_AUTH_FILE</code></td><td><code>image</code>, <code>push</code></td><td><code>podman login</code> file</td></tr>
 </tbody></table></div>
 <h2 id="fixed">Fixed values</h2>
 <ul>
 <li><code>PLATFORM=linux/amd64</code>: the image is always amd64, because the server is.</li>
 <li>Yarn: the app's (<code>yarnPath</code> in <code>app/.yarnrc.yml</code>), without depending on corepack.</li>
-<li>The <code>deps-cache</code> tag survives <code>clean</code> to speed up the next build.</li>
 </ul>

@@ -1,0 +1,5 @@
+<h1>Dónde queda la imagen</h1>
+<p>En el registry privado, repositorio <code>backstage-app</code>, con la versión como etiqueta. También aparece en el log del step <strong>Push to the registry</strong>:</p>
+<div class="pre term"><pre><code><span class="out">==&gt; Push registry.example.com/developer-portal/backstage-app:1.56.2-98.fdbf2cd</span></code></pre></div>
+<h2 id="promover-es">Desplegar una versión</h2>
+<p>Se escribe esa etiqueta en <code>IMAGE_TAG</code> del <code>release.env</code> de la rama del ambiente en <code>devportal-cd</code>. Para volver atrás, se escribe la anterior: la imagen debe seguir en el registry, así que conviene conservar las versiones desplegadas y las anteriores.</p>

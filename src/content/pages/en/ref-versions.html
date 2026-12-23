@@ -1,23 +1,12 @@
 <h1>versions.env</h1>
-<p>Two files pin the build's versions. Image paths are relative to <code>${REGISTRY}</code>.</p>
-<h2 id="v-backstage">images/backstage-image/versions.env</h2>
+<p><code>images/backstage-image/versions.env</code> pins the build's versions. Image paths are relative to <code>${REGISTRY}</code>.</p>
 <div class="pre ed" data-file="images/backstage-image/versions.env" data-lang="env" data-start="1" data-icon=tune><pre><code>NODE_VERSION=24.24.0
 # node:24.24.0-bookworm-slim
 NODE_IMAGE=${REGISTRY}/node@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8
-APP_REPOSITORY=dev-portal.io/backstage-hub
-PACKAGE_NAME=backstage-hub</code></pre></div>
+APP_REPOSITORY=${REGISTRY}/backstage-app</code></pre></div>
 <div class="tbl"><table class="stack"><thead><tr><th>Variable</th><th>Value</th><th>Use</th></tr></thead><tbody>
 <tr><td><code>NODE_VERSION</code></td><td><code>24.24.0</code></td><td>Node that the script requires on the agent; the same as in the image</td></tr>
 <tr><td><code>NODE_IMAGE</code></td><td><code>${REGISTRY}/node@sha256:115c…7b8</code></td><td>Image base, by digest</td></tr>
-<tr><td><code>APP_REPOSITORY</code></td><td><code>dev-portal.io/backstage-hub</code></td><td>Image name</td></tr>
-<tr><td><code>PACKAGE_NAME</code></td><td><code>backstage-hub</code></td><td>Name of the package and of the <code>.tar</code></td></tr>
+<tr><td><code>APP_REPOSITORY</code></td><td><code>${REGISTRY}/backstage-app</code></td><td>Image name, without the tag</td></tr>
 </tbody></table></div>
-<h2 id="v-repository">images/repository-image/versions.env</h2>
-<div class="pre ed" data-file="images/repository-image/versions.env" data-lang="env" data-start="1" data-icon=tune><pre><code># postgres:18.6-trixie (amd64)
-POSTGRES_SOURCE=${REGISTRY}/postgres@sha256:885953109528ad3dfc90362b1a6f50a78620b5315be19f187753d267e484dc5b
-POSTGRES_IMAGE=dev-portal.io/backstage-hub-postgres:18.6</code></pre></div>
-<div class="tbl"><table class="stack"><thead><tr><th>Variable</th><th>Value</th><th>Use</th></tr></thead><tbody>
-<tr><td><code>POSTGRES_SOURCE</code></td><td><code>${REGISTRY}/postgres@sha256:8859…5b</code></td><td>Postgres 18.6 (amd64), by digest</td></tr>
-<tr><td><code>POSTGRES_IMAGE</code></td><td><code>dev-portal.io/backstage-hub-postgres:18.6</code></td><td>Name it travels with in the package</td></tr>
-</tbody></table></div>
-<p>The Backstage release isn't here: it comes from <code>app/backstage.json</code>.</p>
+<p>The Backstage release isn't here: it comes from <code>app/backstage.json</code>. The Postgres version is in <a href="/en/cd-ref-release"><code>release.env</code></a> of <code>devportal-cd</code>.</p>

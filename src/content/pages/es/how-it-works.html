@@ -2,20 +2,19 @@
 <p>El pipeline tiene tres stages que corren en orden. La aplicación se compila <strong>en el agente</strong> (host build) y el <code>Containerfile-app</code> solo empaqueta el resultado.</p>
 <figure>
 <div class="dia">
-<svg viewBox="0 0 1000 350" role="img" aria-label="Build compila y publica backend-dist; Automated Test valida config y corre los tests; Artifact Repository baja backend-dist, construye la imagen con las bases del registry privado, la empaqueta con Postgres y la publica en Azure Artifacts.">
+<svg viewBox="-75 0 1000 350" role="img" aria-label="Build compila y publica backend-dist; Automated Test valida la config y corre los tests; Artifact Repository baja backend-dist, construye la imagen sobre la de Node del registry privado y sube ahí backstage-app.">
 <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ah"/></marker><marker id="a2l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ahl"/></marker></defs>
-<rect class="bx" x="590" y="2" width="230" height="50" rx="8"/><text class="tt" x="705" y="24" text-anchor="middle">Registry privado</text><text class="mu" x="705" y="43" text-anchor="middle">node@sha256 · postgres@sha256</text>
+<rect class="bx" x="590" y="2" width="230" height="50" rx="8"/><text class="tt" x="705" y="24" text-anchor="middle">Registry privado</text><text class="mu" x="705" y="43" text-anchor="middle">node@sha256 · backstage-app</text>
 <rect class="bx" x="10" y="80" width="250" height="200" rx="8"/><text class="tt" x="30" y="108">1 · Build Stage</text><image href="/img/logos/nodedotjs.svg" x="200" y="92" width="22" height="22"/><image href="/img/logos/yarn.svg" x="228" y="92" width="22" height="22"/>
 <text class="mo" x="30" y="140">yarn install --immutable</text><text class="mo" x="30" y="166">yarn tsc</text><text class="mo" x="30" y="192">yarn build:backend</text><text class="mo" x="30" y="218">publish backend-dist</text>
 <rect class="bx" x="300" y="80" width="250" height="200" rx="8"/><text class="tt" x="320" y="108">2 · Automated Test</text><image href="/img/logos/backstage.svg" x="518" y="92" width="22" height="22"/>
 <text class="mo" x="320" y="140">yarn install --immutable</text><text class="mo" x="320" y="166">config:check --lax --strict</text><text class="mo" x="320" y="192">test:all --coverage</text>
 <rect class="hl" x="590" y="80" width="250" height="200" rx="8"/><text class="tt" x="610" y="108">3 · Artifact Repository</text><image href="/img/logos/podman.svg" x="808" y="92" width="22" height="22"/>
-<text class="mo" x="610" y="140">download backend-dist</text><text class="mo" x="610" y="166">podman login</text><text class="mo" x="610" y="192">podman build (amd64)</text><text class="mo" x="610" y="218">podman save -m → .tar</text><text class="mo" x="610" y="244">publish backstage-hub</text><text class="mo" x="610" y="270">clean (siempre)</text>
-<rect class="bx" x="875" y="130" width="115" height="100" rx="8"/><image href="/img/logos/azure.svg" x="921" y="138" width="22" height="22"/><text class="tt" x="932" y="182" text-anchor="middle">Azure</text><text class="tt" x="932" y="202" text-anchor="middle">Artifacts</text>
+<text class="mo" x="610" y="140">download backend-dist</text><text class="mo" x="610" y="166">podman login</text><text class="mo" x="610" y="192">podman build (amd64)</text><text class="mo" x="610" y="218">podman push</text>
 <path class="ar" d="M260 180H296" marker-end="url(#a2)"/>
 <path class="ar" d="M550 180H586" marker-end="url(#a2)"/>
-<path class="al" d="M840 180H871" marker-end="url(#a2l)"/>
-<path class="ar" d="M705 52V76" marker-end="url(#a2)"/>
+<path class="ar" d="M665 52V76" marker-end="url(#a2)"/><text class="lb" x="657" y="70" text-anchor="end">Node</text>
+<path class="al" d="M745 80V56" marker-end="url(#a2l)"/><text class="lb" x="753" y="70">backstage-app</text>
 <path class="al" d="M135 280V318H715V284" marker-end="url(#a2l)"/>
 <text class="lb" x="425" y="338" text-anchor="middle">backend-dist (pipeline artifact): el build no se repite</text>
 </svg>
@@ -25,17 +24,15 @@
 <h2 id="build-es">1. Build Stage</h2>
 <p><code>build-image.sh build</code> comprueba que el Node del agente sea el de <code>versions.env</code>, instala las dependencias exactas de <code>yarn.lock</code> (<code>--immutable</code> falla si no coinciden con los <code>package.json</code>), compila TypeScript y arma el backend. Publica <code>packages/backend/dist</code> (solo los <code>.tar.gz</code>) como pipeline artifact <code>backend-dist</code>.</p>
 <h2 id="test-es">2. Automated Test</h2>
-<p>Instala otra vez las dependencias (cada stage es otro job y puede caer en otro agente), valida la configuración contra el esquema de los plugins (<code>config:check</code>) y corre los tests de Backstage con cobertura. Si algo falla, no se arma ninguna imagen.</p>
+<p>Instala otra vez las dependencias (cada stage es otro job, en una máquina nueva), valida la configuración contra el esquema de los plugins (<code>config:check</code>) y corre los tests de Backstage con cobertura. Si algo falla, no se arma ninguna imagen.</p>
 <h2 id="artifact-es">3. Artifact Repository</h2>
 <ol>
 <li>Baja <code>backend-dist</code>: la imagen usa exactamente lo que compiló el stage 1.</li>
 <li>Hace <code>podman login</code> al registry privado. El archivo de credenciales queda en <code>Agent.TempDirectory</code>, que el agente borra al terminar el job.</li>
 <li>Construye la imagen para <code>linux/amd64</code> (el servidor es amd64).</li>
-<li>Baja Postgres por digest y guarda las dos imágenes en <code>package/backstage-hub.tar</code>.</li>
-<li>Publica el Universal Package con la versión calculada.</li>
-<li>Limpia podman y el <code>.tar</code>, aunque algo haya fallado (<code>condition: always()</code>).</li>
+<li>La sube al registry privado como <code>backstage-app:&lt;versión&gt;</code>.</li>
 </ol>
-<h2 id="version-es">La versión del paquete</h2>
-<p><code>&lt;release&gt;-&lt;BuildId&gt;.&lt;commit&gt;</code>: la release de Backstage (<code>app/backstage.json</code>), el número de build de Azure Pipelines y el commit corto. El <code>BuildId</code> va primero porque SemVer compara esos números como números: las versiones quedan ordenadas por build, sin importar el commit.</p>
+<h2 id="version-es">La versión de la imagen</h2>
+<p><code>&lt;release&gt;-&lt;BuildId&gt;.&lt;commit&gt;</code>: la release de Backstage (<code>app/backstage.json</code>), el número de build de Azure Pipelines y el commit corto. El <code>BuildId</code> va primero para que las versiones queden ordenadas por build, sin importar el commit.</p>
 <h2 id="cuando-es">Cuándo corre</h2>
 <p>Con cada push a <code>main</code> que toque <code>images/</code>, <code>pipelines/build-image.sh</code> o <code>azure-pipelines.yml</code>. Los cambios en README, <code>qa/</code> o <code>dependencies/</code> no lanzan un build. No valida pull requests (<code>pr: none</code>).</p>

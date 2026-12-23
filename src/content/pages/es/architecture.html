@@ -1,23 +1,21 @@
 <h1>Arquitectura</h1>
-<p>El CI corre en un agente self-hosted. Azure Pipelines le asigna los jobs; el agente compila Backstage, construye la imagen con podman sin root y publica un solo paquete en Azure Artifacts, que descarga el CD de cada ambiente.</p>
+<p>El CI corre en agentes Microsoft-hosted, en la nube de Azure DevOps. Cada job recibe una máquina nueva que compila Backstage o construye la imagen con podman, y el resultado se sube al registry privado, de donde lo baja el CD de cada ambiente.</p>
 <figure>
 <div class="dia">
-<svg viewBox="0 0 1000 610" role="img" aria-label="Un push a devportal-ci dispara Azure Pipelines, que corre build-image.sh en el agente del CI. El agente toma los paquetes npm, el pipeline artifact backend-dist, las credenciales del registry desde Key Vault y las imágenes base del registry privado, y publica backstage-hub en Azure Artifacts; el CD lo descarga.">
+<svg viewBox="0 0 1000 610" role="img" aria-label="Un push a devportal-ci dispara Azure Pipelines, que corre build-image.sh en un agente Microsoft-hosted. El agente toma los paquetes de npm, el pipeline artifact backend-dist, las credenciales del registry desde Key Vault y la imagen de Node del registry privado, y sube ahí backstage-app; el CD la baja.">
 <defs><marker id="f2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ah"/></marker><marker id="f2l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ahl"/></marker></defs>
 <rect class="bx" x="20" y="30" width="240" height="62" rx="8"/><text class="tt" x="34" y="57">Azure Repos</text><text class="mo" x="34" y="82">devportal-ci · main</text>
 <rect class="bx" x="20" y="130" width="240" height="90" rx="8"/><image href="/img/logos/azure-pipelines.svg" x="226" y="140" width="22" height="22"/><text class="tt" x="34" y="157">Azure Pipelines</text><text class="mo" x="34" y="182">azure-pipelines.yml</text><text class="mu" x="34" y="203">Build → Test → Package</text>
 <rect class="bx" x="20" y="250" width="240" height="90" rx="8"/><text class="tt" x="34" y="277">Pipeline artifact</text><text class="mo" x="34" y="302">backend-dist</text><text class="mu" x="34" y="323">Resultado del host build</text>
 <rect class="bx" x="20" y="380" width="240" height="70" rx="8"/><text class="tt" x="34" y="407">Variable group</text><text class="mo" x="34" y="432">devportal-registry</text>
 <rect class="bx" x="20" y="500" width="240" height="92" rx="8"/><image href="/img/logos/azure.svg" x="226" y="510" width="22" height="22"/><text class="tt" x="34" y="527">Azure Key Vault</text><text class="mo" x="34" y="552">REGISTRY-USER</text><text class="mo" x="34" y="573">REGISTRY-TOKEN</text>
-<rect class="bd" x="370" y="30" width="280" height="570" rx="10"/>
-<text class="tt" x="385" y="58">Agente del CI</text><text class="mu" x="385" y="78">Self-hosted · pool TODO-bank-pool</text>
-<rect class="bx" x="385" y="100" width="250" height="92" rx="8"/><text class="tt" x="399" y="127">build-image.sh</text><text class="mo" x="399" y="152">build · install · config</text><text class="mo" x="399" y="173">test · image · package · clean</text>
+<rect class="bd" x="370" y="30" width="280" height="435" rx="10"/>
+<text class="tt" x="385" y="58">Agente del CI</text><text class="mu" x="385" y="78">Microsoft-hosted · ubuntu-24.04</text>
+<rect class="bx" x="385" y="100" width="250" height="92" rx="8"/><text class="tt" x="399" y="127">build-image.sh</text><text class="mo" x="399" y="152">build · install · config</text><text class="mo" x="399" y="173">test · image · push</text>
 <rect class="bx" x="385" y="210" width="250" height="92" rx="8"/><image href="/img/logos/yarn.svg" x="601" y="220" width="22" height="22"/><image href="/img/logos/nodedotjs.svg" x="573" y="220" width="22" height="22"/><text class="tt" x="399" y="237">Host build</text><text class="mo" x="399" y="262">Node 24.24.0 · yarn 4.13.0</text><text class="mu" x="399" y="283">node_modules · dist</text>
-<rect class="hl" x="385" y="320" width="250" height="130" rx="8"/><image href="/img/logos/podman.svg" x="601" y="330" width="22" height="22"/><text class="tt" x="399" y="347">podman sin root</text><text class="mo" x="399" y="372">build --platform linux/amd64</text><text class="mo" x="399" y="393">save -m</text><text class="mu" x="399" y="414">→ package/backstage-hub.tar</text>
-<rect class="bx" x="385" y="468" width="250" height="120" rx="8"/><text class="tt" x="399" y="495">Queda en el agente</text><text class="mo" x="399" y="520">node_modules · dist</text><text class="mo" x="399" y="541">backstage-hub:deps-cache</text><text class="mo" x="399" y="562">backstage-hub:&lt;versión&gt;</text>
+<rect class="hl" x="385" y="320" width="250" height="130" rx="8"/><image href="/img/logos/podman.svg" x="601" y="330" width="22" height="22"/><text class="tt" x="399" y="347">podman</text><text class="mo" x="399" y="372">build --platform linux/amd64</text><text class="mo" x="399" y="393">push</text><text class="mu" x="399" y="414">→ backstage-app:&lt;versión&gt;</text>
 <rect class="bx" x="760" y="210" width="220" height="70" rx="8"/><text class="tt" x="774" y="237">Registry de npm</text><text class="mu" x="774" y="262">Paquetes de yarn.lock</text>
-<rect class="bx" x="760" y="300" width="220" height="92" rx="8"/><text class="tt" x="774" y="327">Registry privado</text><text class="mo" x="774" y="352">node@sha256</text><text class="mo" x="774" y="373">postgres@sha256</text>
-<rect class="hl" x="760" y="400" width="220" height="85" rx="8"/><image href="/img/logos/azure.svg" x="946" y="410" width="22" height="22"/><text class="tt" x="774" y="427">Azure Artifacts</text><text class="mo" x="774" y="452">backstage-hub</text><text class="mu" x="774" y="473">developer-portal-project</text>
+<rect class="hl" x="760" y="300" width="220" height="150" rx="8"/><text class="tt" x="774" y="327">Registry privado</text><text class="mo" x="774" y="352">node@sha256</text><text class="mo" x="774" y="377">postgres@sha256</text><text class="mo" x="774" y="402">backstage-app:&lt;versión&gt;</text>
 <rect class="bx" x="760" y="515" width="220" height="85" rx="8"/><image href="/img/logos/podman.svg" x="946" y="525" width="22" height="22"/><text class="tt" x="774" y="542">CD</text><text class="mo" x="774" y="567">devportal-cd</text><text class="mu" x="774" y="588">dev · staging · main</text>
 <path class="ar" d="M140 92V126" marker-end="url(#f2)"/><circle class="nm" cx="159" cy="109.0" r="9"/><text class="nt" x="159" y="113.0" text-anchor="middle">1</text><text class="lb" x="172" y="113">dispara</text>
 <path class="ar" d="M260 150H381" marker-end="url(#f2)"/><circle class="nm" cx="269.0" cy="137" r="9"/><text class="nt" x="269.0" y="141" text-anchor="middle">2</text><text class="lb" x="282" y="141">corre los steps</text>
@@ -25,9 +23,9 @@
 <path class="ar" d="M385 268H264" marker-end="url(#f2)"/><circle class="nm" cx="299.4" cy="255" r="9"/><text class="nt" x="299.4" y="259" text-anchor="middle">4</text><text class="lb" x="312" y="259">publica</text>
 <path class="ar" d="M260 330H381" marker-end="url(#f2)"/><circle class="nm" cx="305.3" cy="346" r="9"/><text class="nt" x="305.3" y="350" text-anchor="middle">5</text><text class="lb" x="318" y="350">baja</text>
 <path class="ar" d="M260 415H381" marker-end="url(#f2)"/><circle class="nm" cx="278.9" cy="402" r="9"/><text class="nt" x="278.9" y="406" text-anchor="middle">6</text><text class="lb" x="292" y="406">credenciales</text>
-<path class="ar" d="M760 346H639" marker-end="url(#f2)"/><circle class="nm" cx="648.0" cy="333" r="9"/><text class="nt" x="648.0" y="337" text-anchor="middle">7</text><text class="lb" x="661" y="337">Node · Postgres</text>
-<path class="al" d="M635 432H756" marker-end="url(#f2l)"/><circle class="nm" cx="670.4" cy="419" r="9"/><text class="nt" x="670.4" y="423" text-anchor="middle">8</text><text class="lb" x="683" y="423">publica</text>
-<path class="ar" d="M870 485V511" marker-end="url(#f2)"/><circle class="nm" cx="889" cy="498.0" r="9"/><text class="nt" x="889" y="502.0" text-anchor="middle">9</text><text class="lb" x="902" y="502">descarga</text>
+<path class="ar" d="M760 346H639" marker-end="url(#f2)"/><circle class="nm" cx="648.0" cy="333" r="9"/><text class="nt" x="648.0" y="337" text-anchor="middle">7</text><text class="lb" x="661" y="337">Node</text>
+<path class="al" d="M635 432H756" marker-end="url(#f2l)"/><circle class="nm" cx="670.4" cy="419" r="9"/><text class="nt" x="670.4" y="423" text-anchor="middle">8</text><text class="lb" x="683" y="423">sube</text>
+<path class="ar" d="M870 450V511" marker-end="url(#f2)"/><circle class="nm" cx="889" cy="481" r="9"/><text class="nt" x="889" y="485" text-anchor="middle">9</text><text class="lb" x="902" y="485">baja</text>
 <path class="ar" d="M140 500V454" marker-end="url(#f2)"/><text class="lb" x="150" y="481">enlaza</text>
 </svg>
 </div>
@@ -37,13 +35,12 @@
 <div class="tbl"><table class="stack"><thead><tr><th>Componente</th><th>Dónde</th><th>Qué hace</th></tr></thead><tbody>
 <tr><td><code>devportal-ci</code></td><td>Azure Repos, rama <code>main</code></td><td>La app de Backstage, <code>Containerfile-app</code>, <code>versions.env</code>, <code>build-image.sh</code> y el pipeline</td></tr>
 <tr><td>Pipeline</td><td>Azure Pipelines, <code>azure-pipelines.yml</code></td><td>Arranca con un push a <code>main</code> y corre Build Stage, Automated Test y Artifact Repository</td></tr>
-<tr><td>Agente del CI</td><td>Self-hosted, pool <code>TODO-bank-pool</code></td><td>bash, git, Node 24.24.0, el yarn 4.13.0 de la app y podman sin root</td></tr>
+<tr><td>Agente del CI</td><td>Microsoft-hosted, <code>ubuntu-24.04</code></td><td>Una máquina nueva por job, con bash, git y podman. <code>UseNode@1</code> instala Node 24.24.0; el yarn 4.13.0 es el de la app</td></tr>
 <tr><td>Registry de npm</td><td>El de yarn por defecto (<code>registry.yarnpkg.com</code>)</td><td>Paquetes de <code>yarn.lock</code>, con la cuarentena de 3 días</td></tr>
 <tr><td>Pipeline artifact</td><td>Azure Pipelines, <code>backend-dist</code></td><td>Lleva el host build de Build Stage a Artifact Repository</td></tr>
 <tr><td>Secretos</td><td>Azure Key Vault, variable group <code>devportal-registry</code></td><td><code>REGISTRY-USER</code> y <code>REGISTRY-TOKEN</code>, para <code>podman login</code></td></tr>
-<tr><td>Registry privado</td><td><code>${REGISTRY}</code></td><td>Imágenes base de Node y Postgres, por digest</td></tr>
-<tr><td>Paquete</td><td>Azure Artifacts, feed <code>developer-portal-project</code></td><td><code>backstage-hub</code>, versión <code>&lt;release&gt;-&lt;BuildId&gt;.&lt;commit&gt;</code></td></tr>
-<tr><td>CD</td><td><code>devportal-cd</code> (<code>dev</code>, <code>staging</code>, <code>main</code>)</td><td>Descarga el paquete con <code>UniversalPackages@1</code> y lo despliega con podman</td></tr>
+<tr><td>Registry privado</td><td><code>${REGISTRY}</code></td><td>Node (CI) y Postgres (CD), por digest, y <code>backstage-app</code> con la etiqueta <code>&lt;release&gt;-&lt;BuildId&gt;.&lt;commit&gt;</code></td></tr>
+<tr><td>CD</td><td><code>devportal-cd</code> (<code>dev</code>, <code>staging</code>, <code>main</code>)</td><td>Baja <code>backstage-app</code> y Postgres y los despliega con podman</td></tr>
 </tbody></table></div>
 <h2 id="run-flow-es">Una corrida, paso a paso</h2>
 <ol>
@@ -53,15 +50,9 @@
 <li>Build Stage publica <code>packages/backend/dist</code> como el pipeline artifact <code>backend-dist</code>.</li>
 <li>Artifact Repository baja <code>backend-dist</code>: la imagen usa lo que compiló Build Stage.</li>
 <li>Los secretos del grupo <code>devportal-registry</code>, enlazado a Key Vault, llegan a <code>podman login</code>.</li>
-<li><code>image</code> baja Node y <code>package</code> baja Postgres del registry privado, por digest.</li>
-<li><code>backstage-hub.tar</code> se publica en el feed <code>developer-portal-project</code> como <code>backstage-hub</code>.</li>
-<li>El CD de cada ambiente descarga la versión escrita en su <code>release.env</code> y la despliega.</li>
+<li><code>image</code> baja Node del registry privado, por digest, y construye la imagen.</li>
+<li><code>push</code> sube <code>backstage-app</code> al registry privado, con la versión como etiqueta.</li>
+<li>El CD de cada ambiente baja la versión escrita en su <code>release.env</code> y la despliega.</li>
 </ol>
 <h2 id="agent-state-es">Qué queda en el agente</h2>
-<ul>
-<li>El workspace con <code>node_modules</code> y <code>dist</code>: los jobs usan <code>checkout</code> con <code>clean: false</code>.</li>
-<li>La imagen del último build, <code>dev-portal.io/backstage-hub:&lt;versión&gt;</code>, y <code>:deps-cache</code>, que acelera el siguiente build.</li>
-<li>Las imágenes base (Node y Postgres) y <code>dev-portal.io/backstage-hub-postgres:18.6</code>.</li>
-<li><code>clean</code> borra las demás imágenes <code>backstage-hub</code>, las imágenes sin etiqueta (<code>podman image prune</code>) y <code>package/</code> con el <code>.tar</code>.</li>
-<li>El archivo del login (<code>auth.json</code>) está en <code>Agent.TempDirectory</code>, que el agente borra al terminar el job.</li>
-</ul>
+<p>Nada: cada job corre en una máquina nueva que Azure DevOps descarta al terminar, con sus imágenes, <code>node_modules</code> y el login del registry. Lo único que pasa de un stage a otro es el pipeline artifact <code>backend-dist</code>.</p>

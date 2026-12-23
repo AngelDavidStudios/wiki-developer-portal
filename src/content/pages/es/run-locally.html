@@ -1,17 +1,13 @@
 <h1>Ejecutar en una máquina local</h1>
-<p><code>build-image.sh</code> también corre fuera del pipeline. Necesita <code>REGISTRY</code> y <code>BUILD_BUILDID</code> en todos los pasos (el pipeline los pone solo), y <code>REGISTRY_AUTH_FILE</code> en <code>image</code> y <code>package</code>:</p>
-<div class="pre term"><pre><code><span class="cmd">export REGISTRY=registry.example.com/backstage</span>
+<p><code>build-image.sh</code> también corre fuera del pipeline. Necesita <code>REGISTRY</code> y <code>BUILD_BUILDID</code> en todos los pasos (el pipeline los pone solo), y <code>REGISTRY_AUTH_FILE</code> en <code>image</code> y <code>push</code>. Node debe ser el de <code>versions.env</code>:</p>
+<div class="pre term"><pre><code><span class="cmd">export REGISTRY=registry.example.com/developer-portal</span>
 <span class="cmd">export BUILD_BUILDID=0</span>
 <span class="cmd">bash pipelines/build-image.sh build</span>
 <span class="cmd">bash pipelines/build-image.sh config</span>
 <span class="cmd">bash pipelines/build-image.sh test</span>
 <span class="cmd">export REGISTRY_AUTH_FILE="$PWD/auth.json"</span>
 <span class="cmd">podman login registry.example.com</span>
-<span class="cmd">bash pipelines/build-image.sh image</span>
-<span class="cmd">bash pipelines/build-image.sh package</span></code></pre></div>
-<p>Al terminar, podman tiene la imagen de la versión, la de <code>deps-cache</code> y Postgres; el paquete queda en <code>package/backstage-hub.tar</code>:</p>
-<div class="pre term"><pre><code><span class="cmd">podman images --filter reference='dev-portal.io/*'</span>
-<span class="out">REPOSITORY                            TAG                IMAGE ID      CREATED            SIZE
-dev-portal.io/backstage-hub           1.56.2-96.af9b69e  f9fc4f29ac7b  About an hour ago  939 MB
-dev-portal.io/backstage-hub           deps-cache         ab5ff83f5d13  About an hour ago  1.05 GB
-dev-portal.io/backstage-hub-postgres  18.6               8bca9649e52d  6 weeks ago        464 MB</span></code></pre></div>
+<span class="cmd">bash pipelines/build-image.sh image</span></code></pre></div>
+<p>Al terminar, podman tiene la imagen:</p>
+<div class="pre term"><pre><code><span class="cmd">podman images --filter reference='registry.example.com/developer-portal/backstage-app'</span></code></pre></div>
+<p>La imagen siempre es amd64: en una máquina arm64, el build corre emulado y tarda más. El paso <code>push</code> publica la imagen en el registry: déjelo para el pipeline.</p>

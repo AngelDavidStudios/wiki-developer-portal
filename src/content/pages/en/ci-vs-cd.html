@@ -1,11 +1,11 @@
 <h1>CI and CD compared</h1>
-<p>The Developer Portal is delivered in two repositories. The CI produces the package; the CD deploys it.</p>
+<p>The Developer Portal is delivered in two repositories. The CI produces the image; the CD deploys it.</p>
 <div class="tbl"><table class="stack"><thead><tr><th></th><th>devportal-ci</th><th>devportal-cd</th></tr></thead><tbody>
-<tr><td>What it does</td><td>Builds Backstage and publishes the package with Postgres</td><td>Downloads the package and deploys Backstage and Postgres with podman</td></tr>
+<tr><td>What it does</td><td>Builds Backstage and pushes the image to the private registry</td><td>Pulls the images and deploys Backstage and Postgres with podman</td></tr>
 <tr><td>Branches</td><td><code>main</code></td><td><code>main</code> (prod), <code>staging</code> and <code>dev</code>, with the same content except <code>release.env</code></td></tr>
 <tr><td>When it runs</td><td>Push to <code>main</code> with changes in <code>images/</code>, <code>build-image.sh</code> or the pipeline</td><td>Push to <code>main</code>, <code>staging</code> or <code>dev</code></td></tr>
-<tr><td>Where it runs</td><td>CI agent (bash, Node, rootless podman)</td><td>The environment's server: Windows Server 2022 with podman on WSL 2 (PowerShell)</td></tr>
+<tr><td>Where it runs</td><td>Microsoft-hosted agent, <code>ubuntu-24.04</code> (bash, Node, podman)</td><td>The environment's server: Windows Server 2022 with podman on WSL 2 (PowerShell)</td></tr>
 <tr><td>Script</td><td><code>pipelines/build-image.sh</code></td><td><code>pipelines/deploy.ps1</code></td></tr>
-<tr><td>Per environment</td><td>Nothing: one package for all</td><td>Variable group, environment, pool and <code>app-config.&lt;environment&gt;.yaml</code>, from the branch name</td></tr>
-<tr><td>Result</td><td>A version of <code>backstage-hub</code> in the feed</td><td>The portal running in the environment</td></tr>
+<tr><td>Per environment</td><td>Nothing: one image for all</td><td>Variable group, environment, pool and <code>app-config.&lt;environment&gt;.yaml</code>, from the branch name</td></tr>
+<tr><td>Result</td><td>A version of <code>backstage-app</code> in the private registry</td><td>The portal running in the environment</td></tr>
 </tbody></table></div>

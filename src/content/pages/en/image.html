@@ -1,0 +1,5 @@
+<h1>Where the image goes</h1>
+<p>In the private registry, repository <code>backstage-app</code>, with the version as its tag. The log of the <strong>Push to the registry</strong> step also shows it:</p>
+<div class="pre term"><pre><code><span class="out">==&gt; Push registry.example.com/developer-portal/backstage-app:1.56.2-98.fdbf2cd</span></code></pre></div>
+<h2 id="promote">Deploy a version</h2>
+<p>Write that tag in <code>IMAGE_TAG</code> of the <code>release.env</code> file on the environment's branch in <code>devportal-cd</code>. To roll back, write the previous one: the image has to be in the registry still, so keep the versions that are deployed and the previous ones.</p>
