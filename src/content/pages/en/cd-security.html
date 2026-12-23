@@ -1,10 +1,11 @@
 <h1>Security</h1>
 <div class="tbl"><table class="stack"><thead><tr><th>Area</th><th>How the CD handles it</th></tr></thead><tbody>
-<tr><td>Secrets</td><td>In Key Vault, never in git (<code>.gitignore</code> ignores <code>secrets/*.env</code>). Only the <strong>Configuration</strong> step receives them, and it prints only their names. In the server they are podman secrets of type <code>env</code>.</td></tr>
+<tr><td>Secrets</td><td>In Key Vault, never in git (<code>.gitignore</code> ignores <code>secrets/*.env</code>). Each step receives only its own. <strong>Configuration</strong> prints only their names; in the server they are podman secrets of type <code>env</code>.</td></tr>
+<tr><td>Private registry</td><td>Read-only user. The login is stored in the job's temporary folder, not in the user's profile. Postgres is pulled by digest.</td></tr>
 <tr><td>Who deploys</td><td>Each environment has its own approval and its own agent pool: a branch can only deploy to its server.</td></tr>
 <tr><td>Containers</td><td>Rootless podman, with a local user that isn't an administrator. Configuration, catalog and RBAC are mounted read-only.</td></tr>
 <tr><td>Postgres</td><td>No published port: only <code>backstage</code> reaches it, on the <code>backstage-net</code> network. The Backstage user is not a superuser and can't create databases or roles; <code>PUBLIC</code> can't connect to its database, to <code>postgres</code> or to <code>template1</code>.</td></tr>
 <tr><td>Sign-in</td><td>AD FS with OIDC and <code>prompt: login</code> (asks for the password on every sign-in); Backstage token of 1 hour and session of 8 hours. The guest is read-only.</td></tr>
 <tr><td>Permissions</td><td>RBAC with three roles; operators can't change the catalog. See <a href="/en/cd-roles">Roles and permissions</a>.</td></tr>
-<tr><td>HTTPS</td><td>Backstage listens on HTTP on port 7007; the TLS in front is a bank TODO. Only that HTTPS should reach port 7007.</td></tr>
+<tr><td>HTTPS</td><td>Backstage listens on HTTP on port 7007; the bank provides the TLS in front. Only that HTTPS should reach port 7007.</td></tr>
 </tbody></table></div>

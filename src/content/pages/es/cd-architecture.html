@@ -2,21 +2,21 @@
 <p>Cada ambiente tiene su propio Windows Server 2022. Backstage y Postgres corren como dos contenedores de podman dentro de una máquina de WSL 2, y el agente del pipeline de ese ambiente corre en el mismo servidor, con el usuario dueño de la máquina de podman.</p>
 <figure>
 <div class="dia">
-<svg viewBox="0 0 1000 560" role="img" aria-label="El servidor de un ambiente: los usuarios llegan a Backstage por el HTTPS del banco en el puerto 7007. Dentro de la máquina de podman, el contenedor backstage usa el contenedor repository (Postgres) en el puerto 5432, con los volúmenes backstage-techdocs y repository-data. Backstage hace el login con AD FS y lee Azure DevOps con un PAT. El agente del CD descarga el paquete de Azure Artifacts, copia la configuración a C:\devportal y corre los contenedores con podman.">
+<svg viewBox="0 0 1000 560" role="img" aria-label="El servidor de un ambiente: los usuarios llegan a Backstage por el HTTPS del banco en el puerto 7007. Dentro de la máquina de podman, el contenedor backstage usa el contenedor repository (Postgres) en el puerto 5432, con los volúmenes backstage-techdocs y repository-data. Backstage hace el login con AD FS y lee Azure DevOps con un PAT. El agente del CD baja las imágenes del registry privado, copia la configuración a C:\devportal y corre los contenedores con podman.">
 <defs><marker id="h3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ah"/></marker><marker id="h3l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ahl"/></marker></defs>
 <rect class="bx" x="20" y="40" width="180" height="75" rx="8"/><text class="tt" x="34" y="67">Usuarios del banco</text><text class="mu" x="34" y="92">Navegador</text>
-<rect class="bx" x="20" y="150" width="180" height="92" rx="8"/><text class="tt" x="34" y="177">HTTPS</text><text class="mu" x="34" y="202">Delante de Backstage</text><text class="mu" x="34" y="223">TODO del banco</text>
+<rect class="bx" x="20" y="150" width="180" height="92" rx="8"/><text class="tt" x="34" y="177">HTTPS</text><text class="mu" x="34" y="202">Delante de Backstage</text><text class="mu" x="34" y="223">Lo pone el banco</text>
 <rect class="bx" x="20" y="300" width="180" height="75" rx="8"/><text class="tt" x="34" y="327">AD FS</text><text class="mu" x="34" y="352">Login OIDC</text>
 <rect class="bx" x="20" y="420" width="180" height="92" rx="8"/><text class="tt" x="34" y="447">Azure DevOps</text><text class="mu" x="34" y="472">Catálogo y plantillas</text><text class="mo" x="34" y="493">ADO_PAT</text>
 <rect class="bd" x="260" y="20" width="500" height="520" rx="10"/><text class="tt" x="274" y="510">Windows Server 2022</text><text class="mu" x="274" y="529">4 vCPU · 8 GB · 100 GB</text>
 <rect class="bx" x="280" y="50" width="190" height="88" rx="8"/><text class="tt" x="294" y="77">C:\devportal</text><text class="mo" x="294" y="102">config · catalog</text><text class="mo" x="294" y="123">rbac · repository</text>
 <rect class="bx" x="550" y="50" width="190" height="88" rx="8"/><image href="/img/logos/azure-pipelines.svg" x="706" y="60" width="22" height="22"/><text class="tt" x="564" y="77">Agente del CD</text><text class="mo" x="564" y="102">pool devportal-&lt;env&gt;</text>
 <rect class="bd" x="280" y="160" width="460" height="320" rx="10"/><text class="tt" x="294" y="450">Máquina de podman</text><text class="mu" x="294" y="469">WSL 2 · sin root · red backstage-net</text>
-<rect class="hl" x="300" y="220" width="200" height="92" rx="8"/><image href="/img/logos/backstage.svg" x="466" y="230" width="22" height="22"/><text class="tt" x="314" y="247">backstage</text><text class="mo" x="314" y="272">backstage-hub</text><text class="mu" x="314" y="293">1 vCPU · 2 GiB · :7007</text>
+<rect class="hl" x="300" y="220" width="200" height="92" rx="8"/><image href="/img/logos/backstage.svg" x="466" y="230" width="22" height="22"/><text class="tt" x="314" y="247">backstage</text><text class="mo" x="314" y="272">backstage-app</text><text class="mu" x="314" y="293">1 vCPU · 2 GiB · :7007</text>
 <rect class="bx" x="545" y="220" width="175" height="92" rx="8"/><image href="/img/logos/postgresql.svg" x="686" y="230" width="22" height="22"/><text class="tt" x="559" y="247">repository</text><text class="mo" x="559" y="272">Postgres 18.6</text><text class="mu" x="559" y="293">1 vCPU · 1 GiB</text>
 <rect class="bx" x="300" y="360" width="200" height="75" rx="8"/><text class="tt" x="314" y="387">backstage-techdocs</text><text class="mu" x="314" y="412">volumen de podman</text>
 <rect class="bx" x="545" y="360" width="175" height="75" rx="8"/><text class="tt" x="559" y="387">repository-data</text><text class="mu" x="559" y="412">volumen de podman</text>
-<rect class="bx" x="830" y="50" width="160" height="88" rx="8"/><image href="/img/logos/azure.svg" x="956" y="60" width="22" height="22"/><text class="tt" x="844" y="77">Azure Artifacts</text><text class="mo" x="844" y="102">backstage-hub</text>
+<rect class="bx" x="830" y="50" width="160" height="88" rx="8"/><text class="tt" x="844" y="77">Registry privado</text><text class="mo" x="844" y="102">backstage-app</text><text class="mo" x="844" y="123">postgres</text>
 <path class="ar" d="M110 115V146" marker-end="url(#h3)"/><text class="lb" x="120" y="134" text-anchor="start">usa</text>
 <path class="ar" d="M200 196H270V245H296" marker-end="url(#h3)"/>
 <text class="lb" x="210" y="188" text-anchor="start">:7007</text>
@@ -25,7 +25,7 @@
 <path class="ar" d="M300 296H240V466H204" marker-end="url(#h3)"/>
 <text class="lb" x="208" y="459" text-anchor="start">PAT</text>
 <path class="ar" d="M550 92H474" marker-end="url(#h3)"/><text class="lb" x="496" y="83" text-anchor="start">copia</text>
-<path class="ar" d="M830 92H744" marker-end="url(#h3)"/><text class="lb" x="761" y="83" text-anchor="start">descarga</text>
+<path class="ar" d="M830 92H744" marker-end="url(#h3)"/><text class="lb" x="778" y="83" text-anchor="start">baja</text>
 <path class="ar" d="M375 138V216" marker-end="url(#h3)"/><text class="lb" x="385" y="181" text-anchor="start">montado (ro)</text>
 <path class="ar" d="M645 138V216" marker-end="url(#h3)"/><text class="lb" x="655" y="181" text-anchor="start">podman run</text>
 <path class="ar" d="M500 258H541" marker-end="url(#h3)"/><text class="lb" x="504" y="249" text-anchor="start">:5432</text>
@@ -38,7 +38,7 @@
 <h2 id="cd-a-containers-es">Contenedores</h2>
 <div class="tbl"><table class="stack"><thead><tr><th>Contenedor</th><th>Imagen</th><th>Recursos</th><th>Puerto</th><th>Datos</th></tr></thead><tbody>
 <tr><td><code>repository</code></td><td><code>POSTGRES_IMAGE</code> (Postgres 18.6)</td><td>1 vCPU, 1 GiB, <code>max_connections=200</code></td><td>5432, solo en la red <code>backstage-net</code></td><td>Volumen <code>repository-data</code></td></tr>
-<tr><td><code>backstage</code></td><td><code>APP_IMAGE:PACKAGE_VERSION</code>, 1 réplica</td><td>1 vCPU, 2 GiB</td><td>7007, publicado en el servidor</td><td>Volumen <code>backstage-techdocs</code></td></tr>
+<tr><td><code>backstage</code></td><td><code>APP_IMAGE:IMAGE_TAG</code>, 1 réplica</td><td>1 vCPU, 2 GiB</td><td>7007, publicado en el servidor</td><td>Volumen <code>backstage-techdocs</code></td></tr>
 </tbody></table></div>
 <p>Los dos corren con <code>--restart=always</code>.</p>
 <h2 id="cd-a-mounts-es">Carpetas y volúmenes</h2>
@@ -56,7 +56,7 @@
 <tr><td><code>backstage</code></td><td><code>repository</code></td><td>Red <code>backstage-net</code>, puerto 5432 (<code>POSTGRES_HOST</code> = <code>repository</code>)</td></tr>
 <tr><td><code>backstage</code></td><td>AD FS</td><td>Login OIDC (<code>ADFS_METADATA_URL</code>)</td></tr>
 <tr><td><code>backstage</code></td><td>Azure DevOps</td><td>Discovery del catálogo y plantillas, con <code>ADO_PAT</code></td></tr>
-<tr><td>Agente del CD</td><td>Azure Artifacts</td><td>Descarga del paquete</td></tr>
+<tr><td>Agente del CD</td><td>Registry privado</td><td>HTTPS, con <code>REGISTRY-USER</code> y <code>REGISTRY-TOKEN</code></td></tr>
 </tbody></table></div>
 <h2 id="cd-a-server-es">Servidor</h2>
 <p>Windows Server 2022 con 4 vCPU, 8 GB de RAM y 100 GB de disco, y virtualización anidada para WSL 2. Vea <a href="/es/cd-server">Preparar el servidor</a>.</p>

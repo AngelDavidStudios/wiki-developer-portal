@@ -6,8 +6,8 @@
   providers:
     azureDevOps:
       bank:
-        organization: TODO-organizacion-azure-devops
-        project: '*'
+        organization: example-organization
+        project: &#x27;*&#x27;
         path: /catalog-info.yaml
         schedule:
           frequency: { minutes: 30 }
@@ -16,4 +16,4 @@
 <tr><td><code>catalog-info.yaml</code> in another folder</td><td>Add its URL to <code>targets</code> in <code>repos-azure-devops.yaml</code>: <code>https://dev.azure.com/&lt;organization&gt;/&lt;project&gt;/_git/&lt;repo&gt;?path=/&lt;path&gt;/catalog-info.yaml</code></td></tr>
 <tr><td>Component without <code>catalog-info.yaml</code></td><td>Copy <code>catalog-info.example.yaml</code> to <code>&lt;name&gt;.yaml</code>, fill it in and add <code>./&lt;name&gt;.yaml</code> to <code>spec.targets</code> in <code>all.yaml</code></td></tr>
 <tr><td>Systems</td><td><code>systems.yaml</code></td></tr>
-</tbody></table></div><div class="note"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 7v5M8 4v1" stroke="currentColor" stroke-width="2"/></svg><div><b>Bank TODOs</b><p>The Azure DevOps organization (<code>TODO-organizacion-azure-devops</code>). Forgejo is commented out: enable it only if repositories live there.</p></div></div>
+</tbody></table></div><div class="note"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 7v5M8 4v1" stroke="currentColor" stroke-width="2"/></svg><div><b>The bank completes</b><p>The Azure DevOps organization (<code>example-organization</code>). Forgejo is commented out: enable it only if repositories live there.</p></div></div>

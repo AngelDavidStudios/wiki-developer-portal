@@ -1,10 +1,11 @@
 <h1>Seguridad</h1>
 <div class="tbl"><table class="stack"><thead><tr><th>Área</th><th>Cómo lo resuelve el CD</th></tr></thead><tbody>
-<tr><td>Secretos</td><td>En Key Vault, nunca en git (<code>.gitignore</code> ignora <code>secrets/*.env</code>). Solo el step <strong>Configuration</strong> los recibe, y solo imprime sus nombres. En el servidor son secretos de podman de tipo <code>env</code>.</td></tr>
+<tr><td>Secretos</td><td>En Key Vault, nunca en git (<code>.gitignore</code> ignora <code>secrets/*.env</code>). Cada step recibe solo los suyos. <strong>Configuration</strong> solo imprime sus nombres; en el servidor son secretos de podman de tipo <code>env</code>.</td></tr>
+<tr><td>Registry privado</td><td>Usuario de solo lectura. El login queda en la carpeta temporal del job, no en el perfil del usuario. Postgres se baja por digest.</td></tr>
 <tr><td>Quién despliega</td><td>Cada ambiente tiene su propia aprobación y su propio pool de agentes: una rama solo despliega en su servidor.</td></tr>
 <tr><td>Contenedores</td><td>Podman sin root, con un usuario local que no es administrador. La configuración, el catálogo y el RBAC se montan en solo lectura.</td></tr>
 <tr><td>Postgres</td><td>Sin puerto publicado: solo <code>backstage</code> llega a él, por la red <code>backstage-net</code>. El usuario de Backstage no es superusuario ni puede crear bases o roles; <code>PUBLIC</code> no puede conectarse a su base, a <code>postgres</code> ni a <code>template1</code>.</td></tr>
 <tr><td>Login</td><td>AD FS con OIDC y <code>prompt: login</code> (pide la contraseña en cada inicio de sesión); token de Backstage de 1 hora y sesión de 8 horas. El invitado es de solo lectura.</td></tr>
 <tr><td>Permisos</td><td>RBAC con tres roles; los operators no pueden cambiar el catálogo. Vea <a href="/es/cd-roles">Roles y permisos</a>.</td></tr>
-<tr><td>HTTPS</td><td>Backstage escucha por HTTP en el puerto 7007; el TLS de adelante es un TODO del banco. Solo ese HTTPS debería llegar al puerto 7007.</td></tr>
+<tr><td>HTTPS</td><td>Backstage escucha por HTTP en el puerto 7007; el TLS de adelante lo pone el banco. Solo ese HTTPS debería llegar al puerto 7007.</td></tr>
 </tbody></table></div>

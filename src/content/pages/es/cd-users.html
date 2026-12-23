@@ -1,11 +1,11 @@
 <h1>Usuarios y grupos</h1>
 <p>Los usuarios y grupos se mantienen a mano en <code>users.yaml</code>: no se sincronizan con el AD. Cada persona que entra con AD FS necesita un <code>User</code> cuyo <code>metadata.name</code> sea su usuario del AD (el UPN antes de la <code>@</code>).</p><div class="pre ed" data-file="deploy/backstage/catalog/users.yaml" data-lang="yaml" data-start="26" data-icon=yaml><pre><code>kind: User
 metadata:
-  name: TODO-usuario-admin           # AD user (UPN before the @)
+  name: admin.example                # AD user (UPN before the @)
 spec:
   profile:
-    displayName: TODO Nombre Apellido
-    email: TODO-correo
+    displayName: Example Admin
+    email: admin@example.com
   memberOf: [admin]</code></pre></div><div class="tbl"><table class="stack"><thead><tr><th>Grupo</th><th>Rol</th></tr></thead><tbody>
 <tr><td><code>admin</code></td><td><code>admins</code>: todo</td></tr>
 <tr><td><code>operator</code></td><td><code>operators</code>: ver el catálogo y usar las plantillas</td></tr>

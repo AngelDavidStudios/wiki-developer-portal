@@ -2,10 +2,11 @@
 <div class="tbl"><table class="stack"><thead><tr><th>Requisito</th><th>Detalle</th></tr></thead><tbody>
 <tr><td>Servidor</td><td>Windows Server 2022 con 4 vCPU, 8 GB de RAM y 100 GB de disco, con virtualización anidada activada (WSL 2 la necesita)</td></tr>
 <tr><td>Usuario local</td><td>El usuario dueño de la máquina de podman, que corre el agente; no necesita ser administrador</td></tr>
-<tr><td>Paquete</td><td><code>backstage-hub</code> publicado por el CI en el feed <code>developer-portal-project</code></td></tr>
+<tr><td>Imágenes</td><td><code>backstage-app</code>, subida por el CI, y Postgres, <a href="/es/base-images">copiada</a> al registry privado</td></tr>
+<tr><td>Registry privado</td><td>Un usuario de solo lectura, uno por ambiente o compartido</td></tr>
 <tr><td>Azure DevOps</td><td>Permiso para crear pools de agentes, environments, variable groups y pipelines en el proyecto</td></tr>
 <tr><td>Azure Key Vault</td><td>Un vault por ambiente, con una service connection que pueda leerlo</td></tr>
 <tr><td>AD FS</td><td>Windows Server 2019 o posterior (Backstage siempre usa PKCE) y la aplicación del portal registrada (vea <a href="/es/cd-adfs">Login con AD FS</a>)</td></tr>
 <tr><td>HTTPS</td><td>Un dominio por ambiente y el TLS delante de Backstage, que escucha por HTTP en el puerto 7007</td></tr>
-<tr><td>Red desde el servidor</td><td>Azure DevOps y Azure Artifacts (agente y discovery), AD FS en el puerto 443 (Backstage) y los releases de GitHub mientras corre <code>server-dependencies.ps1</code></td></tr>
+<tr><td>Red desde el servidor</td><td>Azure DevOps (agente y discovery), el registry privado por HTTPS, AD FS en el puerto 443 (Backstage) y los releases de GitHub mientras corre <code>server-dependencies.ps1</code></td></tr>
 </tbody></table></div>

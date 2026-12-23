@@ -1,16 +1,19 @@
 <h1>Tutorial: Deploy a version</h1>
-<p>In this tutorial you deploy a version of <code>backstage-hub</code> to dev and then promote it to staging and prod.</p>
+<p>In this tutorial you deploy a version of <code>backstage-app</code> to dev and then promote it to staging and prod.</p>
 <div class="note"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 7v5M8 4v1" stroke="currentColor" stroke-width="2"/></svg><div><b>Before you begin</b><p>The CD is set up for the three environments (see <a href="/en/cd-set-up">Set up the CD</a>) and the CI already published the version you want to deploy.</p></div></div>
 <h2 id="cd-t-steps">Steps</h2>
 <ol class="steps">
-<li><strong>Find the version.</strong> In <strong>Artifacts → developer-portal-project → backstage-hub</strong>, <strong>Versions</strong> tab, copy the version.<br>Result: a version such as <code>1.56.2-96.af9b69e</code>.</li>
-<li><strong>Write it on the <code>dev</code> branch.</strong> In <code>release.env</code>, change <code>PACKAGE_VERSION</code>, then commit and push to <code>dev</code>.<br>Result: the CD of dev starts and waits for approval.</li>
+<li><strong>Find the version.</strong> In the private registry, repository <code>backstage-app</code>, copy the tag. It is also in the log of the CI's <strong>Push to the registry</strong> step.<br>Result: a version such as <code>1.56.2-98.fdbf2cd</code>.</li>
+<li><strong>Write it on the <code>dev</code> branch.</strong> In <code>release.env</code>, change <code>IMAGE_TAG</code>, then commit and push to <code>dev</code>.<br>Result: the CD of dev starts and waits for approval.</li>
 </ol>
-<div class="pre ed" data-file="release.env" data-lang="env" data-start="1" data-icon=tune><pre><code># Azure Artifacts package this branch runs: promote = change PACKAGE_VERSION
-# TODO bank: version published by the CI (&lt;release&gt;-&lt;BuildId&gt;.&lt;commit&gt;)
-PACKAGE_VERSION=1.56.2-96.af9b69e
-APP_IMAGE=dev-portal.io/backstage-hub
-POSTGRES_IMAGE=dev-portal.io/backstage-hub-postgres:18.6</code></pre></div>
+<div class="pre ed" data-file="release.env" data-lang="env" data-start="1" data-icon=tune><pre><code># image this branch runs: promote = change IMAGE_TAG
+# private registry of the bank: server/organization
+REGISTRY=registry.example.com/developer-portal
+APP_IMAGE=backstage-app
+# tag pushed by the CI
+IMAGE_TAG=1.56.2-98.fdbf2cd
+# postgres:18.6-trixie
+POSTGRES_IMAGE=postgres@sha256:e3d24f6906d0760bf4da0dae872415391ededefad23fd471c47dc53b0ddf3c42</code></pre></div>
 <ol class="steps" start="3" style="counter-reset:s 2">
 <li><strong>Approve.</strong> In the run, choose <strong>Review</strong> and then <strong>Approve</strong> (environment <code>devportal-dev</code>).<br>Result: the <strong>Deploy to dev</strong> job runs.</li>
 <li><strong>Wait for <a href="/en/cd-verify">Verification</a>.</strong><br>Result: the run ends green and the <strong>Verification</strong> log lists the <code>repository</code> and <code>backstage</code> containers running.</li>

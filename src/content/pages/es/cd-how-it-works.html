@@ -2,46 +2,38 @@
 <p>Un push a una rama arranca el pipeline, que espera la aprobación del environment. Después corre un solo job en el agente del servidor de ese ambiente; cada step llama un paso de <code>pipelines/deploy.ps1</code>.</p>
 <figure>
 <div class="dia">
-<svg viewBox="0 0 980 260" role="img" aria-label="Los ocho pasos del job del CD: Package version, Download, Package, Configuration, Postgres, Backstage, Verification y Clean old images.">
+<svg viewBox="0 0 980 260" role="img" aria-label="Los seis pasos del job del CD: Pull images, Configuration, Postgres, Backstage, Verification y Clean old images.">
 <defs><marker id="h2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ah"/></marker><marker id="h2l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ahl"/></marker></defs>
-<rect class="bx" x="10" y="20" width="225" height="95" rx="8"/><text class="tt" x="24" y="47">1 · Package version</text><text class="mo" x="24" y="72">release.env</text><text class="mu" x="24" y="93">PACKAGE_VERSION</text>
-<rect class="bx" x="255" y="20" width="225" height="95" rx="8"/><text class="tt" x="269" y="47">2 · Download</text><text class="mo" x="269" y="72">UniversalPackages@1</text><text class="mu" x="269" y="93">backstage-hub.tar</text>
-<rect class="bx" x="500" y="20" width="225" height="95" rx="8"/><text class="tt" x="514" y="47">3 · Package</text><text class="mo" x="514" y="72">deploy.ps1 package</text><text class="mu" x="514" y="93">podman load</text>
-<rect class="bx" x="745" y="20" width="225" height="95" rx="8"/><text class="tt" x="759" y="47">4 · Configuration</text><text class="mo" x="759" y="72">deploy.ps1 config</text><text class="mu" x="759" y="93">podman secret · C:\devportal</text>
-<rect class="bx" x="745" y="155" width="225" height="95" rx="8"/><text class="tt" x="759" y="182">5 · Postgres</text><text class="mo" x="759" y="207">deploy.ps1 postgres</text><text class="mu" x="759" y="228">contenedor repository</text>
-<rect class="hl" x="500" y="155" width="225" height="95" rx="8"/><text class="tt" x="514" y="182">6 · Backstage</text><text class="mo" x="514" y="207">deploy.ps1 backstage</text><text class="mu" x="514" y="228">contenedor backstage · :7007</text>
-<rect class="bx" x="255" y="155" width="225" height="95" rx="8"/><text class="tt" x="269" y="182">7 · Verification</text><text class="mo" x="269" y="207">deploy.ps1 verify</text><text class="mu" x="269" y="228">readiness 200</text>
-<rect class="bx" x="10" y="155" width="225" height="95" rx="8"/><text class="tt" x="24" y="182">8 · Clean old images</text><text class="mo" x="24" y="207">deploy.ps1 clean</text><text class="mu" x="24" y="228">solo la versión desplegada</text>
-<path class="ar" d="M235 67H251" marker-end="url(#h2)"/>
-<path class="ar" d="M480 67H496" marker-end="url(#h2)"/>
-<path class="ar" d="M725 67H741" marker-end="url(#h2)"/>
-<path class="ar" d="M857 115V151" marker-end="url(#h2)"/>
-<path class="ar" d="M745 202H729" marker-end="url(#h2)"/>
-<path class="ar" d="M500 202H484" marker-end="url(#h2)"/>
-<path class="ar" d="M255 202H239" marker-end="url(#h2)"/>
+<rect class="bx" x="10" y="20" width="290" height="95" rx="8"/><text class="tt" x="24" y="47">1 · Pull images</text><text class="mo" x="24" y="72">deploy.ps1 pull</text><text class="mu" x="24" y="93">podman login · podman pull</text>
+<rect class="bx" x="345" y="20" width="290" height="95" rx="8"/><text class="tt" x="359" y="47">2 · Configuration</text><text class="mo" x="359" y="72">deploy.ps1 config</text><text class="mu" x="359" y="93">podman secret · C:\devportal</text>
+<rect class="bx" x="680" y="20" width="290" height="95" rx="8"/><text class="tt" x="694" y="47">3 · Postgres</text><text class="mo" x="694" y="72">deploy.ps1 postgres</text><text class="mu" x="694" y="93">contenedor repository</text>
+<rect class="hl" x="680" y="155" width="290" height="95" rx="8"/><text class="tt" x="694" y="182">4 · Backstage</text><text class="mo" x="694" y="207">deploy.ps1 backstage</text><text class="mu" x="694" y="228">contenedor backstage · :7007</text>
+<rect class="bx" x="345" y="155" width="290" height="95" rx="8"/><text class="tt" x="359" y="182">5 · Verification</text><text class="mo" x="359" y="207">deploy.ps1 verify</text><text class="mu" x="359" y="228">readiness 200</text>
+<rect class="bx" x="10" y="155" width="290" height="95" rx="8"/><text class="tt" x="24" y="182">6 · Clean old images</text><text class="mo" x="24" y="207">deploy.ps1 clean</text><text class="mu" x="24" y="228">solo la versión desplegada</text>
+<path class="ar" d="M300 67H341" marker-end="url(#h2)"/>
+<path class="ar" d="M635 67H676" marker-end="url(#h2)"/>
+<path class="ar" d="M825 115V151" marker-end="url(#h2)"/>
+<path class="ar" d="M680 202H639" marker-end="url(#h2)"/>
+<path class="ar" d="M345 202H304" marker-end="url(#h2)"/>
 </svg>
 </div>
-<figcaption>Los steps del job <strong>Deploy to &lt;ambiente&gt;</strong>. Al final, <strong>Cleanup</strong> siempre borra el paquete descargado, aunque un step haya fallado.</figcaption>
+<figcaption>Los steps del job <strong>Deploy to &lt;ambiente&gt;</strong>.</figcaption>
 </figure>
 <h2 id="cd-trigger-es">Disparo y aprobación</h2>
 <p>Un push a <code>main</code>, <code>staging</code> o <code>dev</code> arranca el pipeline, salvo que solo cambie <code>README.md</code> o <code>docs/</code>. No valida pull requests (<code>pr: none</code>). La ejecución espera la aprobación de <code>devportal-&lt;ambiente&gt;</code>.</p>
-<h2 id="cd-s-download-es">1–2. Versión y descarga</h2>
-<p>Lee <code>PACKAGE_VERSION</code> de <code>release.env</code>, y <code>UniversalPackages@1</code> descarga esa versión de <code>backstage-hub</code> en <code>$(Pipeline.Workspace)/package</code>.</p>
-<h2 id="cd-s-package-es">3. Package</h2>
-<p>Corre <code>podman load</code> sobre <code>backstage-hub.tar</code> y revisa que las dos imágenes, <code>APP_IMAGE:PACKAGE_VERSION</code> y <code>POSTGRES_IMAGE</code>, estén en podman.</p>
-<h2 id="cd-s-config-es">4. Configuration</h2>
+<h2 id="cd-s-pull-es">1. Pull images</h2>
+<p>Inicia sesión en el registry privado con <code>REGISTRY-USER</code> y <code>REGISTRY-TOKEN</code> y baja las dos imágenes de <code>release.env</code>: <code>APP_IMAGE:IMAGE_TAG</code> y <code>POSTGRES_IMAGE</code>. El login queda en la carpeta temporal del job, que el agente limpia.</p>
+<h2 id="cd-s-config-es">2. Configuration</h2>
 <ul>
-<li>Es el único step que recibe los secretos (<code>env:</code>). Se detiene si falta uno: un secreto que no está en Key Vault ni en el variable group llega como <code>$(NOMBRE)</code>.</li>
+<li>Es el único step que recibe los secretos del portal (<code>env:</code>). Se detiene si falta uno: un secreto que no está en Key Vault ni en el variable group llega como <code>$(NOMBRE)</code>.</li>
 <li>Crea o reemplaza un secreto de podman por variable.</li>
 <li>Rehace <code>C:\devportal\config</code>, <code>catalog</code>, <code>rbac</code> y <code>repository</code> con los archivos de la rama.</li>
 </ul>
-<h2 id="cd-s-postgres-es">5. Postgres</h2>
+<h2 id="cd-s-postgres-es">3. Postgres</h2>
 <p>Crea la red <code>backstage-net</code> si no existe. Recrea <code>repository</code> solo si cambió su imagen o no está corriendo; los datos quedan en el volumen. Después espera hasta 5 minutos a <code>pg_isready</code>. Con el volumen vacío, <code>init-user-db.sh</code> crea el usuario y la base de Backstage.</p>
-<h2 id="cd-s-backstage-es">6. Backstage</h2>
+<h2 id="cd-s-backstage-es">4. Backstage</h2>
 <p>Borra el contenedor <code>backstage</code> y lo vuelve a correr con la versión de <code>release.env</code>. Con una réplica, el portal se corta mientras arranca el contenedor nuevo.</p>
-<h2 id="cd-s-verify-es">7. Verification</h2>
+<h2 id="cd-s-verify-es">5. Verification</h2>
 <p>Espera hasta 5 minutos a que <code>/.backstage/health/v1/readiness</code> responda 200. Después muestra los dos contenedores (<code>podman ps</code>) y las primeras 30 líneas del log con <code>error</code> o <code>warn</code>. Si Backstage no queda listo, muestra las últimas 50 líneas del log y falla.</p>
-<h2 id="cd-s-clean-es">8. Clean old images</h2>
-<p>Borra las demás imágenes <code>backstage-hub</code>: en el servidor solo queda la versión desplegada.</p>
-<h2 id="cd-timing-es">Cuánto tarda</h2>
-<p>En una prueba en Windows Server 2022, el job tardó 1 min 51 s: 19 s la descarga, 22 s <code>podman load</code>, 11 s Postgres, 4 s Backstage y unos 40 s hasta que respondió el readiness.</p>
+<h2 id="cd-s-clean-es">6. Clean old images</h2>
+<p>Borra las demás imágenes <code>backstage-app</code>: en el servidor solo queda la versión desplegada.</p>

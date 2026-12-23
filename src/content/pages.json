@@ -443,7 +443,7 @@
     {
       "id": "cd-bank-todos",
       "lang": "en",
-      "title": "Bank TODOs",
+      "title": "What the bank completes",
       "guide": "cd"
     },
     {
@@ -895,7 +895,7 @@
     {
       "id": "cd-bank-todos",
       "lang": "es",
-      "title": "Pendientes del banco",
+      "title": "Qué completa el banco",
       "guide": "cd"
     },
     {
@@ -931,6 +931,10 @@
       ],
       "cd": [
         {
+          "change": "Images from the private registry",
+          "date": "December 23, 2026"
+        },
+        {
           "change": "First version",
           "date": "December 21, 2026"
         }
@@ -960,6 +964,10 @@
         }
       ],
       "cd": [
+        {
+          "change": "Imágenes desde el registry privado",
+          "date": "23 de diciembre de 2026"
+        },
         {
           "change": "Primera versión",
           "date": "21 de diciembre de 2026"

@@ -6,9 +6,9 @@
 <tr><td><code>catalog</code></td><td><code>/app/catalog/all.yaml</code> y el provider de Azure DevOps <code>bank</code></td></tr>
 <tr><td><code>integrations.azure</code></td><td><code>dev.azure.com</code> con <code>${ADO_PAT}</code></td></tr>
 <tr><td><code>techdocs.publisher.local</code></td><td><code>/app/techdocs</code></td></tr>
-</tbody></table></div><div class="pre ed" data-file="deploy/environments/prod/app-config.prod.yaml" data-lang="yaml" data-start="1" data-icon=yaml><pre><code># TODO bank: portal URL; TLS ends in front of Backstage (it listens on http 7007)
+</tbody></table></div><div class="pre ed" data-file="deploy/environments/prod/app-config.prod.yaml" data-lang="yaml" data-start="1" data-icon=yaml><pre><code># portal URL; TLS ends in front of Backstage (it listens on http 7007)
 app:
-  baseUrl: &amp;url https://TODO-dominio-prod
+  baseUrl: &amp;url https://developer-portal.example.com
 backend:
   baseUrl: *url
 catalog:
@@ -16,4 +16,5 @@ catalog:
     azureDevOps:
       bank:
         schedule:
-          frequency: { minutes: 60 }</code></pre></div><p>dev y staging solo tienen <code>app.baseUrl</code> y <code>backend.baseUrl</code>; prod además corre el discovery cada 60 minutos.</p>
+          frequency: { minutes: 60 }
+          timeout: { minutes: 5 }</code></pre></div><p>dev y staging solo tienen <code>app.baseUrl</code> y <code>backend.baseUrl</code>; prod además corre el discovery cada 60 minutos.</p>

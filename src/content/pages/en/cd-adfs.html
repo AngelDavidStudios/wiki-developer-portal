@@ -7,14 +7,14 @@
   providers:
     guest:
       dangerouslyAllowOutsideDevelopment: true
-    # TODO bank: NODE_EXTRA_CA_CERTS if the certificate comes from the internal CA
+    # if the AD FS certificate comes from the internal CA: NODE_EXTRA_CA_CERTS
     oidc:
       production:
         metadataUrl: ${ADFS_METADATA_URL}
         clientId: ${ADFS_CLIENT_ID}
         clientSecret: ${ADFS_CLIENT_SECRET}
         prompt: login
-        # TODO bank: align with its session policy and the AD FS SsoLifetime
+        # align with the AD FS SsoLifetime
         sessionDuration: { hours: 8 }</code></pre></div><h2 id="cd-adfs-app">Register the application in AD FS</h2><p>The AD FS team registers a <strong>Server application</strong> (confidential client) with a shared secret, the redirect URI of each environment and the <code>openid</code>, <code>profile</code> and <code>email</code> scopes.</p><div class="pre term"><pre><code><span class="cmd">New-AdfsApplicationGroup -Name Backstage</span>
 <span class="cmd">Add-AdfsServerApplication -ApplicationGroupIdentifier Backstage -Name Backstage -Identifier &lt;client-id&gt; -RedirectUri https://&lt;domain&gt;/api/auth/oidc/handler/frame -GenerateClientSecret</span>
-<span class="cmd">Grant-AdfsApplicationPermission -ClientRoleIdentifier &lt;client-id&gt; -ServerRoleIdentifier urn:microsoft:userinfo -ScopeNames openid,profile,email</span></code></pre></div><p>AD FS shows the secret only once: it goes to <code>ADFS-CLIENT-SECRET</code> in Key Vault.</p><h2 id="cd-adfs-match">Who can sign in</h2><p>After AD FS, Backstage looks in the catalog for the <code>User</code> whose <code>metadata.name</code> is the AD user (the UPN before the <code>@</code>). Without that <code>User</code>, the sign-in is refused even with the right password. See <a href="/en/cd-users">Users and groups</a>.</p><p>The <strong>guest</strong> sign-in is also on: it enters with read-only access.</p><div class="note"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 7v5M8 4v1" stroke="currentColor" stroke-width="2"/></svg><div><b>Bank TODOs</b><p><code>NODE_EXTRA_CA_CERTS</code> if the AD FS certificate comes from the internal CA, and <code>sessionDuration</code> aligned with the AD FS <code>SsoLifetime</code>.</p></div></div>
+<span class="cmd">Grant-AdfsApplicationPermission -ClientRoleIdentifier &lt;client-id&gt; -ServerRoleIdentifier urn:microsoft:userinfo -ScopeNames openid,profile,email</span></code></pre></div><p>AD FS shows the secret only once: it goes to <code>ADFS-CLIENT-SECRET</code> in Key Vault.</p><h2 id="cd-adfs-match">Who can sign in</h2><p>After AD FS, Backstage looks in the catalog for the <code>User</code> whose <code>metadata.name</code> is the AD user (the UPN before the <code>@</code>). Without that <code>User</code>, the sign-in is refused even with the right password. See <a href="/en/cd-users">Users and groups</a>.</p><p>The <strong>guest</strong> sign-in is also on: it enters with read-only access.</p><div class="note"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 7v5M8 4v1" stroke="currentColor" stroke-width="2"/></svg><div><b>The bank completes</b><p><code>NODE_EXTRA_CA_CERTS</code> if the AD FS certificate comes from the internal CA, and <code>sessionDuration</code> aligned with the AD FS <code>SsoLifetime</code>.</p></div></div>
